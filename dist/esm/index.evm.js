@@ -18,11 +18,9 @@ import { TokenImage as TokenImage$1 } from '@depay/react-token-image-evm';
 
 function _arrayLikeToArray$1(arr, len) {
   if (len == null || len > arr.length) len = arr.length;
-
   for (var i = 0, arr2 = new Array(len); i < len; i++) {
     arr2[i] = arr[i];
   }
-
   return arr2;
 }
 
@@ -4039,29 +4037,24 @@ function asyncGeneratorStep$1(gen, resolve, reject, _next, _throw, key, arg) {
     reject(error);
     return;
   }
-
   if (info.done) {
     resolve(value);
   } else {
     Promise.resolve(value).then(_next, _throw);
   }
 }
-
 function _asyncToGenerator$1(fn) {
   return function () {
     var self = this,
-        args = arguments;
+      args = arguments;
     return new Promise(function (resolve, reject) {
       var gen = fn.apply(self, args);
-
       function _next(value) {
         asyncGeneratorStep$1(gen, resolve, reject, _next, _throw, "next", value);
       }
-
       function _throw(err) {
         asyncGeneratorStep$1(gen, resolve, reject, _next, _throw, "throw", err);
       }
-
       _next(undefined);
     });
   };
@@ -4070,17 +4063,11 @@ function _asyncToGenerator$1(fn) {
 function _typeof$1(obj) {
   "@babel/helpers - typeof";
 
-  if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
-    _typeof$1 = function _typeof(obj) {
-      return typeof obj;
-    };
-  } else {
-    _typeof$1 = function _typeof(obj) {
-      return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
-    };
-  }
-
-  return _typeof$1(obj);
+  return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
+    return typeof obj;
+  } : function (obj) {
+    return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+  }, _typeof$1(obj);
 }
 
 function createCommonjsModule(fn) {
@@ -4088,763 +4075,336 @@ function createCommonjsModule(fn) {
 	return fn(module, module.exports), module.exports;
 }
 
-/**
- * Copyright (c) 2014-present, Facebook, Inc.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
+var _typeof_1 = createCommonjsModule(function (module) {
+function _typeof(obj) {
+  "@babel/helpers - typeof";
 
-var runtime_1 = createCommonjsModule(function (module) {
-var runtime = (function (exports) {
+  return (module.exports = _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
+    return typeof obj;
+  } : function (obj) {
+    return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+  }, module.exports.__esModule = true, module.exports["default"] = module.exports), _typeof(obj);
+}
+module.exports = _typeof, module.exports.__esModule = true, module.exports["default"] = module.exports;
+});
 
-  var Op = Object.prototype;
-  var hasOwn = Op.hasOwnProperty;
-  var undefined$1; // More compressible than void 0.
-  var $Symbol = typeof Symbol === "function" ? Symbol : {};
-  var iteratorSymbol = $Symbol.iterator || "@@iterator";
-  var asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator";
-  var toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag";
-
+var regeneratorRuntime$1 = createCommonjsModule(function (module) {
+var _typeof = _typeof_1["default"];
+function _regeneratorRuntime() {
+  module.exports = _regeneratorRuntime = function _regeneratorRuntime() {
+    return exports;
+  }, module.exports.__esModule = true, module.exports["default"] = module.exports;
+  var exports = {},
+    Op = Object.prototype,
+    hasOwn = Op.hasOwnProperty,
+    $Symbol = "function" == typeof Symbol ? Symbol : {},
+    iteratorSymbol = $Symbol.iterator || "@@iterator",
+    asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator",
+    toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag";
   function define(obj, key, value) {
-    Object.defineProperty(obj, key, {
+    return Object.defineProperty(obj, key, {
       value: value,
-      enumerable: true,
-      configurable: true,
-      writable: true
-    });
-    return obj[key];
+      enumerable: !0,
+      configurable: !0,
+      writable: !0
+    }), obj[key];
   }
   try {
-    // IE 8 has a broken Object.defineProperty that only works on DOM objects.
     define({}, "");
   } catch (err) {
-    define = function(obj, key, value) {
+    define = function define(obj, key, value) {
       return obj[key] = value;
     };
   }
-
   function wrap(innerFn, outerFn, self, tryLocsList) {
-    // If outerFn provided and outerFn.prototype is a Generator, then outerFn.prototype instanceof Generator.
-    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator;
-    var generator = Object.create(protoGenerator.prototype);
-    var context = new Context(tryLocsList || []);
-
-    // The ._invoke method unifies the implementations of the .next,
-    // .throw, and .return methods.
-    generator._invoke = makeInvokeMethod(innerFn, self, context);
-
-    return generator;
+    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator,
+      generator = Object.create(protoGenerator.prototype),
+      context = new Context(tryLocsList || []);
+    return generator._invoke = function (innerFn, self, context) {
+      var state = "suspendedStart";
+      return function (method, arg) {
+        if ("executing" === state) throw new Error("Generator is already running");
+        if ("completed" === state) {
+          if ("throw" === method) throw arg;
+          return doneResult();
+        }
+        for (context.method = method, context.arg = arg;;) {
+          var delegate = context.delegate;
+          if (delegate) {
+            var delegateResult = maybeInvokeDelegate(delegate, context);
+            if (delegateResult) {
+              if (delegateResult === ContinueSentinel) continue;
+              return delegateResult;
+            }
+          }
+          if ("next" === context.method) context.sent = context._sent = context.arg;else if ("throw" === context.method) {
+            if ("suspendedStart" === state) throw state = "completed", context.arg;
+            context.dispatchException(context.arg);
+          } else "return" === context.method && context.abrupt("return", context.arg);
+          state = "executing";
+          var record = tryCatch(innerFn, self, context);
+          if ("normal" === record.type) {
+            if (state = context.done ? "completed" : "suspendedYield", record.arg === ContinueSentinel) continue;
+            return {
+              value: record.arg,
+              done: context.done
+            };
+          }
+          "throw" === record.type && (state = "completed", context.method = "throw", context.arg = record.arg);
+        }
+      };
+    }(innerFn, self, context), generator;
   }
-  exports.wrap = wrap;
-
-  // Try/catch helper to minimize deoptimizations. Returns a completion
-  // record like context.tryEntries[i].completion. This interface could
-  // have been (and was previously) designed to take a closure to be
-  // invoked without arguments, but in all the cases we care about we
-  // already have an existing method we want to call, so there's no need
-  // to create a new function object. We can even get away with assuming
-  // the method takes exactly one argument, since that happens to be true
-  // in every case, so we don't have to touch the arguments object. The
-  // only additional allocation required is the completion record, which
-  // has a stable shape and so hopefully should be cheap to allocate.
   function tryCatch(fn, obj, arg) {
     try {
-      return { type: "normal", arg: fn.call(obj, arg) };
+      return {
+        type: "normal",
+        arg: fn.call(obj, arg)
+      };
     } catch (err) {
-      return { type: "throw", arg: err };
+      return {
+        type: "throw",
+        arg: err
+      };
     }
   }
-
-  var GenStateSuspendedStart = "suspendedStart";
-  var GenStateSuspendedYield = "suspendedYield";
-  var GenStateExecuting = "executing";
-  var GenStateCompleted = "completed";
-
-  // Returning this object from the innerFn has the same effect as
-  // breaking out of the dispatch switch statement.
+  exports.wrap = wrap;
   var ContinueSentinel = {};
-
-  // Dummy constructor functions that we use as the .constructor and
-  // .constructor.prototype properties for functions that return Generator
-  // objects. For full spec compliance, you may wish to configure your
-  // minifier not to mangle the names of these two functions.
   function Generator() {}
   function GeneratorFunction() {}
   function GeneratorFunctionPrototype() {}
-
-  // This is a polyfill for %IteratorPrototype% for environments that
-  // don't natively support it.
   var IteratorPrototype = {};
   define(IteratorPrototype, iteratorSymbol, function () {
     return this;
   });
-
-  var getProto = Object.getPrototypeOf;
-  var NativeIteratorPrototype = getProto && getProto(getProto(values([])));
-  if (NativeIteratorPrototype &&
-      NativeIteratorPrototype !== Op &&
-      hasOwn.call(NativeIteratorPrototype, iteratorSymbol)) {
-    // This environment has a native %IteratorPrototype%; use it instead
-    // of the polyfill.
-    IteratorPrototype = NativeIteratorPrototype;
-  }
-
-  var Gp = GeneratorFunctionPrototype.prototype =
-    Generator.prototype = Object.create(IteratorPrototype);
-  GeneratorFunction.prototype = GeneratorFunctionPrototype;
-  define(Gp, "constructor", GeneratorFunctionPrototype);
-  define(GeneratorFunctionPrototype, "constructor", GeneratorFunction);
-  GeneratorFunction.displayName = define(
-    GeneratorFunctionPrototype,
-    toStringTagSymbol,
-    "GeneratorFunction"
-  );
-
-  // Helper for defining the .next, .throw, and .return methods of the
-  // Iterator interface in terms of a single ._invoke method.
+  var getProto = Object.getPrototypeOf,
+    NativeIteratorPrototype = getProto && getProto(getProto(values([])));
+  NativeIteratorPrototype && NativeIteratorPrototype !== Op && hasOwn.call(NativeIteratorPrototype, iteratorSymbol) && (IteratorPrototype = NativeIteratorPrototype);
+  var Gp = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(IteratorPrototype);
   function defineIteratorMethods(prototype) {
-    ["next", "throw", "return"].forEach(function(method) {
-      define(prototype, method, function(arg) {
+    ["next", "throw", "return"].forEach(function (method) {
+      define(prototype, method, function (arg) {
         return this._invoke(method, arg);
       });
     });
   }
-
-  exports.isGeneratorFunction = function(genFun) {
-    var ctor = typeof genFun === "function" && genFun.constructor;
-    return ctor
-      ? ctor === GeneratorFunction ||
-        // For the native GeneratorFunction constructor, the best we can
-        // do is to check its .name property.
-        (ctor.displayName || ctor.name) === "GeneratorFunction"
-      : false;
-  };
-
-  exports.mark = function(genFun) {
-    if (Object.setPrototypeOf) {
-      Object.setPrototypeOf(genFun, GeneratorFunctionPrototype);
-    } else {
-      genFun.__proto__ = GeneratorFunctionPrototype;
-      define(genFun, toStringTagSymbol, "GeneratorFunction");
-    }
-    genFun.prototype = Object.create(Gp);
-    return genFun;
-  };
-
-  // Within the body of any async function, `await x` is transformed to
-  // `yield regeneratorRuntime.awrap(x)`, so that the runtime can test
-  // `hasOwn.call(value, "__await")` to determine if the yielded value is
-  // meant to be awaited.
-  exports.awrap = function(arg) {
-    return { __await: arg };
-  };
-
   function AsyncIterator(generator, PromiseImpl) {
     function invoke(method, arg, resolve, reject) {
       var record = tryCatch(generator[method], generator, arg);
-      if (record.type === "throw") {
-        reject(record.arg);
-      } else {
-        var result = record.arg;
-        var value = result.value;
-        if (value &&
-            typeof value === "object" &&
-            hasOwn.call(value, "__await")) {
-          return PromiseImpl.resolve(value.__await).then(function(value) {
-            invoke("next", value, resolve, reject);
-          }, function(err) {
-            invoke("throw", err, resolve, reject);
-          });
-        }
-
-        return PromiseImpl.resolve(value).then(function(unwrapped) {
-          // When a yielded Promise is resolved, its final value becomes
-          // the .value of the Promise<{value,done}> result for the
-          // current iteration.
-          result.value = unwrapped;
-          resolve(result);
-        }, function(error) {
-          // If a rejected Promise was yielded, throw the rejection back
-          // into the async generator function so it can be handled there.
+      if ("throw" !== record.type) {
+        var result = record.arg,
+          value = result.value;
+        return value && "object" == _typeof(value) && hasOwn.call(value, "__await") ? PromiseImpl.resolve(value.__await).then(function (value) {
+          invoke("next", value, resolve, reject);
+        }, function (err) {
+          invoke("throw", err, resolve, reject);
+        }) : PromiseImpl.resolve(value).then(function (unwrapped) {
+          result.value = unwrapped, resolve(result);
+        }, function (error) {
           return invoke("throw", error, resolve, reject);
         });
       }
+      reject(record.arg);
     }
-
     var previousPromise;
-
-    function enqueue(method, arg) {
+    this._invoke = function (method, arg) {
       function callInvokeWithMethodAndArg() {
-        return new PromiseImpl(function(resolve, reject) {
+        return new PromiseImpl(function (resolve, reject) {
           invoke(method, arg, resolve, reject);
         });
       }
-
-      return previousPromise =
-        // If enqueue has been called before, then we want to wait until
-        // all previous Promises have been resolved before calling invoke,
-        // so that results are always delivered in the correct order. If
-        // enqueue has not been called before, then it is important to
-        // call invoke immediately, without waiting on a callback to fire,
-        // so that the async generator function has the opportunity to do
-        // any necessary setup in a predictable way. This predictability
-        // is why the Promise constructor synchronously invokes its
-        // executor callback, and why async functions synchronously
-        // execute code before the first await. Since we implement simple
-        // async functions in terms of async generators, it is especially
-        // important to get this right, even though it requires care.
-        previousPromise ? previousPromise.then(
-          callInvokeWithMethodAndArg,
-          // Avoid propagating failures to Promises returned by later
-          // invocations of the iterator.
-          callInvokeWithMethodAndArg
-        ) : callInvokeWithMethodAndArg();
-    }
-
-    // Define the unified helper method that is used to implement .next,
-    // .throw, and .return (see defineIteratorMethods).
-    this._invoke = enqueue;
-  }
-
-  defineIteratorMethods(AsyncIterator.prototype);
-  define(AsyncIterator.prototype, asyncIteratorSymbol, function () {
-    return this;
-  });
-  exports.AsyncIterator = AsyncIterator;
-
-  // Note that simple async functions are implemented on top of
-  // AsyncIterator objects; they just return a Promise for the value of
-  // the final result produced by the iterator.
-  exports.async = function(innerFn, outerFn, self, tryLocsList, PromiseImpl) {
-    if (PromiseImpl === void 0) PromiseImpl = Promise;
-
-    var iter = new AsyncIterator(
-      wrap(innerFn, outerFn, self, tryLocsList),
-      PromiseImpl
-    );
-
-    return exports.isGeneratorFunction(outerFn)
-      ? iter // If outerFn is a generator, return the full iterator.
-      : iter.next().then(function(result) {
-          return result.done ? result.value : iter.next();
-        });
-  };
-
-  function makeInvokeMethod(innerFn, self, context) {
-    var state = GenStateSuspendedStart;
-
-    return function invoke(method, arg) {
-      if (state === GenStateExecuting) {
-        throw new Error("Generator is already running");
-      }
-
-      if (state === GenStateCompleted) {
-        if (method === "throw") {
-          throw arg;
-        }
-
-        // Be forgiving, per 25.3.3.3.3 of the spec:
-        // https://people.mozilla.org/~jorendorff/es6-draft.html#sec-generatorresume
-        return doneResult();
-      }
-
-      context.method = method;
-      context.arg = arg;
-
-      while (true) {
-        var delegate = context.delegate;
-        if (delegate) {
-          var delegateResult = maybeInvokeDelegate(delegate, context);
-          if (delegateResult) {
-            if (delegateResult === ContinueSentinel) continue;
-            return delegateResult;
-          }
-        }
-
-        if (context.method === "next") {
-          // Setting context._sent for legacy support of Babel's
-          // function.sent implementation.
-          context.sent = context._sent = context.arg;
-
-        } else if (context.method === "throw") {
-          if (state === GenStateSuspendedStart) {
-            state = GenStateCompleted;
-            throw context.arg;
-          }
-
-          context.dispatchException(context.arg);
-
-        } else if (context.method === "return") {
-          context.abrupt("return", context.arg);
-        }
-
-        state = GenStateExecuting;
-
-        var record = tryCatch(innerFn, self, context);
-        if (record.type === "normal") {
-          // If an exception is thrown from innerFn, we leave state ===
-          // GenStateExecuting and loop back for another invocation.
-          state = context.done
-            ? GenStateCompleted
-            : GenStateSuspendedYield;
-
-          if (record.arg === ContinueSentinel) {
-            continue;
-          }
-
-          return {
-            value: record.arg,
-            done: context.done
-          };
-
-        } else if (record.type === "throw") {
-          state = GenStateCompleted;
-          // Dispatch the exception by looping back around to the
-          // context.dispatchException(context.arg) call above.
-          context.method = "throw";
-          context.arg = record.arg;
-        }
-      }
+      return previousPromise = previousPromise ? previousPromise.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg();
     };
   }
-
-  // Call delegate.iterator[context.method](context.arg) and handle the
-  // result, either by returning a { value, done } result from the
-  // delegate iterator, or by modifying context.method and context.arg,
-  // setting context.delegate to null, and returning the ContinueSentinel.
   function maybeInvokeDelegate(delegate, context) {
     var method = delegate.iterator[context.method];
-    if (method === undefined$1) {
-      // A .throw or .return when the delegate iterator has no .throw
-      // method always terminates the yield* loop.
-      context.delegate = null;
-
-      if (context.method === "throw") {
-        // Note: ["return"] must be used for ES3 parsing compatibility.
-        if (delegate.iterator["return"]) {
-          // If the delegate iterator has a return method, give it a
-          // chance to clean up.
-          context.method = "return";
-          context.arg = undefined$1;
-          maybeInvokeDelegate(delegate, context);
-
-          if (context.method === "throw") {
-            // If maybeInvokeDelegate(context) changed context.method from
-            // "return" to "throw", let that override the TypeError below.
-            return ContinueSentinel;
-          }
-        }
-
-        context.method = "throw";
-        context.arg = new TypeError(
-          "The iterator does not provide a 'throw' method");
+    if (undefined === method) {
+      if (context.delegate = null, "throw" === context.method) {
+        if (delegate.iterator["return"] && (context.method = "return", context.arg = undefined, maybeInvokeDelegate(delegate, context), "throw" === context.method)) return ContinueSentinel;
+        context.method = "throw", context.arg = new TypeError("The iterator does not provide a 'throw' method");
       }
-
       return ContinueSentinel;
     }
-
     var record = tryCatch(method, delegate.iterator, context.arg);
-
-    if (record.type === "throw") {
-      context.method = "throw";
-      context.arg = record.arg;
-      context.delegate = null;
-      return ContinueSentinel;
-    }
-
+    if ("throw" === record.type) return context.method = "throw", context.arg = record.arg, context.delegate = null, ContinueSentinel;
     var info = record.arg;
-
-    if (! info) {
-      context.method = "throw";
-      context.arg = new TypeError("iterator result is not an object");
-      context.delegate = null;
-      return ContinueSentinel;
-    }
-
-    if (info.done) {
-      // Assign the result of the finished delegate to the temporary
-      // variable specified by delegate.resultName (see delegateYield).
-      context[delegate.resultName] = info.value;
-
-      // Resume execution at the desired location (see delegateYield).
-      context.next = delegate.nextLoc;
-
-      // If context.method was "throw" but the delegate handled the
-      // exception, let the outer generator proceed normally. If
-      // context.method was "next", forget context.arg since it has been
-      // "consumed" by the delegate iterator. If context.method was
-      // "return", allow the original .return call to continue in the
-      // outer generator.
-      if (context.method !== "return") {
-        context.method = "next";
-        context.arg = undefined$1;
-      }
-
-    } else {
-      // Re-yield the result returned by the delegate method.
-      return info;
-    }
-
-    // The delegate iterator is finished, so forget it and continue with
-    // the outer generator.
-    context.delegate = null;
-    return ContinueSentinel;
+    return info ? info.done ? (context[delegate.resultName] = info.value, context.next = delegate.nextLoc, "return" !== context.method && (context.method = "next", context.arg = undefined), context.delegate = null, ContinueSentinel) : info : (context.method = "throw", context.arg = new TypeError("iterator result is not an object"), context.delegate = null, ContinueSentinel);
   }
-
-  // Define Generator.prototype.{next,throw,return} in terms of the
-  // unified ._invoke helper method.
-  defineIteratorMethods(Gp);
-
-  define(Gp, toStringTagSymbol, "Generator");
-
-  // A Generator should always return itself as the iterator object when the
-  // @@iterator function is called on it. Some browsers' implementations of the
-  // iterator prototype chain incorrectly implement this, causing the Generator
-  // object to not be returned from this call. This ensures that doesn't happen.
-  // See https://github.com/facebook/regenerator/issues/274 for more details.
-  define(Gp, iteratorSymbol, function() {
-    return this;
-  });
-
-  define(Gp, "toString", function() {
-    return "[object Generator]";
-  });
-
   function pushTryEntry(locs) {
-    var entry = { tryLoc: locs[0] };
-
-    if (1 in locs) {
-      entry.catchLoc = locs[1];
-    }
-
-    if (2 in locs) {
-      entry.finallyLoc = locs[2];
-      entry.afterLoc = locs[3];
-    }
-
-    this.tryEntries.push(entry);
+    var entry = {
+      tryLoc: locs[0]
+    };
+    1 in locs && (entry.catchLoc = locs[1]), 2 in locs && (entry.finallyLoc = locs[2], entry.afterLoc = locs[3]), this.tryEntries.push(entry);
   }
-
   function resetTryEntry(entry) {
     var record = entry.completion || {};
-    record.type = "normal";
-    delete record.arg;
-    entry.completion = record;
+    record.type = "normal", delete record.arg, entry.completion = record;
   }
-
   function Context(tryLocsList) {
-    // The root entry object (effectively a try statement without a catch
-    // or a finally block) gives us a place to store values thrown from
-    // locations where there is no enclosing try statement.
-    this.tryEntries = [{ tryLoc: "root" }];
-    tryLocsList.forEach(pushTryEntry, this);
-    this.reset(true);
+    this.tryEntries = [{
+      tryLoc: "root"
+    }], tryLocsList.forEach(pushTryEntry, this), this.reset(!0);
   }
-
-  exports.keys = function(object) {
+  function values(iterable) {
+    if (iterable) {
+      var iteratorMethod = iterable[iteratorSymbol];
+      if (iteratorMethod) return iteratorMethod.call(iterable);
+      if ("function" == typeof iterable.next) return iterable;
+      if (!isNaN(iterable.length)) {
+        var i = -1,
+          next = function next() {
+            for (; ++i < iterable.length;) {
+              if (hasOwn.call(iterable, i)) return next.value = iterable[i], next.done = !1, next;
+            }
+            return next.value = undefined, next.done = !0, next;
+          };
+        return next.next = next;
+      }
+    }
+    return {
+      next: doneResult
+    };
+  }
+  function doneResult() {
+    return {
+      value: undefined,
+      done: !0
+    };
+  }
+  return GeneratorFunction.prototype = GeneratorFunctionPrototype, define(Gp, "constructor", GeneratorFunctionPrototype), define(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, toStringTagSymbol, "GeneratorFunction"), exports.isGeneratorFunction = function (genFun) {
+    var ctor = "function" == typeof genFun && genFun.constructor;
+    return !!ctor && (ctor === GeneratorFunction || "GeneratorFunction" === (ctor.displayName || ctor.name));
+  }, exports.mark = function (genFun) {
+    return Object.setPrototypeOf ? Object.setPrototypeOf(genFun, GeneratorFunctionPrototype) : (genFun.__proto__ = GeneratorFunctionPrototype, define(genFun, toStringTagSymbol, "GeneratorFunction")), genFun.prototype = Object.create(Gp), genFun;
+  }, exports.awrap = function (arg) {
+    return {
+      __await: arg
+    };
+  }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, asyncIteratorSymbol, function () {
+    return this;
+  }), exports.AsyncIterator = AsyncIterator, exports.async = function (innerFn, outerFn, self, tryLocsList, PromiseImpl) {
+    void 0 === PromiseImpl && (PromiseImpl = Promise);
+    var iter = new AsyncIterator(wrap(innerFn, outerFn, self, tryLocsList), PromiseImpl);
+    return exports.isGeneratorFunction(outerFn) ? iter : iter.next().then(function (result) {
+      return result.done ? result.value : iter.next();
+    });
+  }, defineIteratorMethods(Gp), define(Gp, toStringTagSymbol, "Generator"), define(Gp, iteratorSymbol, function () {
+    return this;
+  }), define(Gp, "toString", function () {
+    return "[object Generator]";
+  }), exports.keys = function (object) {
     var keys = [];
     for (var key in object) {
       keys.push(key);
     }
-    keys.reverse();
-
-    // Rather than returning an object with a next method, we keep
-    // things simple and return the next function itself.
-    return function next() {
-      while (keys.length) {
+    return keys.reverse(), function next() {
+      for (; keys.length;) {
         var key = keys.pop();
-        if (key in object) {
-          next.value = key;
-          next.done = false;
-          return next;
-        }
+        if (key in object) return next.value = key, next.done = !1, next;
       }
-
-      // To avoid creating an additional object, we just hang the .value
-      // and .done properties off the next function object itself. This
-      // also ensures that the minifier will not anonymize the function.
-      next.done = true;
-      return next;
+      return next.done = !0, next;
     };
-  };
-
-  function values(iterable) {
-    if (iterable) {
-      var iteratorMethod = iterable[iteratorSymbol];
-      if (iteratorMethod) {
-        return iteratorMethod.call(iterable);
-      }
-
-      if (typeof iterable.next === "function") {
-        return iterable;
-      }
-
-      if (!isNaN(iterable.length)) {
-        var i = -1, next = function next() {
-          while (++i < iterable.length) {
-            if (hasOwn.call(iterable, i)) {
-              next.value = iterable[i];
-              next.done = false;
-              return next;
-            }
-          }
-
-          next.value = undefined$1;
-          next.done = true;
-
-          return next;
-        };
-
-        return next.next = next;
-      }
-    }
-
-    // Return an iterator with no values.
-    return { next: doneResult };
-  }
-  exports.values = values;
-
-  function doneResult() {
-    return { value: undefined$1, done: true };
-  }
-
-  Context.prototype = {
+  }, exports.values = values, Context.prototype = {
     constructor: Context,
-
-    reset: function(skipTempReset) {
-      this.prev = 0;
-      this.next = 0;
-      // Resetting context._sent for legacy support of Babel's
-      // function.sent implementation.
-      this.sent = this._sent = undefined$1;
-      this.done = false;
-      this.delegate = null;
-
-      this.method = "next";
-      this.arg = undefined$1;
-
-      this.tryEntries.forEach(resetTryEntry);
-
-      if (!skipTempReset) {
-        for (var name in this) {
-          // Not sure about the optimal order of these conditions:
-          if (name.charAt(0) === "t" &&
-              hasOwn.call(this, name) &&
-              !isNaN(+name.slice(1))) {
-            this[name] = undefined$1;
-          }
-        }
+    reset: function reset(skipTempReset) {
+      if (this.prev = 0, this.next = 0, this.sent = this._sent = undefined, this.done = !1, this.delegate = null, this.method = "next", this.arg = undefined, this.tryEntries.forEach(resetTryEntry), !skipTempReset) for (var name in this) {
+        "t" === name.charAt(0) && hasOwn.call(this, name) && !isNaN(+name.slice(1)) && (this[name] = undefined);
       }
     },
-
-    stop: function() {
-      this.done = true;
-
-      var rootEntry = this.tryEntries[0];
-      var rootRecord = rootEntry.completion;
-      if (rootRecord.type === "throw") {
-        throw rootRecord.arg;
-      }
-
+    stop: function stop() {
+      this.done = !0;
+      var rootRecord = this.tryEntries[0].completion;
+      if ("throw" === rootRecord.type) throw rootRecord.arg;
       return this.rval;
     },
-
-    dispatchException: function(exception) {
-      if (this.done) {
-        throw exception;
-      }
-
+    dispatchException: function dispatchException(exception) {
+      if (this.done) throw exception;
       var context = this;
       function handle(loc, caught) {
-        record.type = "throw";
-        record.arg = exception;
-        context.next = loc;
-
-        if (caught) {
-          // If the dispatched exception was caught by a catch block,
-          // then let that catch block handle the exception normally.
-          context.method = "next";
-          context.arg = undefined$1;
-        }
-
-        return !! caught;
+        return record.type = "throw", record.arg = exception, context.next = loc, caught && (context.method = "next", context.arg = undefined), !!caught;
       }
-
       for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-        var record = entry.completion;
-
-        if (entry.tryLoc === "root") {
-          // Exception thrown outside of any try block that could handle
-          // it, so set the completion value of the entire function to
-          // throw the exception.
-          return handle("end");
-        }
-
+        var entry = this.tryEntries[i],
+          record = entry.completion;
+        if ("root" === entry.tryLoc) return handle("end");
         if (entry.tryLoc <= this.prev) {
-          var hasCatch = hasOwn.call(entry, "catchLoc");
-          var hasFinally = hasOwn.call(entry, "finallyLoc");
-
+          var hasCatch = hasOwn.call(entry, "catchLoc"),
+            hasFinally = hasOwn.call(entry, "finallyLoc");
           if (hasCatch && hasFinally) {
-            if (this.prev < entry.catchLoc) {
-              return handle(entry.catchLoc, true);
-            } else if (this.prev < entry.finallyLoc) {
-              return handle(entry.finallyLoc);
-            }
-
+            if (this.prev < entry.catchLoc) return handle(entry.catchLoc, !0);
+            if (this.prev < entry.finallyLoc) return handle(entry.finallyLoc);
           } else if (hasCatch) {
-            if (this.prev < entry.catchLoc) {
-              return handle(entry.catchLoc, true);
-            }
-
-          } else if (hasFinally) {
-            if (this.prev < entry.finallyLoc) {
-              return handle(entry.finallyLoc);
-            }
-
+            if (this.prev < entry.catchLoc) return handle(entry.catchLoc, !0);
           } else {
-            throw new Error("try statement without catch or finally");
+            if (!hasFinally) throw new Error("try statement without catch or finally");
+            if (this.prev < entry.finallyLoc) return handle(entry.finallyLoc);
           }
         }
       }
     },
-
-    abrupt: function(type, arg) {
+    abrupt: function abrupt(type, arg) {
       for (var i = this.tryEntries.length - 1; i >= 0; --i) {
         var entry = this.tryEntries[i];
-        if (entry.tryLoc <= this.prev &&
-            hasOwn.call(entry, "finallyLoc") &&
-            this.prev < entry.finallyLoc) {
+        if (entry.tryLoc <= this.prev && hasOwn.call(entry, "finallyLoc") && this.prev < entry.finallyLoc) {
           var finallyEntry = entry;
           break;
         }
       }
-
-      if (finallyEntry &&
-          (type === "break" ||
-           type === "continue") &&
-          finallyEntry.tryLoc <= arg &&
-          arg <= finallyEntry.finallyLoc) {
-        // Ignore the finally entry if control is not jumping to a
-        // location outside the try/catch block.
-        finallyEntry = null;
-      }
-
+      finallyEntry && ("break" === type || "continue" === type) && finallyEntry.tryLoc <= arg && arg <= finallyEntry.finallyLoc && (finallyEntry = null);
       var record = finallyEntry ? finallyEntry.completion : {};
-      record.type = type;
-      record.arg = arg;
-
-      if (finallyEntry) {
-        this.method = "next";
-        this.next = finallyEntry.finallyLoc;
-        return ContinueSentinel;
-      }
-
-      return this.complete(record);
+      return record.type = type, record.arg = arg, finallyEntry ? (this.method = "next", this.next = finallyEntry.finallyLoc, ContinueSentinel) : this.complete(record);
     },
-
-    complete: function(record, afterLoc) {
-      if (record.type === "throw") {
-        throw record.arg;
-      }
-
-      if (record.type === "break" ||
-          record.type === "continue") {
-        this.next = record.arg;
-      } else if (record.type === "return") {
-        this.rval = this.arg = record.arg;
-        this.method = "return";
-        this.next = "end";
-      } else if (record.type === "normal" && afterLoc) {
-        this.next = afterLoc;
-      }
-
-      return ContinueSentinel;
+    complete: function complete(record, afterLoc) {
+      if ("throw" === record.type) throw record.arg;
+      return "break" === record.type || "continue" === record.type ? this.next = record.arg : "return" === record.type ? (this.rval = this.arg = record.arg, this.method = "return", this.next = "end") : "normal" === record.type && afterLoc && (this.next = afterLoc), ContinueSentinel;
     },
-
-    finish: function(finallyLoc) {
+    finish: function finish(finallyLoc) {
       for (var i = this.tryEntries.length - 1; i >= 0; --i) {
         var entry = this.tryEntries[i];
-        if (entry.finallyLoc === finallyLoc) {
-          this.complete(entry.completion, entry.afterLoc);
-          resetTryEntry(entry);
-          return ContinueSentinel;
-        }
+        if (entry.finallyLoc === finallyLoc) return this.complete(entry.completion, entry.afterLoc), resetTryEntry(entry), ContinueSentinel;
       }
     },
-
-    "catch": function(tryLoc) {
+    "catch": function _catch(tryLoc) {
       for (var i = this.tryEntries.length - 1; i >= 0; --i) {
         var entry = this.tryEntries[i];
         if (entry.tryLoc === tryLoc) {
           var record = entry.completion;
-          if (record.type === "throw") {
+          if ("throw" === record.type) {
             var thrown = record.arg;
             resetTryEntry(entry);
           }
           return thrown;
         }
       }
-
-      // The context.catch method must only be called with a location
-      // argument that corresponds to a known catch block.
       throw new Error("illegal catch attempt");
     },
-
-    delegateYield: function(iterable, resultName, nextLoc) {
-      this.delegate = {
+    delegateYield: function delegateYield(iterable, resultName, nextLoc) {
+      return this.delegate = {
         iterator: values(iterable),
         resultName: resultName,
         nextLoc: nextLoc
-      };
-
-      if (this.method === "next") {
-        // Deliberately forget the last sent value so that we don't
-        // accidentally pass it on to the delegate.
-        this.arg = undefined$1;
-      }
-
-      return ContinueSentinel;
+      }, "next" === this.method && (this.arg = undefined), ContinueSentinel;
     }
-  };
+  }, exports;
+}
+module.exports = _regeneratorRuntime, module.exports.__esModule = true, module.exports["default"] = module.exports;
+});
 
-  // Regardless of whether this script is executing as a CommonJS module
-  // or not, return the runtime object so that we can declare the variable
-  // regeneratorRuntime in the outer scope, which allows this module to be
-  // injected easily by `bin/regenerator --include-runtime script.js`.
-  return exports;
+// TODO(Babel 8): Remove this file.
 
-}(
-  // If this script is executing as a CommonJS module, use module.exports
-  // as the regeneratorRuntime namespace. Otherwise create a new empty
-  // object. Either way, the resulting object will be used to initialize
-  // the regeneratorRuntime variable at the top of this file.
-  module.exports 
-));
+var runtime = regeneratorRuntime$1();
+var regenerator = runtime;
 
+// Copied from https://github.com/facebook/regenerator/blob/main/packages/runtime/runtime.js#L736=
 try {
   regeneratorRuntime = runtime;
 } catch (accidentalStrictMode) {
-  // This module should not be running in strict mode, so the above
-  // assignment should always work unless something is misconfigured. Just
-  // in case runtime.js accidentally runs in strict mode, in modern engines
-  // we can explicitly access globalThis. In older engines we can escape
-  // strict mode using a global Function call. This could conceivably fail
-  // if a Content Security Policy forbids using Function, but in that case
-  // the proper solution is to fix the accidental strict mode problem. If
-  // you've misconfigured your bundler to force strict mode and applied a
-  // CSP to forbid Function, and you're not willing to fix either of those
-  // problems, please detail your unique predicament in a GitHub issue.
   if (typeof globalThis === "object") {
     globalThis.regeneratorRuntime = runtime;
   } else {
     Function("r", "regeneratorRuntime = r")(runtime);
   }
 }
-});
-
-var regenerator = runtime_1;
 
 function _arrayWithHoles$1(arr) {
   if (Array.isArray(arr)) return arr;
@@ -4852,18 +4412,14 @@ function _arrayWithHoles$1(arr) {
 
 function _iterableToArrayLimit$1(arr, i) {
   var _i = arr == null ? null : typeof Symbol !== "undefined" && arr[Symbol.iterator] || arr["@@iterator"];
-
   if (_i == null) return;
   var _arr = [];
   var _n = true;
   var _d = false;
-
   var _s, _e;
-
   try {
     for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) {
       _arr.push(_s.value);
-
       if (i && _arr.length === i) break;
     }
   } catch (err) {
@@ -4876,7 +4432,6 @@ function _iterableToArrayLimit$1(arr, i) {
       if (_d) throw _e;
     }
   }
-
   return _arr;
 }
 
@@ -4904,33 +4459,26 @@ function useEvent(fn) {
 
 var ClosableProvider = (function (props) {
   var _useState = useState(props.closable || true),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      closable = _useState2[0],
-      setClosable = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    closable = _useState2[0],
+    setClosable = _useState2[1];
   var _useState3 = useState(true),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      open = _useState4[0],
-      setOpen = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    open = _useState4[0],
+    setOpen = _useState4[1];
   var _useContext = useContext(UpdatableContext),
-      setUpdatable = _useContext.setUpdatable;
-
+    setUpdatable = _useContext.setUpdatable;
   var close = useEvent(function () {
     if (props.closable === false) {
       return;
     }
-
     if (!closable) {
       return;
     }
-
     var close = true;
-
     if (typeof closable === 'string') {
       close = confirm(closable);
     }
-
     if (close) {
       setUpdatable(false);
       setOpen(false);
@@ -4951,7 +4499,6 @@ var ClosableProvider = (function (props) {
         return _msg;
       }
     };
-
     window.addEventListener('beforeunload', preventReload);
     return function () {
       window.removeEventListener('beforeunload', preventReload);
@@ -4979,21 +4526,16 @@ var debounce = (function (fn, wait) {
     for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
       args[_key] = arguments[_key];
     }
-
     var context = this;
-
     var later = function later() {
       timerId = null;
-
       if (!immediate) {
         fn.apply(context, args);
       }
     };
-
     var callNow = immediate && !timerId;
     clearTimeout(timerId);
     timerId = setTimeout(later, wait);
-
     if (callNow) {
       fn.apply(context, args);
     }
@@ -5039,12 +4581,10 @@ var CloseIcon = (function () {
 
 var Dialog$1 = (function (props) {
   var _useContext = useContext(NavigateStackContext),
-      navigate = _useContext.navigate;
-
+    navigate = _useContext.navigate;
   var _useContext2 = useContext(ClosableContext),
-      close = _useContext2.close,
-      closable = _useContext2.closable;
-
+    close = _useContext2.close,
+    closable = _useContext2.closable;
   return /*#__PURE__*/React.createElement("div", {
     className: ["Dialog", props.className].join(' ')
   }, /*#__PURE__*/React.createElement("div", {
@@ -5090,13 +4630,11 @@ var initMobileAppDebug = function initMobileAppDebug() {
     // Create a script element
     var script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/eruda';
-
     script.onload = function () {
       // Initialize Eruda once the script is loaded
       window.eruda.init();
       console.log('Eruda has been initialized.');
     };
-
     document.body.appendChild(script);
   } else {
     console.log('Eruda is already loaded.');
@@ -5111,7 +4649,6 @@ var isMobile = function isMobile() {
   if (typeof window !== 'undefined') {
     return Boolean(window.matchMedia('(pointer:coarse)').matches || /Android|webOS|iPhone|iPad|iPod|BlackBerry|Opera Mini/.test(navigator.userAgent));
   }
-
   return false;
 };
 
@@ -5157,81 +4694,64 @@ var QRCodeIcon = (function (props) {
 });
 
 var KEY = '_DePayConnectDialogPreviouslyConnectedWallet';
-
 var set$1 = function set(value) {
   localStorage[KEY] = value;
 };
-
 var get$1 = function get() {
   return localStorage[KEY];
 };
 
 var ConnectWalletDialog = (function (props) {
   var _props$wallet, _props$platform14;
-
   var QRCodeElement = React.useRef();
-
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      extensionIsAvailable = _useState2[0],
-      setExtensionIsAvailable = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    extensionIsAvailable = _useState2[0],
+    setExtensionIsAvailable = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      connectAppIsAvailable = _useState4[0],
-      setConnectAppIsAvailable = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    connectAppIsAvailable = _useState4[0],
+    setConnectAppIsAvailable = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      openInAppIsAvailable = _useState6[0],
-      setOpenInAppIsAvailable = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    openInAppIsAvailable = _useState6[0],
+    setOpenInAppIsAvailable = _useState6[1];
   var _useState7 = useState(),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      copyLinkIsAvailable = _useState8[0],
-      setCopyLinkIsAvailable = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    copyLinkIsAvailable = _useState8[0],
+    setCopyLinkIsAvailable = _useState8[1];
   var _useState9 = useState(),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      scanQrAvailable = _useState10[0],
-      setScanQrAvailable = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    scanQrAvailable = _useState10[0],
+    setScanQrAvailable = _useState10[1];
   var _useState11 = useState(),
-      _useState12 = _slicedToArray$1(_useState11, 2),
-      appIsConnected = _useState12[0],
-      setAppIsConnected = _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2),
+    appIsConnected = _useState12[0],
+    setAppIsConnected = _useState12[1];
   var _useState13 = useState(),
-      _useState14 = _slicedToArray$1(_useState13, 2);
-      _useState14[0];
-      _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2);
+    _useState14[0];
+    _useState14[1];
   var _useState15 = useState(),
-      _useState16 = _slicedToArray$1(_useState15, 2),
-      connectionError = _useState16[0],
-      setConnectionError = _useState16[1];
-
+    _useState16 = _slicedToArray$1(_useState15, 2),
+    connectionError = _useState16[0],
+    setConnectionError = _useState16[1];
   var _useState17 = useState(false),
-      _useState18 = _slicedToArray$1(_useState17, 2),
-      showQRCode = _useState18[0],
-      setShowQRCode = _useState18[1];
-
+    _useState18 = _slicedToArray$1(_useState17, 2),
+    showQRCode = _useState18[0],
+    setShowQRCode = _useState18[1];
   var _useState19 = useState(false),
-      _useState20 = _slicedToArray$1(_useState19, 2),
-      showLinkCopied = _useState20[0],
-      setShowLinkCopied = _useState20[1];
-
+    _useState20 = _slicedToArray$1(_useState19, 2),
+    showLinkCopied = _useState20[0],
+    setShowLinkCopied = _useState20[1];
   var _useState21 = useState(),
-      _useState22 = _slicedToArray$1(_useState21, 2),
-      QRCode = _useState22[0],
-      setQRCode = _useState22[1];
-
+    _useState22 = _slicedToArray$1(_useState21, 2),
+    QRCode = _useState22[0],
+    setQRCode = _useState22[1];
   var _useContext = useContext(NavigateStackContext);
-      _useContext.navigate;
-
+    _useContext.navigate;
   var _useContext2 = useContext(ConfigurationContext),
-      accept = _useContext2.accept;
-
+    accept = _useContext2.accept;
   var header = /*#__PURE__*/React.createElement("div", {
     className: "PaddingTopS PaddingLeftM PaddingRightM"
   }, ((_props$wallet = props.wallet) === null || _props$wallet === void 0 ? void 0 : _props$wallet.logo) && /*#__PURE__*/React.createElement("div", {
@@ -5245,7 +4765,6 @@ var ConnectWalletDialog = (function (props) {
     className: "transparent",
     src: props.wallet.logo
   })))));
-
   var handleConnectionError = function handleConnectionError(error) {
     if (typeof error == 'string') {
       setConnectionError(error);
@@ -5253,7 +4772,6 @@ var ConnectWalletDialog = (function (props) {
       setConnectionError();
     }
   };
-
   var connectViaCopyLink = function connectViaCopyLink() {
     var wallet = new wallets[props.platform.copyLink]();
     setConnectionError();
@@ -5274,7 +4792,6 @@ var ConnectWalletDialog = (function (props) {
       props.resolve(account, wallet);
     })["catch"](handleConnectionError);
   };
-
   var getNewQRCode = function getNewQRCode() {
     return new QRCodeStyling({
       width: 340,
@@ -5292,17 +4809,14 @@ var ConnectWalletDialog = (function (props) {
       }
     });
   };
-
   var connectViaQRCode = useCallback(debounce(function () {
     var _props$platform4, _props$platform5;
-
     if ((_props$platform4 = props.platform) !== null && _props$platform4 !== void 0 && _props$platform4.solanaPay && accept && accept.every(function (accept) {
       return accept.amount;
     })) {
       props.setSolanaPayWallet(props.wallet);
       return;
     }
-
     if (typeof props.platform.qr === 'function') {
       var newQRCode = getNewQRCode();
       newQRCode.update({
@@ -5311,17 +4825,13 @@ var ConnectWalletDialog = (function (props) {
       setQRCode(newQRCode);
       return;
     }
-
     switch ((_props$platform5 = props.platform) === null || _props$platform5 === void 0 ? void 0 : _props$platform5.qr) {
       case 'WalletConnectV1':
       case 'WalletConnectV2':
         if (QRCode == undefined) {
           localStorage[atob('ZGVwYXk6d2FsbGV0czp3YzI6cHJvamVjdElk')] = atob('YjFmYzJmMDZlYTIxMDdmY2Q5OWM2OGY0MTI3MTQxYWI=');
-
           var _wallet = new wallets[props.platform.qr]();
-
           setConnectionError();
-
           _wallet.connect({
             name: props.wallet.name,
             logo: props.wallet.logo,
@@ -5339,9 +4849,7 @@ var ConnectWalletDialog = (function (props) {
             props.resolve(account, _wallet);
           })["catch"](handleConnectionError);
         }
-
         break;
-
       case 'WalletLink':
         var wallet = new wallets[props.platform.qr]();
         setConnectionError();
@@ -5364,33 +4872,27 @@ var ConnectWalletDialog = (function (props) {
   useEffect(function () {
     _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee2() {
       var _props$wallet2, _props$wallet3, _props$platform6, _props$platform7, _props$platform8, _props$platform9;
-
       var extensionIsAvailable, appIsConnected, connectAppIsAvailable, copyLinkIsAvailable, openInAppIsAvailable, scanQrAvailable;
       return regenerator.wrap(function _callee2$(_context2) {
         while (1) {
           switch (_context2.prev = _context2.next) {
             case 0:
               extensionIsAvailable = false;
-
               if (!((_props$wallet2 = props.wallet) !== null && _props$wallet2 !== void 0 && _props$wallet2.extension)) {
                 _context2.next = 7;
                 break;
               }
-
               _context2.next = 4;
               return wallets[props.wallet.extension].isAvailable();
-
             case 4:
               extensionIsAvailable = _context2.sent;
               _context2.next = 12;
               break;
-
             case 7:
               if (!((_props$wallet3 = props.wallet) !== null && _props$wallet3 !== void 0 && _props$wallet3.extensions)) {
                 _context2.next = 12;
                 break;
               }
-
               _context2.next = 10;
               return Promise.all(props.wallet.extensions.map( /*#__PURE__*/function () {
                 var _ref5 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(extension) {
@@ -5400,10 +4902,8 @@ var ConnectWalletDialog = (function (props) {
                         case 0:
                           _context.next = 2;
                           return wallets[extension].isAvailable();
-
                         case 2:
                           return _context.abrupt("return", _context.sent);
-
                         case 3:
                         case "end":
                           return _context.stop();
@@ -5411,45 +4911,34 @@ var ConnectWalletDialog = (function (props) {
                     }
                   }, _callee);
                 }));
-
                 return function (_x) {
                   return _ref5.apply(this, arguments);
                 };
               }()));
-
             case 10:
               _context2.t0 = _context2.sent.filter(Boolean).length;
               extensionIsAvailable = _context2.t0 > 0;
-
             case 12:
               setExtensionIsAvailable(extensionIsAvailable);
-
               if (!((_props$platform6 = props.platform) !== null && _props$platform6 !== void 0 && _props$platform6.connect)) {
                 _context2.next = 22;
                 break;
               }
-
               _context2.next = 16;
               return wallets[props.platform.connect].isAvailable();
-
             case 16:
               _context2.t2 = _context2.sent;
-
               if (_context2.t2) {
                 _context2.next = 19;
                 break;
               }
-
               _context2.t2 = false;
-
             case 19:
               _context2.t1 = _context2.t2;
               _context2.next = 23;
               break;
-
             case 22:
               _context2.t1 = false;
-
             case 23:
               appIsConnected = _context2.t1;
               setAppIsConnected(appIsConnected);
@@ -5463,11 +4952,9 @@ var ConnectWalletDialog = (function (props) {
                 return accept.amount;
               }) || ((_props$platform9 = props.platform) === null || _props$platform9 === void 0 ? void 0 : _props$platform9.qr) && (!showQRCode || props.platform.qr === 'WalletLink');
               setScanQrAvailable(scanQrAvailable);
-
               if (extensionIsAvailable && !connectAppIsAvailable && !copyLinkIsAvailable && !openInAppIsAvailable && !scanQrAvailable) {
                 props.connectExtension(props.wallet);
               }
-
             case 34:
             case "end":
               return _context2.stop();
@@ -5479,13 +4966,11 @@ var ConnectWalletDialog = (function (props) {
   useEffect(function () {
     if (appIsConnected !== undefined) {
       var _props$wallet4, _props$wallet4$deskto, _props$platform10, _props$platform11;
-
       setShowQRCode(!extensionIsAvailable && !isMobile() && !((_props$wallet4 = props.wallet) !== null && _props$wallet4 !== void 0 && (_props$wallet4$deskto = _props$wallet4.desktop) !== null && _props$wallet4$deskto !== void 0 && _props$wallet4$deskto["native"]) && (((_props$platform10 = props.platform) === null || _props$platform10 === void 0 ? void 0 : _props$platform10.qr) || ((_props$platform11 = props.platform) === null || _props$platform11 === void 0 ? void 0 : _props$platform11.solanaPay)));
     }
   }, [extensionIsAvailable, appIsConnected]);
   useEffect(function () {
     var _props$platform12, _props$platform13;
-
     if (showQRCode && ((_props$platform12 = props.platform) !== null && _props$platform12 !== void 0 && _props$platform12.qr || (_props$platform13 = props.platform) !== null && _props$platform13 !== void 0 && _props$platform13.solanaPay)) {
       connectViaQRCode();
     }
@@ -5496,13 +4981,11 @@ var ConnectWalletDialog = (function (props) {
       QRCode.append(QRCodeElement.current);
     }
   }, [QRCode]);
-
   if (showQRCode && (_props$platform14 = props.platform) !== null && _props$platform14 !== void 0 && _props$platform14.solanaPay && accept && accept.every(function (accept) {
     return accept.amount;
   })) {
     return null;
   }
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: true,
     header: header,
@@ -5770,33 +5253,27 @@ var isIOS = function isIOS() {
 
 var platformForWallet = (function (walletMetaData) {
   var platform;
-
   if (isMobile()) {
     if (isAndroid()) {
       var _walletMetaData$mobil;
-
       platform = (_walletMetaData$mobil = walletMetaData.mobile) === null || _walletMetaData$mobil === void 0 ? void 0 : _walletMetaData$mobil.android;
     } else if (isIOS()) {
       var _walletMetaData$mobil2;
-
       platform = (_walletMetaData$mobil2 = walletMetaData.mobile) === null || _walletMetaData$mobil2 === void 0 ? void 0 : _walletMetaData$mobil2.ios;
     }
   } else {
     platform = walletMetaData.desktop;
   }
-
   return platform;
 });
 
 var link = function link(_ref) {
   var url = _ref.url,
-      target = _ref.target,
-      wallet = _ref.wallet;
-
+    target = _ref.target,
+    wallet = _ref.wallet;
   if (url && url.length && target == '_blank' && (wallet === null || wallet === void 0 ? void 0 : wallet.name) === 'World App' && url.match('depay.com')) {
     return "https://integrate.depay.fi/redirect?to=".concat(encodeURIComponent(url));
   }
-
   return url;
 };
 
@@ -5825,7 +5302,6 @@ var safeAppUrl = (function (href) {
     href = href.replaceAll('/', '').replaceAll(':', '');
     href = "".concat(href, "://");
   }
-
   return href;
 });
 
@@ -5833,17 +5309,14 @@ var safeUniversalUrl = (function (href) {
   if (href.endsWith('/')) {
     href = href.slice(0, -1);
   }
-
   return href;
 });
 
 var SelectPlatformDialog = (function (props) {
   var _props$wallet;
-
   var blockchains = props.wallet.extensions.map(function (extension) {
     return wallets[extension].info.blockchains;
   }).flat();
-
   if (props.accept) {
     blockchains = blockchains.filter(function (blockchain) {
       return props.accept.some(function (configuration) {
@@ -5851,13 +5324,11 @@ var SelectPlatformDialog = (function (props) {
       });
     });
   }
-
   var selectBlockchain = function selectBlockchain(blockchain) {
     props.onSelect(props.wallet.extensions.find(function (extension) {
       return wallets[extension].info.blockchains.includes(blockchain);
     }));
   };
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingBottomS PaddingLeftM PaddingRightM"
@@ -5911,27 +5382,22 @@ function _defineProperty$1(obj, key, value) {
   } else {
     obj[key] = value;
   }
-
   return obj;
 }
 
 var DropDown = (function (props) {
   var _useState = useState(0),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      clickCount = _useState2[0],
-      setClickCount = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    clickCount = _useState2[0],
+    setClickCount = _useState2[1];
   useEffect(function () {
     var handleClick = function handleClick() {
       setClickCount(clickCount + 1);
-
       if (clickCount == 0) {
         return;
       }
-
       props.hide();
     };
-
     window.addEventListener('click', handleClick);
     return function () {
       window.removeEventListener('click', handleClick);
@@ -5985,89 +5451,72 @@ var throttle = (function (fn, wait) {
     var now = Date.now();
     var remaining = wait - (now - lastTime);
     var context = this;
-
     if (remaining <= 0) {
       lastTime = now;
-
       for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
         args[_key] = arguments[_key];
       }
-
       fn.apply(context, args);
-    } // else: ignore call
-
+    }
+    // else: ignore call
   };
 });
 
 function ownKeys$7(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
-
 function _objectSpread$6(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys$7(Object(source), true).forEach(function (key) { _defineProperty$1(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys$7(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 var SelectWalletList = (function (props) {
   var _useContext = useContext(ConfigurationContext),
-      walletsConfiguration = _useContext.wallets;
-
+    walletsConfiguration = _useContext.wallets;
   var allowList = (walletsConfiguration === null || walletsConfiguration === void 0 ? void 0 : walletsConfiguration.allow) || (walletsConfiguration === null || walletsConfiguration === void 0 ? void 0 : walletsConfiguration.whitelist);
   var allWallets$1;
-
   if (walletsConfiguration !== null && walletsConfiguration !== void 0 && walletsConfiguration.sort || allowList) {
     allWallets$1 = useMemo(function () {
       var adjustedWallets = _toConsumableArray$1(allWallets);
-
       if (walletsConfiguration !== null && walletsConfiguration !== void 0 && walletsConfiguration.sort) {
         walletsConfiguration.sort.forEach(function (sortedWallet, newIndex) {
           var currentListIndex = adjustedWallets.findIndex(function (unsortedWallet) {
             return unsortedWallet.name === sortedWallet;
           });
-
           if (currentListIndex > -1) {
             adjustedWallets.splice(newIndex, 0, adjustedWallets.splice(currentListIndex, 1)[0]);
           }
         });
       }
-
       if (allowList) {
         adjustedWallets = adjustedWallets.filter(function (wallet) {
           return allowList.indexOf(wallet.name) > -1;
         });
       }
-
       return adjustedWallets;
     }, [walletsConfiguration]);
   } else {
     allWallets$1 = allWallets;
   }
-
   var _useState = useState(false),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      listScrolled = _useState2[0],
-      setListScrolled = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    listScrolled = _useState2[0],
+    setListScrolled = _useState2[1];
   var throttledSetListScrolled = useCallback(throttle(function (value) {
     return setListScrolled(value);
   }, 1000), []);
-
   var handleOnScroll = function handleOnScroll(event) {
     if (!listScrolled) {
       throttledSetListScrolled(true);
     }
-
     if (event.target.scrollTop <= 0 && allWallets$1.length > 9) {
       throttledSetListScrolled(false);
     }
   };
-
   var parentElement = React.useRef();
   var fuse = new Fuse(allWallets$1, {
     keys: ['name'],
     threshold: 0.3,
     ignoreFieldNorm: true
   });
-
   var _useState3 = useState(allWallets$1),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      resultList = _useState4[0],
-      setResultList = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    resultList = _useState4[0],
+    setResultList = _useState4[1];
   var rowVirtualizer = useVirtualizer({
     count: resultList.length,
     getScrollElement: function getScrollElement() {
@@ -6081,11 +5530,9 @@ var SelectWalletList = (function (props) {
     var results = fuse.search(props.searchTerm).map(function (result) {
       return result.item;
     });
-
     if (parentElement.current) {
       parentElement.current.scrollTo(0, 0);
     }
-
     if (props.searchTerm.length) {
       setResultList(results);
     } else {
@@ -6098,7 +5545,6 @@ var SelectWalletList = (function (props) {
         props.onClickWallet(resultList[0]);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return function () {
       window.removeEventListener('keydown', handleKeyDown);
@@ -6150,74 +5596,59 @@ var SelectWalletList = (function (props) {
 });
 
 function ownKeys$6(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
-
 function _objectSpread$5(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys$6(Object(source), true).forEach(function (key) { _defineProperty$1(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys$6(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 var SelectWalletDialog = (function (props) {
   var _useState = useState(''),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      searchTerm = _useState2[0],
-      setSearchTerm = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    searchTerm = _useState2[0],
+    setSearchTerm = _useState2[1];
   var _useState3 = useState([]),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      detectedWallets = _useState4[0],
-      setDetectedWallets = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    detectedWallets = _useState4[0],
+    setDetectedWallets = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      previouslyConnectedWallet = _useState6[0],
-      setPreviouslyConnectedWallet = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    previouslyConnectedWallet = _useState6[0],
+    setPreviouslyConnectedWallet = _useState6[1];
   var _useState7 = useState(false),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      showDropDown = _useState8[0],
-      setShowDropDown = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    showDropDown = _useState8[0],
+    setShowDropDown = _useState8[1];
   var _useState9 = useState(false),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      dialogAnimationFinished = _useState10[0],
-      setDialogAnimationFinished = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    dialogAnimationFinished = _useState10[0],
+    setDialogAnimationFinished = _useState10[1];
   var _useContext = useContext(ConfigurationContext),
-      walletsConfiguration = _useContext.wallets;
-
+    walletsConfiguration = _useContext.wallets;
   var searchElement = useRef();
   var listElement = useRef();
-
   var _useContext2 = useContext(NavigateStackContext),
-      navigate = _useContext2.navigate;
-
+    navigate = _useContext2.navigate;
   var allowList = (walletsConfiguration === null || walletsConfiguration === void 0 ? void 0 : walletsConfiguration.allow) || (walletsConfiguration === null || walletsConfiguration === void 0 ? void 0 : walletsConfiguration.whitelist);
   var allWallets$1;
-
   if (walletsConfiguration !== null && walletsConfiguration !== void 0 && walletsConfiguration.sort || allowList) {
     allWallets$1 = useMemo(function () {
       var adjustedWallets = _toConsumableArray$1(allWallets);
-
       if (walletsConfiguration !== null && walletsConfiguration !== void 0 && walletsConfiguration.sort) {
         walletsConfiguration.sort.forEach(function (sortedWallet, newIndex) {
           var currentListIndex = adjustedWallets.findIndex(function (unsortedWallet) {
             return unsortedWallet.name === sortedWallet;
           });
-
           if (currentListIndex > -1) {
             adjustedWallets.splice(newIndex, 0, adjustedWallets.splice(currentListIndex, 1)[0]);
           }
         });
       }
-
       if (allowList) {
         adjustedWallets = adjustedWallets.filter(function (wallet) {
           return allowList.indexOf(wallet.name) > -1;
         });
       }
-
       return adjustedWallets;
     }, [walletsConfiguration]);
   } else {
     allWallets$1 = allWallets;
   }
-
   var onClickWallet = /*#__PURE__*/function () {
     var _ref = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(walletMetaData, wallet) {
       var platform, extensionIsAvailable;
@@ -6229,7 +5660,6 @@ var SelectWalletDialog = (function (props) {
                 _context.next = 4;
                 break;
               }
-
               if (walletMetaData.connectionType == 'app') {
                 wallet.account().then(function (account) {
                   if (account) {
@@ -6243,70 +5673,55 @@ var SelectWalletDialog = (function (props) {
                 props.connectExtension(walletMetaData);
                 navigate('ConnectWallet');
               }
-
               _context.next = 22;
               break;
-
             case 4:
               if (!isMobile()) {
                 _context.next = 20;
                 break;
               }
-
               platform = platformForWallet(walletMetaData);
-
               if (!walletMetaData.extension) {
                 _context.next = 12;
                 break;
               }
-
               _context.next = 9;
               return wallets[walletMetaData.extension].isAvailable();
-
             case 9:
               extensionIsAvailable = _context.sent;
               _context.next = 17;
               break;
-
             case 12:
               if (!walletMetaData.extensions) {
                 _context.next = 17;
                 break;
               }
-
               _context.next = 15;
               return Promise.all(walletMetaData.extensions.map(function (extension) {
                 return wallets[extension].isAvailable();
               }));
-
             case 15:
               _context.t0 = _context.sent.filter(Boolean).length;
               extensionIsAvailable = _context.t0 > 0;
-
             case 17:
               if (platform && platform.open) {
                 if (!extensionIsAvailable) {
                   props.openInApp(walletMetaData);
                 }
-
                 props.setWallet(walletMetaData);
                 navigate('ConnectWallet');
               } else {
                 if (!extensionIsAvailable) {
                   props.connectViaRedirect(walletMetaData);
                 }
-
                 props.setWallet(walletMetaData);
                 navigate('ConnectWallet');
               }
-
               _context.next = 22;
               break;
-
             case 20:
               props.setWallet(walletMetaData);
               navigate('ConnectWallet');
-
             case 22:
             case "end":
               return _context.stop();
@@ -6314,17 +5729,14 @@ var SelectWalletDialog = (function (props) {
         }
       }, _callee);
     }));
-
     return function onClickWallet(_x, _x2) {
       return _ref.apply(this, arguments);
     };
   }();
-
   useEffect(function () {
     var focusNextElement = function focusNextElement(event) {
       var focusable = Array.from(listElement.current.querySelectorAll('button.Card'));
       var index = focusable.indexOf(listElement.current.querySelector(':focus'));
-
       if (index > -1 && index < focusable.length - 1) {
         focusable[index + 1].focus();
       } else if (index < focusable.length - 1) {
@@ -6333,18 +5745,15 @@ var SelectWalletDialog = (function (props) {
         return false;
       }
     };
-
     var focusPrevElement = function focusPrevElement(event) {
       var focusable = Array.from(listElement.current.querySelectorAll('button.Card'));
       var index = focusable.indexOf(listElement.current.querySelector(':focus'));
-
       if (index == 0) {
         searchElement.current.focus();
       } else if (index > 0 && index <= focusable.length - 1) {
         focusable[index - 1].focus();
       }
     };
-
     var handleKeyDown = function handleKeyDown(event) {
       if (event.key === 'ArrowUp') {
         focusPrevElement();
@@ -6352,7 +5761,6 @@ var SelectWalletDialog = (function (props) {
         focusNextElement(event);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return function () {
       window.removeEventListener('keydown', handleKeyDown);
@@ -6368,7 +5776,6 @@ var SelectWalletDialog = (function (props) {
       var wallet = allWallets$1.find(function (wallet) {
         return wallet.name === detectedWallets[0].info.name;
       });
-
       if (wallet.autoSelect) {
         onClickWallet(wallet);
       }
@@ -6379,32 +5786,25 @@ var SelectWalletDialog = (function (props) {
     getWallets({
       drip: function drip(wallet) {
         wallets = wallets.concat(wallet);
-
         if (walletsConfiguration !== null && walletsConfiguration !== void 0 && walletsConfiguration.sort || allowList) {
           var adjustedWallets = _toConsumableArray$1(wallets);
-
           if (walletsConfiguration !== null && walletsConfiguration !== void 0 && walletsConfiguration.sort) {
             walletsConfiguration.sort.forEach(function (sortedWallet, newIndex) {
               var currentListIndex = adjustedWallets.findIndex(function (unsortedWallet) {
                 var _unsortedWallet$info;
-
                 return (unsortedWallet === null || unsortedWallet === void 0 ? void 0 : (_unsortedWallet$info = unsortedWallet.info) === null || _unsortedWallet$info === void 0 ? void 0 : _unsortedWallet$info.name) === sortedWallet;
               });
-
               if (currentListIndex > -1) {
                 adjustedWallets.splice(newIndex, 0, adjustedWallets.splice(currentListIndex, 1)[0]);
               }
             });
           }
-
           if (allowList) {
             adjustedWallets = adjustedWallets.filter(function (wallet) {
               var _wallet$info;
-
               return allowList.indexOf(wallet === null || wallet === void 0 ? void 0 : (_wallet$info = wallet.info) === null || _wallet$info === void 0 ? void 0 : _wallet$info.name) > -1;
             });
           }
-
           setDetectedWallets(adjustedWallets);
         } else {
           setDetectedWallets(wallets);
@@ -6417,7 +5817,6 @@ var SelectWalletDialog = (function (props) {
     }) || allWallets$1.find(function (wallet) {
       return wallet.name == previouslyConnectedWalletName;
     });
-
     if (previouslyConnectedWallet) {
       setPreviouslyConnectedWallet(previouslyConnectedWallet);
     }
@@ -6425,7 +5824,6 @@ var SelectWalletDialog = (function (props) {
   useEffect(function () {
     setTimeout(function () {
       setDialogAnimationFinished(true);
-
       if (!isMobile()) {
         if (searchElement.current) {
           searchElement.current.click();
@@ -6444,24 +5842,19 @@ var SelectWalletDialog = (function (props) {
     }, detectedWallets.filter(function (wallet, index, array) {
       return array.findIndex(function (target) {
         var _target$info, _wallet$info2;
-
         return (target === null || target === void 0 ? void 0 : (_target$info = target.info) === null || _target$info === void 0 ? void 0 : _target$info.name) === (wallet === null || wallet === void 0 ? void 0 : (_wallet$info2 = wallet.info) === null || _wallet$info2 === void 0 ? void 0 : _wallet$info2.name);
       }) === index;
     }).map(function (wallet, index) {
       var walletMetaData = allWallets$1.find(function (walletFromList) {
         return walletFromList.name === (wallet.info ? wallet.info.name : wallet.name);
       });
-
       if (!walletMetaData) {
         return null;
       }
-
       var connectionType = 'app';
-
       if (wallet && wallet.constructor && ![wallets.WalletConnectV1, wallets.WalletConnectV2, wallets.WalletLink].includes(wallet.constructor)) {
         connectionType = 'extension';
       }
-
       return /*#__PURE__*/React.createElement("div", {
         key: index,
         className: "PaddingBottomXS"
@@ -6636,17 +6029,14 @@ var SelectWalletDialog = (function (props) {
 
 var QuestionsGraphic = (function (props) {
   var _walletMeta, _walletMeta2, _walletMeta2$colors, _walletMeta3, _walletMeta3$colors, _walletMeta4, _walletMeta4$colors, _walletMeta5, _walletMeta5$colors, _walletMeta6, _walletMeta6$colors, _walletMeta7, _walletMeta7$colors, _walletMeta8, _walletMeta8$colors, _walletMeta9, _walletMeta9$colors, _walletMeta10, _walletMeta10$colors, _walletMeta11, _walletMeta11$colors, _walletMeta12, _walletMeta12$colors, _walletMeta13, _walletMeta13$colors, _walletMeta14, _walletMeta14$colors, _walletMeta15, _walletMeta15$colors, _walletMeta16, _walletMeta16$colors, _walletMeta17, _walletMeta17$colors, _walletMeta18, _walletMeta18$colors, _walletMeta19, _walletMeta19$colors, _walletMeta20, _walletMeta20$colors, _walletMeta21, _walletMeta21$colors, _walletMeta22, _walletMeta22$colors, _walletMeta23, _walletMeta23$colors, _walletMeta24, _walletMeta24$colors, _walletMeta25, _walletMeta25$colors, _walletMeta26, _walletMeta26$colors, _walletMeta27, _walletMeta27$colors, _walletMeta28, _walletMeta28$colors, _walletMeta29, _walletMeta29$colors, _walletMeta30, _walletMeta30$colors, _walletMeta31, _walletMeta31$colors, _walletMeta32, _walletMeta32$colors, _walletMeta33, _walletMeta33$colors, _walletMeta34, _walletMeta34$colors, _walletMeta35, _walletMeta35$colors, _walletMeta36, _walletMeta36$colors, _walletMeta37, _walletMeta37$colors, _walletMeta38, _walletMeta38$colors, _walletMeta39, _walletMeta39$colors, _walletMeta40, _walletMeta40$colors, _walletMeta41, _walletMeta41$colors, _walletMeta42, _walletMeta42$colors, _walletMeta43, _walletMeta43$colors, _walletMeta44, _walletMeta44$colors, _walletMeta45, _walletMeta45$colors, _walletMeta46, _walletMeta46$colors, _walletMeta47, _walletMeta48, _walletMeta48$colors, _walletMeta49, _walletMeta49$colors, _walletMeta50, _walletMeta50$colors, _walletMeta51, _walletMeta52, _walletMeta52$colors, _walletMeta53, _walletMeta53$colors;
-
   var walletctx = useContext(WalletContext);
   var wallet = (walletctx === null || walletctx === void 0 ? void 0 : walletctx.wallet) || (walletctx === null || walletctx === void 0 ? void 0 : walletctx.solanaPayWallet);
   var walletMeta = wallet ? allWallets.find(function (walletMeta) {
     return walletMeta.name == wallet.name;
   }) : undefined;
-
   if (!((_walletMeta = walletMeta) !== null && _walletMeta !== void 0 && _walletMeta.colors)) {
     walletMeta = undefined;
   }
-
   return /*#__PURE__*/React.createElement("svg", {
     className: "Graphic " + props.className,
     version: "1.1",
@@ -6905,56 +6295,46 @@ var WhatIsAWalletDialog = (function (props) {
 
 var ConnectStack = (function (props) {
   var _useContext = useContext(ClosableContext),
-      open = _useContext.open,
-      close = _useContext.close;
-
+    open = _useContext.open,
+    close = _useContext.close;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      wallet = _useState2[0],
-      _setWallet = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    wallet = _useState2[0],
+    _setWallet = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      navigator = _useState4[0],
-      _setNavigator = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    navigator = _useState4[0],
+    _setNavigator = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      platform = _useState6[0],
-      setPlatform = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    platform = _useState6[0],
+    setPlatform = _useState6[1];
   var _useState7 = useState(false),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      connectingExtension = _useState8[0],
-      setConnectingExtension = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    connectingExtension = _useState8[0],
+    setConnectingExtension = _useState8[1];
   var _useState9 = useState(false),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      connectingApp = _useState10[0],
-      setConnectingApp = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    connectingApp = _useState10[0],
+    setConnectingApp = _useState10[1];
   var _useState11 = useState(),
-      _useState12 = _slicedToArray$1(_useState11, 2),
-      redirectUri = _useState12[0],
-      setRedirectUri = _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2),
+    redirectUri = _useState12[0],
+    setRedirectUri = _useState12[1];
   var _useState13 = useState(),
-      _useState14 = _slicedToArray$1(_useState13, 2),
-      connectionError = _useState14[0],
-      setConnectionError = _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2),
+    connectionError = _useState14[0],
+    setConnectionError = _useState14[1];
   var _useState15 = useState({
-    blockchain: undefined
-  }),
-      _useState16 = _slicedToArray$1(_useState15, 2),
-      selection = _useState16[0];
-      _useState16[1];
-
+      blockchain: undefined
+    }),
+    _useState16 = _slicedToArray$1(_useState15, 2),
+    selection = _useState16[0];
+    _useState16[1];
   var _useState17 = useState(false),
-      _useState18 = _slicedToArray$1(_useState17, 2),
-      showConnectExtensionWarning = _useState18[0],
-      setShowConnectExtensionWarning = _useState18[1];
-
+    _useState18 = _slicedToArray$1(_useState17, 2),
+    showConnectExtensionWarning = _useState18[0],
+    setShowConnectExtensionWarning = _useState18[1];
   var resolve = function resolve(account, wallet) {
     var walletMeta = allWallets.find(function (walletMeta) {
       return walletMeta.name == wallet.name;
@@ -6966,10 +6346,8 @@ var ConnectStack = (function (props) {
       wallet: wallet
     });
   };
-
   var connectExtension = function connectExtension(wallet, extension) {
     setShowConnectExtensionWarning(false);
-
     if (extension === undefined) {
       if (wallet.extensions && props.accept) {
         var availableExtensions = wallet.extensions.filter(function (availableExtension) {
@@ -6977,7 +6355,6 @@ var ConnectStack = (function (props) {
             return wallets[availableExtension].info.blockchains.includes(configuration.blockchain);
           });
         });
-
         if (availableExtensions.length === 1) {
           extension = availableExtensions[0];
         } else if (availableExtensions.length > 1) {
@@ -6992,7 +6369,6 @@ var ConnectStack = (function (props) {
         extension = wallet.extension;
       }
     }
-
     setConnectingExtension(true);
     wallet = new wallets[extension]();
     var resetConnectingTimeout = setTimeout(function () {
@@ -7005,7 +6381,6 @@ var ConnectStack = (function (props) {
     })["catch"](function (error) {
       setConnectingExtension(false);
       clearTimeout(resetConnectingTimeout);
-
       if ((error === null || error === void 0 ? void 0 : error.code) == -32002) {
         // Request of type 'wallet_requestPermissions' already pending...
         setShowConnectExtensionWarning(true);
@@ -7014,69 +6389,56 @@ var ConnectStack = (function (props) {
       }
     });
   };
-
   var openUniversalLink = function openUniversalLink(platform, uri, name) {
     if (!platform.universal) {
       return;
     }
-
     var href = safeUniversalUrl(platform.universal);
     localStorage.setItem('WALLETCONNECT_DEEPLINK_CHOICE', JSON.stringify({
       href: href,
       name: name
     }));
-
     if (platform.encoded !== false) {
       href = "".concat(href, "/wc?uri=").concat(encodeURIComponent(uri));
     } else {
       href = "".concat(href, "/wc?uri=").concat(uri);
     }
-
     return window.open(href, '_self', 'noreferrer noopener');
   };
-
   var openNativeLink = function openNativeLink(platform, uri, name) {
     if (!platform["native"]) {
       return;
     }
-
     var href = safeAppUrl(platform["native"]);
     localStorage.setItem('WALLETCONNECT_DEEPLINK_CHOICE', JSON.stringify({
       href: href,
       name: name
     }));
-
     if (platform.encoded !== false) {
       href = "".concat(href, "wc?uri=").concat(encodeURIComponent(uri));
     } else {
       href = "".concat(href, "wc?uri=").concat(uri);
     }
-
     return window.open(href, '_self', 'noreferrer noopener');
   };
-
   var openWcLink = function openWcLink(platform, uri, name) {
     var href = 'wc://';
     localStorage.setItem('WALLETCONNECT_DEEPLINK_CHOICE', JSON.stringify({
       href: href,
       name: name
     }));
-
     if (platform.encoded !== false) {
       href = "".concat(href, "wc?uri=").concat(encodeURIComponent(uri));
     } else {
       href = "".concat(href, "wc?uri=").concat(uri);
     }
-
     window.open(href, '_self', 'noreferrer noopener');
   };
-
   var redirect = function redirect(_ref) {
     var walletMetaData = _ref.walletMetaData,
-        platform = _ref.platform,
-        uri = _ref.uri;
+      platform = _ref.platform,
+      uri = _ref.uri;
     var name = isAndroid() ? 'Android' : walletMetaData.name;
-
     if (isWebView()) {
       if (platform.universal) {
         openUniversalLink(platform, uri, name);
@@ -7091,25 +6453,19 @@ var ConnectStack = (function (props) {
       }
     }
   };
-
   var connectViaRedirect = function connectViaRedirect(walletMetaData) {
     var reconnect = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
     var platform = platformForWallet(walletMetaData);
-
     if (!platform) {
       return;
     }
-
     setConnectingApp(true);
     setTimeout(function () {
       setConnectingApp(false);
     }, 15000);
-
     if (['WalletConnectV1', 'WalletConnectV2'].includes(platform.connect)) {
       localStorage[atob('ZGVwYXk6d2FsbGV0czp3YzI6cHJvamVjdElk')] = atob('YjFmYzJmMDZlYTIxMDdmY2Q5OWM2OGY0MTI3MTQxYWI=');
-
       var _wallet = new wallets[platform.connect]();
-
       if (redirectUri) {
         return redirect({
           walletMetaData: walletMetaData,
@@ -7117,9 +6473,7 @@ var ConnectStack = (function (props) {
           uri: redirectUri
         });
       }
-
       setConnectionError();
-
       _wallet.connect({
         name: walletMetaData.name,
         logo: walletMetaData.logo,
@@ -7138,16 +6492,13 @@ var ConnectStack = (function (props) {
         resolve(account, _wallet);
       })["catch"](function (error) {
         setConnectingApp(false);
-
         if (typeof error === 'string') {
           setConnectionError(error);
         }
       });
     } else if (platform.connect === 'SolanaMobileWalletAdapter') {
       var _wallet2 = new wallets[platform.connect]();
-
       setConnectionError();
-
       _wallet2.connect({
         name: walletMetaData.name,
         logo: walletMetaData.logo
@@ -7156,25 +6507,20 @@ var ConnectStack = (function (props) {
         resolve(account, _wallet2);
       })["catch"](function (error) {
         setConnectingApp(false);
-
         if (typeof error === 'string') {
           setConnectionError(error);
         }
       });
     }
   };
-
   var openInApp = function openInApp(walletMetaData) {
     var platform = platformForWallet(walletMetaData);
-
     if (!platform || !platform.open) {
       return;
     }
-
     set$1(walletMetaData.name);
     window.open(platform.open(), '_self', 'noreferrer noopener');
   };
-
   useEffect(function () {
     delete localStorage['WALLETCONNECT_DEEPLINK_CHOICE'];
   }, []);
@@ -7188,7 +6534,6 @@ var ConnectStack = (function (props) {
       if (props.setNavigator && navigator) {
         _setNavigator(navigator);
       }
-
       if (navigator) {
         _setNavigator(navigator);
       }
@@ -7198,7 +6543,6 @@ var ConnectStack = (function (props) {
       SelectWallet: /*#__PURE__*/React.createElement(SelectWalletDialog, {
         setWallet: function setWallet(walletMetaData) {
           setPlatform(platformForWallet(walletMetaData));
-
           _setWallet(walletMetaData);
         },
         resolve: resolve,
@@ -7257,19 +6601,20 @@ function _defineProperties$1(target, props) {
     Object.defineProperty(target, descriptor.key, descriptor);
   }
 }
-
 function _createClass$1(Constructor, protoProps, staticProps) {
   if (protoProps) _defineProperties$1(Constructor.prototype, protoProps);
   if (staticProps) _defineProperties$1(Constructor, staticProps);
+  Object.defineProperty(Constructor, "prototype", {
+    writable: false
+  });
   return Constructor;
 }
 
 function _setPrototypeOf$1(o, p) {
-  _setPrototypeOf$1 = Object.setPrototypeOf || function _setPrototypeOf(o, p) {
+  _setPrototypeOf$1 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) {
     o.__proto__ = p;
     return o;
   };
-
   return _setPrototypeOf$1(o, p);
 }
 
@@ -7277,13 +6622,15 @@ function _inherits$1(subClass, superClass) {
   if (typeof superClass !== "function" && superClass !== null) {
     throw new TypeError("Super expression must either be null or a function");
   }
-
   subClass.prototype = Object.create(superClass && superClass.prototype, {
     constructor: {
       value: subClass,
       writable: true,
       configurable: true
     }
+  });
+  Object.defineProperty(subClass, "prototype", {
+    writable: false
   });
   if (superClass) _setPrototypeOf$1(subClass, superClass);
 }
@@ -7292,7 +6639,6 @@ function _assertThisInitialized$1(self) {
   if (self === void 0) {
     throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
   }
-
   return self;
 }
 
@@ -7302,12 +6648,11 @@ function _possibleConstructorReturn$1(self, call) {
   } else if (call !== void 0) {
     throw new TypeError("Derived constructors may only return object or undefined");
   }
-
   return _assertThisInitialized$1(self);
 }
 
 function _getPrototypeOf$1(o) {
-  _getPrototypeOf$1 = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) {
+  _getPrototypeOf$1 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) {
     return o.__proto__ || Object.getPrototypeOf(o);
   };
   return _getPrototypeOf$1(o);
@@ -7317,17 +6662,14 @@ var ErrorContext = /*#__PURE__*/React.createContext();
 
 var ErrorGraphic = (function (props) {
   var _walletMeta, _walletMeta2, _walletMeta2$colors, _walletMeta3, _walletMeta3$colors, _walletMeta4, _walletMeta4$colors, _walletMeta5, _walletMeta5$colors, _walletMeta6, _walletMeta6$colors, _walletMeta7, _walletMeta7$colors, _walletMeta8, _walletMeta8$colors, _walletMeta9, _walletMeta9$colors, _walletMeta10, _walletMeta10$colors, _walletMeta11, _walletMeta11$colors, _walletMeta12, _walletMeta12$colors, _walletMeta13, _walletMeta13$colors, _walletMeta14, _walletMeta14$colors, _walletMeta15, _walletMeta15$colors, _walletMeta16, _walletMeta16$colors, _walletMeta17, _walletMeta17$colors, _walletMeta18, _walletMeta18$colors, _walletMeta19, _walletMeta19$colors, _walletMeta20, _walletMeta20$colors, _walletMeta21, _walletMeta21$colors, _walletMeta22, _walletMeta22$colors, _walletMeta23, _walletMeta23$colors, _walletMeta24, _walletMeta24$colors, _walletMeta25, _walletMeta25$colors, _walletMeta26, _walletMeta26$colors, _walletMeta27, _walletMeta27$colors, _walletMeta28, _walletMeta28$colors, _walletMeta29, _walletMeta29$colors, _walletMeta30, _walletMeta30$colors, _walletMeta31, _walletMeta31$colors, _walletMeta32, _walletMeta32$colors, _walletMeta33, _walletMeta33$colors, _walletMeta34, _walletMeta34$colors, _walletMeta35, _walletMeta35$colors, _walletMeta36, _walletMeta36$colors, _walletMeta37, _walletMeta37$colors, _walletMeta38, _walletMeta38$colors, _walletMeta39, _walletMeta39$colors, _walletMeta40, _walletMeta40$colors, _walletMeta41, _walletMeta41$colors, _walletMeta42, _walletMeta42$colors, _walletMeta43, _walletMeta43$colors, _walletMeta44, _walletMeta44$colors, _walletMeta45, _walletMeta45$colors, _walletMeta46, _walletMeta46$colors, _walletMeta47, _walletMeta47$colors, _walletMeta48, _walletMeta48$colors, _walletMeta49, _walletMeta49$colors, _walletMeta50, _walletMeta50$colors, _walletMeta51, _walletMeta51$colors, _walletMeta52, _walletMeta52$colors, _walletMeta53, _walletMeta53$colors, _walletMeta54, _walletMeta54$colors, _walletMeta55, _walletMeta55$colors, _walletMeta56, _walletMeta56$colors, _walletMeta57, _walletMeta57$colors, _walletMeta58, _walletMeta58$colors, _walletMeta59, _walletMeta59$colors, _walletMeta60, _walletMeta60$colors, _walletMeta61, _walletMeta61$colors, _walletMeta62, _walletMeta62$colors, _walletMeta63, _walletMeta63$colors, _walletMeta64, _walletMeta65, _walletMeta65$colors, _walletMeta66, _walletMeta66$colors, _walletMeta67;
-
   var walletctx = useContext(WalletContext);
   var wallet = (walletctx === null || walletctx === void 0 ? void 0 : walletctx.wallet) || (walletctx === null || walletctx === void 0 ? void 0 : walletctx.solanaPayWallet);
   var walletMeta = wallet ? allWallets.find(function (walletMeta) {
     return walletMeta.name == wallet.name;
   }) : undefined;
-
   if (!((_walletMeta = walletMeta) !== null && _walletMeta !== void 0 && _walletMeta.colors)) {
     walletMeta = undefined;
   }
-
   return /*#__PURE__*/React.createElement("svg", {
     className: "Graphic " + props.className,
     version: "1.1",
@@ -7779,27 +7121,20 @@ class ReactDialog extends React.Component {
 }
 
 function _createSuper$1(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct$1(); return function _createSuperInternal() { var Super = _getPrototypeOf$1(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf$1(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return _possibleConstructorReturn$1(this, result); }; }
-
 function _isNativeReflectConstruct$1() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); return true; } catch (e) { return false; } }
-
 var ErrorBoundary = /*#__PURE__*/function (_React$Component) {
   _inherits$1(ErrorBoundary, _React$Component);
-
   var _super = _createSuper$1(ErrorBoundary);
-
   function ErrorBoundary(props) {
     _classCallCheck$1(this, ErrorBoundary);
-
     return _super.call(this, props);
   }
-
   _createClass$1(ErrorBoundary, [{
     key: "componentDidCatch",
     value: function componentDidCatch(error, errorInfo) {
       if (error.error) {
         error = error.error;
       }
-
       this.props.setError(error);
     }
   }, {
@@ -7808,26 +7143,21 @@ var ErrorBoundary = /*#__PURE__*/function (_React$Component) {
       return this.props.children;
     }
   }]);
-
   return ErrorBoundary;
 }(React.Component);
-
 var ErrorProvider = (function (props) {
   var _useState = useState(props.error),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      error = _useState2[0],
-      setError = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    error = _useState2[0],
+    setError = _useState2[1];
   var _useState3 = useState(true),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      open = _useState4[0],
-      setOpen = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    open = _useState4[0],
+    setOpen = _useState4[1];
   var _useState5 = useState(false),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      errorsDisabled = _useState6[0],
-      setErrorsDisabled = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    errorsDisabled = _useState6[0],
+    setErrorsDisabled = _useState6[1];
   var errorsDisabledRef = useRef(errorsDisabled);
   useEffect(function () {
     errorsDisabledRef.current = errorsDisabled;
@@ -7835,31 +7165,24 @@ var ErrorProvider = (function (props) {
   useEffect(function () {
     window._depayWidgetError = undefined;
   }, []);
-
   var setErrorFromChildren = function setErrorFromChildren(error) {
     if (errorsDisabledRef.current) {
       console.log('No error displayed during the current state:', error);
       return;
     }
-
     window._depayWidgetError = error;
-
     if (error.error) {
       error = error.error;
     }
-
     setError(error);
-
     if (props.errorCallback) {
       props.errorCallback(error.message || error.toString());
     }
   };
-
   var close = function close() {
     setOpen(false);
     setTimeout(props.unmount, 300);
   };
-
   if (error && !errorsDisabled) {
     return /*#__PURE__*/React.createElement(ReactDialog, {
       container: props.container,
@@ -8067,9 +7390,9 @@ var WalletStyle = (function (style) {
 
 var styleRenderer = (function (style) {
   var _style, _style2, _style3, _style4;
-
   var defaultColors = !isDarkMode() ? {
     // LIGHT MODE
+
     primary: '#ea357a',
     buttonText: '#ffffff',
     text: '#212529',
@@ -8081,6 +7404,7 @@ var styleRenderer = (function (style) {
     mixPassive: '#ffffff'
   } : {
     // DARK MODE
+
     primary: '#c21e5d',
     buttonText: '#ffffff',
     text: '#d5d9dd',
@@ -8101,44 +7425,37 @@ var styleRenderer = (function (style) {
 
 var mount = (function (_ref, content) {
   var style = _ref.style,
-      container = _ref.container,
-      document = _ref.document,
-      closed = _ref.closed;
+    container = _ref.container,
+    document = _ref.document,
+    closed = _ref.closed;
   var insideStyle = styleRenderer(style);
-
   if (style && style.css) {
     insideStyle = [insideStyle, style.css].join(' ');
   }
-
   var unmountShadowDOM = function unmountShadowDOM() {
     // setTimeout to allow dialog to animate out first
     setTimeout(function () {
       unmount();
-
       if (typeof closed == 'function') {
         closed();
       }
     }, 300);
   };
-
   var outsideStyle;
-
   if (container) {
     outsideStyle = "\n      position: absolute;\n      top: 0;\n      left: 0;\n      bottom: 0;\n      right: 0;\n      z-index: 99999;\n    ";
   } else {
     outsideStyle = "\n      position: fixed;\n      top: 0;\n      left: 0;\n      bottom: 0;\n      right: 0;\n      z-index: 99999;\n    ";
   }
-
   var _ReactShadowDOM = ReactShadowDOM({
-    document: document,
-    element: container || document.body,
-    content: content(unmountShadowDOM),
-    outsideStyle: outsideStyle,
-    insideStyle: insideStyle,
-    insideClasses: container ? ['contained'] : []
-  }),
-      unmount = _ReactShadowDOM.unmount;
-
+      document: document,
+      element: container || document.body,
+      content: content(unmountShadowDOM),
+      outsideStyle: outsideStyle,
+      insideStyle: insideStyle,
+      insideClasses: container ? ['contained'] : []
+    }),
+    unmount = _ReactShadowDOM.unmount;
   return unmount;
 });
 
@@ -8152,10 +7469,9 @@ var SelectionContext = /*#__PURE__*/React.createContext();
 
 var SelectionProvider = (function (props) {
   var _useState = useState({}),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      selection = _useState2[0],
-      setSelection = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    selection = _useState2[0],
+    setSelection = _useState2[1];
   return /*#__PURE__*/React.createElement(SelectionContext.Provider, {
     value: {
       selection: selection,
@@ -8166,10 +7482,9 @@ var SelectionProvider = (function (props) {
 
 var UpdatableProvider = (function (props) {
   var _useState = useState(true),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      updatable = _useState2[0],
-      setUpdatable = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    updatable = _useState2[0],
+    setUpdatable = _useState2[1];
   return /*#__PURE__*/React.createElement(UpdatableContext.Provider, {
     value: {
       updatable: updatable,
@@ -8181,13 +7496,11 @@ var UpdatableProvider = (function (props) {
 var Connect = function Connect(options) {
   requireReactVersion();
   var style, error, document;
-
   if (_typeof$1(options) == 'object') {
     style = options.style;
     error = options.error;
     document = options.document;
   }
-
   return new Promise( /*#__PURE__*/function () {
     var _ref = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(resolve, reject) {
       return regenerator.wrap(function _callee$(_context) {
@@ -8202,7 +7515,6 @@ var Connect = function Connect(options) {
                   reject('USER_CLOSED_DIALOG');
                   unmount();
                 };
-
                 return function (container) {
                   return /*#__PURE__*/React.createElement(ErrorProvider, {
                     errorCallback: error,
@@ -8219,7 +7531,6 @@ var Connect = function Connect(options) {
                   }), /*#__PURE__*/React.createElement(PoweredBy, null)))));
                 };
               });
-
             case 1:
             case "end":
               return _context.stop();
@@ -8227,7 +7538,6 @@ var Connect = function Connect(options) {
         }
       }, _callee);
     }));
-
     return function (_x, _x2) {
       return _ref.apply(this, arguments);
     };
@@ -8281,12 +7591,10 @@ var LoadingDialog = (function (props) {
 
 var LoadingStack = (function (props) {
   var _useContext = useContext(ClosableContext),
-      open = _useContext.open,
-      close = _useContext.close;
-
+    open = _useContext.open,
+    close = _useContext.close;
   var _useContext2 = useContext(NavigateContext),
-      setNavigator = _useContext2.setNavigator;
-
+    setNavigator = _useContext2.setNavigator;
   return /*#__PURE__*/React.createElement(ReactDialogStack, {
     setNavigator: setNavigator,
     open: open,
@@ -8304,23 +7612,19 @@ var LoadingStack = (function (props) {
 
 var NavigateProvider = (function (props) {
   var navigator;
-
   var setNavigator = function setNavigator(_navigator) {
     navigator = _navigator;
   };
-
   var navigate = function navigate(dialog) {
     if (navigator) {
       navigator.navigate(dialog);
     }
   };
-
   var set = function set(dialogs) {
     if (navigator) {
       navigator.set(dialogs);
     }
   };
-
   return /*#__PURE__*/React.createElement(NavigateContext.Provider, {
     value: {
       navigate: navigate,
@@ -8386,43 +7690,35 @@ const verify$1 = ({ signature, publicKey, data, saltLength = 64 })=>{
 };
 
 function ownKeys$5(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
-
 function _objectSpread$4(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys$5(Object(source), true).forEach(function (key) { _defineProperty$1(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys$5(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 var PUBLIC_KEY = "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtqsu0wy94cpz90W4pGsJ\nSf0bfvmsq3su+R1J4AoAYz0XoAu2MXJZM8vrQvG3op7OgB3zze8pj4joaoPU2piT\ndH7kcF4Mde6QG4qKEL3VE+J8CL3qK2dUY0Umu20x/O9O792tlv8+Q/qAVv8yPfdM\nn5Je9Wc7VI5XeIBKP2AzsCkrXuzQlR48Ac5LpViNSSLu0mz5NTBoHkW2sz1sNWc6\nUpYISJkiKTvYc8Bo4p5xD6+ZmlL4hj1Ad/+26SjYcisX2Ut4QD7YKRBP2SbItVkI\nqp9mp6c6MCKNmEUkosxAr0KVfOcrk6/fcc4tI8g+KYZ32G11Ri8Xo4fgHH06DLYP\n3QIDAQAB\n-----END PUBLIC KEY-----\n";
 var ConfigurationProvider = (function (props) {
   var _props$configuration, _props$configuration5;
-
   var currencyCode = typeof props.configuration.currency === 'string' ? new Currency({
     code: props.configuration.currency
   }).code : new Currency({
     amount: 0
   }).code;
-
   var _useContext = useContext(ErrorContext),
-      setError = _useContext.setError;
-
+    setError = _useContext.setError;
   var _useState = useState(!((_props$configuration = props.configuration) !== null && _props$configuration !== void 0 && _props$configuration.integration) ? _objectSpread$4(_objectSpread$4({}, props.configuration), {}, {
-    currencyCode: currencyCode
-  }) : undefined),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      configuration = _useState2[0],
-      setConfiguration = _useState2[1];
-
+      currencyCode: currencyCode
+    }) : undefined),
+    _useState2 = _slicedToArray$1(_useState, 2),
+    configuration = _useState2[0],
+    setConfiguration = _useState2[1];
   var loadConfiguration = function loadConfiguration(id, attempt) {
     var _props$configuration2;
-
     if (attempt > 3) {
       var msg = 'Unable to load payment configuration!';
       setError(msg);
       throw msg;
     }
-
     var retry = function retry() {
       setTimeout(function () {
         return loadConfiguration(id, attempt + 1);
       }, 1000);
     };
-
     fetch("https://public.depay.com/configurations/".concat(id, "?v=3"), {
       method: 'POST',
       headers: {
@@ -8434,7 +7730,6 @@ var ConfigurationProvider = (function (props) {
     })["catch"](retry).then( /*#__PURE__*/function () {
       var _ref = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(response) {
         var _JSON$parse, configurationId, _configuration, verified, _configuration$accept, localConfigurationWithValues, _msg, _msg2;
-
         return regenerator.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
@@ -8443,11 +7738,9 @@ var ConfigurationProvider = (function (props) {
                   _context.next = 26;
                   break;
                 }
-
                 _context.t0 = JSON;
                 _context.next = 4;
                 return response.text();
-
               case 4:
                 _context.t1 = _context.sent;
                 _JSON$parse = _context.t0.parse.call(_context.t0, _context.t1);
@@ -8459,43 +7752,34 @@ var ConfigurationProvider = (function (props) {
                   publicKey: PUBLIC_KEY,
                   data: JSON.stringify(_configuration)
                 });
-
               case 10:
                 verified = _context.sent;
-
                 if (!verified) {
                   _context.next = 21;
                   break;
                 }
-
                 localConfigurationWithValues = Object.entries(props.configuration).reduce(function (acc, _ref2) {
                   var _ref3 = _slicedToArray$1(_ref2, 2),
-                      key = _ref3[0],
-                      value = _ref3[1];
-
+                    key = _ref3[0],
+                    value = _ref3[1];
                   if (value !== undefined) {
                     acc[key] = value;
                   }
-
                   return acc;
                 }, {});
-
                 if (!(_configuration !== null && _configuration !== void 0 && _configuration.accept) || !(_configuration !== null && _configuration !== void 0 && (_configuration$accept = _configuration.accept) !== null && _configuration$accept !== void 0 && _configuration$accept.length) > 0) {
                   // Configuration is missing token acceptance!
                   loadConfiguration(id, attempt + 1);
                 }
-
                 if (!_configuration.accept.some(function (configuration) {
                   return !configuration.protocolFee;
                 })) {
                   _context.next = 18;
                   break;
                 }
-
                 _msg = 'Configuration is missing protocol fee!';
                 setError(_msg);
                 throw _msg;
-
               case 18:
                 setConfiguration(_objectSpread$4(_objectSpread$4(_objectSpread$4({}, _configuration), localConfigurationWithValues), {}, {
                   id: configurationId,
@@ -8503,19 +7787,15 @@ var ConfigurationProvider = (function (props) {
                 }));
                 _context.next = 24;
                 break;
-
               case 21:
                 _msg2 = 'Configuration response not verified!';
                 setError(_msg2);
                 throw _msg2;
-
               case 24:
                 _context.next = 27;
                 break;
-
               case 26:
                 retry();
-
               case 27:
               case "end":
                 return _context.stop();
@@ -8523,13 +7803,11 @@ var ConfigurationProvider = (function (props) {
           }
         }, _callee);
       }));
-
       return function (_x) {
         return _ref.apply(this, arguments);
       };
     }());
   };
-
   useEffect(function () {
     if ((configuration === null || configuration === void 0 ? void 0 : configuration.providers) != undefined) {
       Object.entries(props.configuration.providers).forEach(function (entry) {
@@ -8539,14 +7817,11 @@ var ConfigurationProvider = (function (props) {
   }, [configuration]);
   useEffect(function () {
     var _props$configuration3;
-
     if ((_props$configuration3 = props.configuration) !== null && _props$configuration3 !== void 0 && _props$configuration3.integration) {
       var _props$configuration4;
-
       loadConfiguration((_props$configuration4 = props.configuration) === null || _props$configuration4 === void 0 ? void 0 : _props$configuration4.integration, 1);
     }
   }, [props.configuration]);
-
   if ((_props$configuration5 = props.configuration) !== null && _props$configuration5 !== void 0 && _props$configuration5.integration && !configuration) {
     return /*#__PURE__*/React.createElement(UpdatableProvider, null, /*#__PURE__*/React.createElement(ClosableProvider, {
       unmount: props.unmount,
@@ -8598,16 +7873,13 @@ var Loading = /*#__PURE__*/function () {
             return _context.abrupt("return", {
               unmount: unmount
             });
-
           case 8:
             _context.prev = 8;
             _context.t0 = _context["catch"](2);
             console.log('critical error', _context.t0);
-
             if (critical != undefined) {
               critical(_context.t0);
             }
-
           case 12:
           case "end":
             return _context.stop();
@@ -8615,7 +7887,6 @@ var Loading = /*#__PURE__*/function () {
       }
     }, _callee, null, [[2, 8]]);
   }));
-
   return function Loading(_x) {
     return _ref2.apply(this, arguments);
   };
@@ -8623,35 +7894,28 @@ var Loading = /*#__PURE__*/function () {
 
 var SignLoginDialog = (function (props) {
   var _useContext = useContext(ErrorContext),
-      setError = _useContext.setError;
-
+    setError = _useContext.setError;
   var _useContext2 = useContext(ConfigurationContext),
-      message = _useContext2.message,
-      endpoint = _useContext2.endpoint;
-
+    message = _useContext2.message,
+    endpoint = _useContext2.endpoint;
   var _useContext3 = useContext(ConfigurationContext),
-      recoverSignature = _useContext3.recoverSignature;
-
+    recoverSignature = _useContext3.recoverSignature;
   var _useContext4 = useContext(WalletContext),
-      wallet = _useContext4.wallet,
-      account = _useContext4.account;
-
+    wallet = _useContext4.wallet,
+    account = _useContext4.account;
   var _useState = useState(false),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      loggingIn = _useState2[0],
-      setLoggingIn = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    loggingIn = _useState2[0],
+    setLoggingIn = _useState2[1];
   if (!wallet) {
     return null;
   }
-
   wallet !== null && wallet !== void 0 && wallet.name ? wallet.name : 'wallet';
   wallet !== null && wallet !== void 0 && wallet.logo ? wallet.logo : undefined;
-
   if (typeof recoverSignature != 'function') {
     recoverSignature = function recoverSignature(_ref) {
       var message = _ref.message,
-          signature = _ref.signature;
+        signature = _ref.signature;
       return new Promise(function (resolve, reject) {
         fetch(endpoint, {
           method: 'POST',
@@ -8676,22 +7940,18 @@ var SignLoginDialog = (function (props) {
       });
     };
   }
-
   var login = function login() {
     if (!account) {
       setError('No wallet account found');
       return;
     }
-
     setLoggingIn(true);
     var messageToSign;
-
     if (typeof message == 'function') {
       messageToSign = message(account);
     } else {
       messageToSign = message;
     }
-
     wallet.sign(messageToSign).then(function (signature) {
       recoverSignature({
         message: messageToSign,
@@ -8709,13 +7969,11 @@ var SignLoginDialog = (function (props) {
       });
     })["catch"](function (error) {
       setLoggingIn(false);
-
       if (error && error.code && (error.code == 4001 || error.code == 'ACTION_REJECTED')) ; else {
         setError(error);
       }
     });
   };
-
   useEffect(function () {
     if (!isMobile() && account) {
       login();
@@ -8761,9 +8019,8 @@ var SignLoginDialog = (function (props) {
 
 var LoginStack = (function (props) {
   var _useContext = useContext(ClosableContext),
-      open = _useContext.open,
-      close = _useContext.close;
-
+    open = _useContext.open,
+    close = _useContext.close;
   return /*#__PURE__*/React.createElement(ReactDialogStack, {
     open: open,
     close: close,
@@ -8782,20 +8039,16 @@ var LoginStack = (function (props) {
 
 var WalletMissesBlockchainSupportDialog = (function (props) {
   var _useContext = useContext(NavigateStackContext);
-      _useContext.navigate;
-
+    _useContext.navigate;
   var _useContext2 = useContext(ConfigurationContext),
-      accept = _useContext2.accept;
-
+    accept = _useContext2.accept;
   var _useContext3 = useContext(WalletContext),
-      wallet = _useContext3.wallet;
-
+    wallet = _useContext3.wallet;
   var blockchains = _toConsumableArray$1(new Set(accept.map(function (configuration) {
     return configuration.blockchain;
   }))).map(function (blockchainName) {
     return Blockchains[blockchainName];
   });
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingLeftM PaddingRightM TextLeft"
@@ -8851,89 +8104,73 @@ var WalletMissesBlockchainSupportDialog = (function (props) {
 
 var WalletProvider = (function (props) {
   var _useContext = useContext(ClosableContext),
-      open = _useContext.open,
-      close = _useContext.close;
-
+    open = _useContext.open,
+    close = _useContext.close;
   var _useContext2 = useContext(ConfigurationContext),
-      accept = _useContext2.accept,
-      passedWallet = _useContext2.wallet;
-
+    accept = _useContext2.accept,
+    passedWallet = _useContext2.wallet;
   var _useContext3 = useContext(UpdatableContext),
-      setUpdatable = _useContext3.setUpdatable;
-
+    setUpdatable = _useContext3.setUpdatable;
   var _useContext4 = useContext(ErrorContext);
-      _useContext4.setError;
-
+    _useContext4.setError;
   var _useState = useState(passedWallet),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      wallet = _useState2[0],
-      setWallet = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    wallet = _useState2[0],
+    setWallet = _useState2[1];
   var _useState3 = useState(false),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      solanaPayWallet = _useState4[0],
-      _setSolanaPayWallet = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    solanaPayWallet = _useState4[0],
+    _setSolanaPayWallet = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      navigator = _useState6[0],
-      setNavigator = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    navigator = _useState6[0],
+    setNavigator = _useState6[1];
   var _useState7 = useState(false),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      walletMissesBlockchainSupport = _useState8[0],
-      setWalletMissesBlockchainSupport = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    walletMissesBlockchainSupport = _useState8[0],
+    setWalletMissesBlockchainSupport = _useState8[1];
   var _useState9 = useState(),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      account = _useState10[0],
-      setAccount = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    account = _useState10[0],
+    setAccount = _useState10[1];
   var _useState11 = useState(false),
-      _useState12 = _slicedToArray$1(_useState11, 2),
-      navigationReturnsToConnect = _useState12[0],
-      setNavigationReturnsToConnect = _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2),
+    navigationReturnsToConnect = _useState12[0],
+    setNavigationReturnsToConnect = _useState12[1];
   var _useState13 = useState(passedWallet ? 'connected' : undefined),
-      _useState14 = _slicedToArray$1(_useState13, 2),
-      walletState = _useState14[0],
-      setWalletState = _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2),
+    walletState = _useState14[0],
+    setWalletState = _useState14[1];
   useCallback(debounce(function () {
     wallet.connect().then(setAccount);
   }));
   var debounceSetWalletMissesBlockchainSupport = useCallback(debounce(function (value) {
     setWalletMissesBlockchainSupport(value);
   }));
-
   var connected = function connected(_ref) {
     var account = _ref.account,
-        wallet = _ref.wallet;
+      wallet = _ref.wallet;
     navigator === null || navigator === void 0 ? void 0 : navigator.hide();
     setTimeout(function () {
       setAccount(account);
       setWallet(wallet);
       setNavigationReturnsToConnect(true);
       setWalletState('connected');
-
       if (props.connected) {
         props.connected(account);
       }
     }, 80);
   };
-
   var disconnect = function disconnect() {
     setAccount();
     setWallet();
     setWalletState();
     setWalletMissesBlockchainSupport(false);
   };
-
   useEffect(function () {
     if (!wallet) {
       return;
     }
-
     if (accept && !accept.some(function (configuration) {
       return wallet.blockchains.includes(configuration.blockchain);
     })) {
@@ -8943,7 +8180,6 @@ var WalletProvider = (function (props) {
       }, 200);
       return;
     }
-
     var onAccountChanged = function onAccountChanged(account) {
       if (account) {
         setAccount(account);
@@ -8952,7 +8188,6 @@ var WalletProvider = (function (props) {
         setWalletState();
       }
     };
-
     wallet.on('account', onAccountChanged);
     return function () {
       wallet.off('account', onAccountChanged);
@@ -8961,7 +8196,6 @@ var WalletProvider = (function (props) {
   useEffect(function () {
     _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee() {
       var _account;
-
       return regenerator.wrap(function _callee$(_context) {
         while (1) {
           switch (_context.prev = _context.next) {
@@ -8970,20 +8204,16 @@ var WalletProvider = (function (props) {
                 _context.next = 5;
                 break;
               }
-
               _context.next = 3;
               return passedWallet.account();
-
             case 3:
               _account = _context.sent;
-
               if (_account) {
                 setAccount(_account);
               } else {
                 setWallet();
                 setWalletState();
               }
-
             case 5:
             case "end":
               return _context.stop();
@@ -8997,7 +8227,6 @@ var WalletProvider = (function (props) {
       setWalletState('connected');
     }
   }, [solanaPayWallet]);
-
   if (walletMissesBlockchainSupport) {
     return /*#__PURE__*/React.createElement(WalletContext.Provider, {
       value: {
@@ -9046,7 +8275,6 @@ var WalletProvider = (function (props) {
 var Login = function Login(options) {
   requireReactVersion();
   var style, error, document, message, endpoint, recover, wallet, wallets;
-
   if (_typeof$1(options) == 'object') {
     style = options.style;
     error = options.error;
@@ -9057,7 +8285,6 @@ var Login = function Login(options) {
     wallet = options.wallet;
     wallets = options.wallets;
   }
-
   return new Promise( /*#__PURE__*/function () {
     var _ref = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(_resolve, reject) {
       return regenerator.wrap(function _callee$(_context) {
@@ -9072,7 +8299,6 @@ var Login = function Login(options) {
                   reject('USER_CLOSED_DIALOG');
                   unmount();
                 };
-
                 return function (container) {
                   return /*#__PURE__*/React.createElement(ErrorProvider, {
                     errorCallback: error,
@@ -9097,9 +8323,8 @@ var Login = function Login(options) {
                     stacked: true,
                     resolve: function resolve(_ref2) {
                       var account = _ref2.account,
-                          wallet = _ref2.wallet;
+                        wallet = _ref2.wallet;
                       unmount();
-
                       _resolve({
                         account: account,
                         wallet: wallet
@@ -9108,7 +8333,6 @@ var Login = function Login(options) {
                   }))))));
                 };
               });
-
             case 1:
             case "end":
               return _context.stop();
@@ -9116,7 +8340,6 @@ var Login = function Login(options) {
         }
       }, _callee);
     }));
-
     return function (_x, _x2) {
       return _ref.apply(this, arguments);
     };
@@ -9129,16 +8352,14 @@ var CallbackContext = /*#__PURE__*/React.createContext({
 
 var CallbackProvider = (function (props) {
   var _useContext = useContext(ConfigurationContext),
-      sent = _useContext.sent,
-      succeeded = _useContext.succeeded,
-      failed = _useContext.failed,
-      validated = _useContext.validated;
-
+    sent = _useContext.sent,
+    succeeded = _useContext.succeeded,
+    failed = _useContext.failed,
+    validated = _useContext.validated;
   var sentCallbackCalled = useRef();
   var succeededCallbackCalled = useRef();
   var failedCallbackCalled = useRef();
   var validatedCallbackCalled = useRef();
-
   var callSentCallback = function callSentCallback(transaction, paymentRoute) {
     if (typeof sent === 'function' && sentCallbackCalled.current !== true) {
       sentCallbackCalled.current = true;
@@ -9147,7 +8368,6 @@ var CallbackProvider = (function (props) {
       }, 200);
     }
   };
-
   var callSucceededCallback = function callSucceededCallback(transaction, paymentRoute) {
     if (typeof succeeded === 'function' && succeededCallbackCalled.current !== true) {
       succeededCallbackCalled.current = true;
@@ -9156,7 +8376,6 @@ var CallbackProvider = (function (props) {
       }, 200);
     }
   };
-
   var callFailedCallback = function callFailedCallback(transaction, paymentRoute) {
     if (typeof failed === 'function' && failedCallbackCalled.current !== true) {
       failedCallbackCalled.current = true;
@@ -9165,7 +8384,6 @@ var CallbackProvider = (function (props) {
       }, 200);
     }
   };
-
   var callValidatedCallback = function callValidatedCallback(transaction, paymentRoute) {
     if (validated && validatedCallbackCalled.current !== true) {
       validatedCallbackCalled.current = true;
@@ -9174,7 +8392,6 @@ var CallbackProvider = (function (props) {
       }, 200);
     }
   };
-
   return /*#__PURE__*/React.createElement(CallbackContext.Provider, {
     value: {
       callSentCallback: callSentCallback,
@@ -9192,45 +8409,45 @@ var ConversionRateContext = /*#__PURE__*/React.createContext();
 var round$1 = (function (input) {
   var direction = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'up';
   var decimalInput = new Decimal$1(input);
-  var origDp = decimalInput.decimalPlaces(); // fixed representation of the input
+  var origDp = decimalInput.decimalPlaces();
+  // fixed representation of the input
+  var inputStr = decimalInput.toFixed(origDp);
 
-  var inputStr = decimalInput.toFixed(origDp); // split into integer and fractional parts
-
+  // split into integer and fractional parts
   var _inputStr$split = inputStr.split('.'),
-      _inputStr$split2 = _slicedToArray$1(_inputStr$split, 2);
-      _inputStr$split2[0];
-      var _inputStr$split2$ = _inputStr$split2[1],
-      frac = _inputStr$split2$ === void 0 ? '' : _inputStr$split2$; // count leading zeros in fractional part when <1
+    _inputStr$split2 = _slicedToArray$1(_inputStr$split, 2);
+    _inputStr$split2[0];
+    var _inputStr$split2$ = _inputStr$split2[1],
+    frac = _inputStr$split2$ === void 0 ? '' : _inputStr$split2$;
+  // count leading zeros in fractional part when <1
+  var zerosCount = decimalInput.gte(1) ? 0 : frac.match(/^0*/)[0].length;
+  // threshold DP: 3 for >=1, zerosCount+3 for <1
+  var thresholdDp = decimalInput.gte(1) ? 3 : zerosCount + 3;
 
-
-  var zerosCount = decimalInput.gte(1) ? 0 : frac.match(/^0*/)[0].length; // threshold DP: 3 for >=1, zerosCount+3 for <1
-
-  var thresholdDp = decimalInput.gte(1) ? 3 : zerosCount + 3; // if no rounding needed, return original (pad integers to two decimals)
-
+  // if no rounding needed, return original (pad integers to two decimals)
   if (origDp <= thresholdDp) {
     if (origDp === 0) {
       return decimalInput.toFixed(2);
     }
-
     return inputStr;
-  } // perform rounding
+  }
 
-
+  // perform rounding
   var mode = direction === 'down' ? Decimal$1.ROUND_FLOOR : Decimal$1.ROUND_CEIL;
   var result = decimalInput.toDecimalPlaces(thresholdDp, mode);
-  var resStr = result.toFixed(thresholdDp); // if rounding yields zero, fall back to original
+  var resStr = result.toFixed(thresholdDp);
 
+  // if rounding yields zero, fall back to original
   if (new Decimal$1(resStr).eq(0)) {
     return inputStr;
-  } // trim or pad trailing zeros
+  }
 
-
+  // trim or pad trailing zeros
   if (resStr.includes('.')) {
     var _resStr$split = resStr.split('.'),
-        _resStr$split2 = _slicedToArray$1(_resStr$split, 2),
-        iPart = _resStr$split2[0],
-        fPart = _resStr$split2[1];
-
+      _resStr$split2 = _slicedToArray$1(_resStr$split, 2),
+      iPart = _resStr$split2[0],
+      fPart = _resStr$split2[1];
     if (/^0*$/.test(fPart)) {
       // fractional all zeros => decide padding on magnitude
       if (decimalInput.lt(1)) {
@@ -9248,10 +8465,8 @@ var round$1 = (function (input) {
       // remove only trailing zeros
       fPart = fPart.replace(/0+$/, '');
     }
-
     resStr = fPart ? "".concat(iPart, ".").concat(fPart) : iPart;
   }
-
   return resStr;
 });
 
@@ -9263,34 +8478,26 @@ var tokenAmountForUSD = /*#__PURE__*/(function () {
         switch (_context.prev = _context.next) {
           case 0:
             blockchain = _ref.blockchain, token = _ref.token, amount = _ref.amount;
-
             if (!Blockchains[blockchain].stables.usd.includes(token)) {
               _context.next = 3;
               break;
             }
-
             return _context.abrupt("return", amount);
-
           case 3:
             _context.next = 5;
             return fetch("https://public.depay.com/conversions/".concat(blockchain, "/").concat(token, "/USD?amount=").concat(amount));
-
           case 5:
             response = _context.sent;
-
             if (!(response.status == 200)) {
               _context.next = 12;
               break;
             }
-
             _context.t0 = parseFloat;
             _context.next = 10;
             return response.text();
-
           case 10:
             _context.t1 = _context.sent;
             return _context.abrupt("return", (0, _context.t0)(_context.t1));
-
           case 12:
           case "end":
             return _context.stop();
@@ -9298,14 +8505,12 @@ var tokenAmountForUSD = /*#__PURE__*/(function () {
       }
     }, _callee);
   }));
-
   return function (_x) {
     return _ref2.apply(this, arguments);
   };
 })();
 
 function ownKeys$4(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
-
 function _objectSpread$3(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys$4(Object(source), true).forEach(function (key) { _defineProperty$1(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys$4(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 var ChangableAmountProvider = (function (props) {
   var configurationsMissAmounts = function configurationsMissAmounts(configurations) {
@@ -9313,44 +8518,33 @@ var ChangableAmountProvider = (function (props) {
       return typeof configuration.amount != 'undefined' || typeof configuration.fromAmount != 'undefined';
     });
   };
-
   var _useContext = useContext(ConfigurationContext),
-      configuredAmount = _useContext.amount;
-      _useContext.toAmount;
-      var accept = _useContext.accept;
-
+    configuredAmount = _useContext.amount;
+    _useContext.toAmount;
+    var accept = _useContext.accept;
   useContext(ConfigurationContext);
-
   var _useState = useState(configurationsMissAmounts(accept)),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      amountsMissing = _useState2[0],
-      setAmountsMissing = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    amountsMissing = _useState2[0],
+    setAmountsMissing = _useState2[1];
   var _useContext2 = useContext(WalletContext),
-      account = _useContext2.account;
-
+    account = _useContext2.account;
   var _useContext3 = useContext(ConversionRateContext),
-      conversionRate = _useContext3.conversionRate,
-      fixedCurrencyConversionRate = _useContext3.fixedCurrencyConversionRate;
-
+    conversionRate = _useContext3.conversionRate,
+    fixedCurrencyConversionRate = _useContext3.fixedCurrencyConversionRate;
   var _useContext4 = useContext(ErrorContext),
-      setError = _useContext4.setError;
-
+    setError = _useContext4.setError;
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      acceptWithAmount = _useState4[0],
-      setAcceptWithAmount = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    acceptWithAmount = _useState4[0],
+    setAcceptWithAmount = _useState4[1];
   var _useState5 = useState(_typeof$1(configuredAmount) == 'object' && configuredAmount.fix && configuredAmount.currency ? configuredAmount.fix : null),
-      _useState6 = _slicedToArray$1(_useState5, 1),
-      fixedAmount = _useState6[0];
-
+    _useState6 = _slicedToArray$1(_useState5, 1),
+    fixedAmount = _useState6[0];
   var _useState7 = useState(_typeof$1(configuredAmount) == 'object' && configuredAmount.fix && configuredAmount.currency ? configuredAmount.currency : null),
-      _useState8 = _slicedToArray$1(_useState7, 1),
-      fixedCurrency = _useState8[0];
-
+    _useState8 = _slicedToArray$1(_useState7, 1),
+    fixedCurrency = _useState8[0];
   var startAmount;
-
   if (amountsMissing) {
     if (_typeof$1(configuredAmount) == "object" && configuredAmount.start && configuredAmount.start) {
       startAmount = configuredAmount.start;
@@ -9360,21 +8554,17 @@ var ChangableAmountProvider = (function (props) {
       startAmount = 1;
     }
   }
-
   var _useState9 = useState(startAmount),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      amount = _useState10[0],
-      setAmount = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    amount = _useState10[0],
+    setAmount = _useState10[1];
   useEffect(function () {
     setAmountsMissing(configurationsMissAmounts(accept));
   }, [accept]);
-
   var getAmounts = function getAmounts(_ref) {
     var amount = _ref.amount,
-        conversionRate = _ref.conversionRate;
-        _ref.fixedCurrencyConversionRate;
-
+      conversionRate = _ref.conversionRate;
+      _ref.fixedCurrencyConversionRate;
     if (configuredAmount && configuredAmount.token) {
       return Promise.resolve(accept.map(function () {
         return amount;
@@ -9389,12 +8579,11 @@ var ChangableAmountProvider = (function (props) {
       }));
     }
   };
-
   var updateAmounts = useCallback(debounce(function (_ref2) {
     _ref2.account;
-        var amount = _ref2.amount,
-        conversionRate = _ref2.conversionRate,
-        fixedCurrencyConversionRate = _ref2.fixedCurrencyConversionRate;
+      var amount = _ref2.amount,
+      conversionRate = _ref2.conversionRate,
+      fixedCurrencyConversionRate = _ref2.fixedCurrencyConversionRate;
     getAmounts({
       amount: amount,
       conversionRate: conversionRate,
@@ -9404,7 +8593,6 @@ var ChangableAmountProvider = (function (props) {
         if (amounts[index] == undefined) {
           return;
         }
-
         return _objectSpread$3(_objectSpread$3({}, configuration), {}, {
           amount: parseFloat(round$1(amounts[index]))
         });
@@ -9438,22 +8626,18 @@ var ChangableAmountProvider = (function (props) {
 
 var ConversionRateProvider = (function (props) {
   var _useContext = useContext(ErrorContext);
-      _useContext.setError;
-
+    _useContext.setError;
   var _useContext2 = useContext(ConfigurationContext),
-      amount = _useContext2.amount,
-      currency = _useContext2.currency;
-
+    amount = _useContext2.amount,
+    currency = _useContext2.currency;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      conversionRate = _useState2[0],
-      setConversionRate = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    conversionRate = _useState2[0],
+    setConversionRate = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      fixedCurrencyConversionRate = _useState4[0],
-      setFixedCurrencyConversionRate = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    fixedCurrencyConversionRate = _useState4[0],
+    setFixedCurrencyConversionRate = _useState4[1];
   useEffect(function () {
     if (_typeof$1(amount) == 'object' && amount.currency) {
       Currency.fromUSD({
@@ -9463,7 +8647,6 @@ var ConversionRateProvider = (function (props) {
         return setFixedCurrencyConversionRate(conversion.amount);
       });
     }
-
     Currency.fromUSD({
       amount: 1,
       code: currency
@@ -9490,16 +8673,15 @@ var mergeFromAccounts = function mergeFromAccounts(accept, account) {
   });
   return from;
 };
-
 var routePayments = (function (_ref) {
   var accept = _ref.accept,
-      account = _ref.account;
-      _ref.receiver;
-      var allow = _ref.allow,
-      deny = _ref.deny,
-      whitelist = _ref.whitelist,
-      blacklist = _ref.blacklist,
-      best = _ref.best;
+    account = _ref.account;
+    _ref.receiver;
+    var allow = _ref.allow,
+    deny = _ref.deny,
+    whitelist = _ref.whitelist,
+    blacklist = _ref.blacklist,
+    best = _ref.best;
   return route$2({
     accept: accept,
     from: mergeFromAccounts(accept, account),
@@ -9510,62 +8692,49 @@ var routePayments = (function (_ref) {
 });
 
 function ownKeys$3(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
-
 function _objectSpread$2(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys$3(Object(source), true).forEach(function (key) { _defineProperty$1(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys$3(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 var RELOAD_PERIOD = 15000;
 var PaymentRoutingProvider = (function (props) {
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      allRoutes = _useState2[0],
-      setAllRoutes = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    allRoutes = _useState2[0],
+    setAllRoutes = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      updatedRoutes = _useState4[0],
-      setUpdatedRoutes = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    updatedRoutes = _useState4[0],
+    setUpdatedRoutes = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      updatedRouteWithNewPrice = _useState6[0],
-      setUpdatedRouteWithNewPrice = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    updatedRouteWithNewPrice = _useState6[0],
+    setUpdatedRouteWithNewPrice = _useState6[1];
   var _useState7 = useState(),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      selectedRoute = _useState8[0],
-      setSelectedRoute = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    selectedRoute = _useState8[0],
+    setSelectedRoute = _useState8[1];
   var _useState9 = useState(false),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      slowRouting = _useState10[0],
-      setSlowRouting = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    slowRouting = _useState10[0],
+    setSlowRouting = _useState10[1];
   var _useState11 = useState(0),
-      _useState12 = _slicedToArray$1(_useState11, 2),
-      reloadCount = _useState12[0],
-      setReloadCount = _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2),
+    reloadCount = _useState12[0],
+    setReloadCount = _useState12[1];
   var _useState13 = useState(false),
-      _useState14 = _slicedToArray$1(_useState13, 2),
-      allRoutesLoaded = _useState14[0],
-      setAllRoutesLoaded = _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2),
+    allRoutesLoaded = _useState14[0],
+    setAllRoutesLoaded = _useState14[1];
   var _useContext = useContext(WalletContext),
-      account = _useContext.account;
-      _useContext.wallet;
-      var solanaPayWallet = _useContext.solanaPayWallet;
-
+    account = _useContext.account;
+    _useContext.wallet;
+    var solanaPayWallet = _useContext.solanaPayWallet;
   var _useContext2 = useContext(UpdatableContext),
-      updatable = _useContext2.updatable;
-
+    updatable = _useContext2.updatable;
   var configuration = useContext(ConfigurationContext);
-
   var _useContext3 = useContext(ChangableAmountContext);
-      _useContext3.amountsMissing;
-      _useContext3.amount;
-
+    _useContext3.amountsMissing;
+    _useContext3.amount;
   var _useContext4 = useContext(ErrorContext),
-      setError = _useContext4.setError;
-
+    setError = _useContext4.setError;
   var getPaymentRoutes = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(_ref) {
       var selectedRoute, updatable, slowRoutingTimeout;
@@ -9574,14 +8743,11 @@ var PaymentRoutingProvider = (function (props) {
           switch (_context.prev = _context.next) {
             case 0:
               selectedRoute = _ref.selectedRoute, updatable = _ref.updatable;
-
               if (!(updatable == false || !props.accept || !account)) {
                 _context.next = 3;
                 break;
               }
-
               return _context.abrupt("return");
-
             case 3:
               slowRoutingTimeout = setTimeout(function () {
                 setSlowRouting(true);
@@ -9607,7 +8773,6 @@ var PaymentRoutingProvider = (function (props) {
                   resolve();
                 });
               }));
-
             case 6:
             case "end":
               return _context.stop();
@@ -9615,16 +8780,13 @@ var PaymentRoutingProvider = (function (props) {
         }
       }, _callee);
     }));
-
     return function getPaymentRoutes(_x) {
       return _ref2.apply(this, arguments);
     };
   }();
-
   var updateRouteAmount = function updateRouteAmount(route, amountBN) {
     route.fromAmount = amountBN.toString();
   };
-
   var roundAmount = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee2(route, amountBN) {
       var readableAmount, roundedAmountBN;
@@ -9636,32 +8798,24 @@ var PaymentRoutingProvider = (function (props) {
                 _context2.next = 2;
                 break;
               }
-
               return _context2.abrupt("return", route);
-
             case 2:
               _context2.next = 4;
               return route.fromToken.readable(amountBN || route.fromAmount);
-
             case 4:
               readableAmount = _context2.sent;
-
               if (!(round$1(readableAmount) === 0)) {
                 _context2.next = 7;
                 break;
               }
-
               return _context2.abrupt("return", route);
-
             case 7:
               _context2.next = 9;
               return route.fromToken.BigNumber(round$1(readableAmount));
-
             case 9:
               roundedAmountBN = _context2.sent;
               updateRouteAmount(route, roundedAmountBN);
               return _context2.abrupt("return", route);
-
             case 12:
             case "end":
               return _context2.stop();
@@ -9669,12 +8823,10 @@ var PaymentRoutingProvider = (function (props) {
         }
       }, _callee2);
     }));
-
     return function roundAmount(_x2, _x3) {
       return _ref3.apply(this, arguments);
     };
   }();
-
   var roundAmounts = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee3(routes) {
       return regenerator.wrap(function _callee3$(_context3) {
@@ -9684,7 +8836,6 @@ var PaymentRoutingProvider = (function (props) {
               return _context3.abrupt("return", Promise.all(routes.map(function (route) {
                 return roundAmount(route);
               })));
-
             case 1:
             case "end":
               return _context3.stop();
@@ -9692,12 +8843,10 @@ var PaymentRoutingProvider = (function (props) {
         }
       }, _callee3);
     }));
-
     return function roundAmounts(_x4) {
       return _ref4.apply(this, arguments);
     };
   }();
-
   var updateRouteWithNewPrice = /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee4() {
       return regenerator.wrap(function _callee4$(_context4) {
@@ -9706,7 +8855,6 @@ var PaymentRoutingProvider = (function (props) {
             case 0:
               setSelectedRoute(_objectSpread$2({}, updatedRouteWithNewPrice));
               setUpdatedRouteWithNewPrice(null);
-
             case 2:
             case "end":
               return _context4.stop();
@@ -9714,12 +8862,10 @@ var PaymentRoutingProvider = (function (props) {
         }
       }, _callee4);
     }));
-
     return function updateRouteWithNewPrice() {
       return _ref5.apply(this, arguments);
     };
   }();
-
   var refreshPaymentRoutes = function refreshPaymentRoutes() {
     return getPaymentRoutes({
       allRoutes: allRoutes,
@@ -9727,7 +8873,6 @@ var PaymentRoutingProvider = (function (props) {
       updatable: updatable
     });
   };
-
   useEffect(function () {
     var timeout = setTimeout(function () {
       if (allRoutesLoaded) {
@@ -9758,7 +8903,6 @@ var PaymentRoutingProvider = (function (props) {
     if (updatedRoutes === undefined) {
       return;
     }
-
     if (updatedRoutes.length == 0) {
       setAllRoutes(updatedRoutes);
     } else {
@@ -9770,7 +8914,6 @@ var PaymentRoutingProvider = (function (props) {
           var updatedSelectedRoute = roundedRoutes[roundedRoutes.findIndex(function (route) {
             return route.fromToken.address == selectedRoute.fromToken.address && route.blockchain == selectedRoute.blockchain;
           })];
-
           if (updatedSelectedRoute) {
             if (selectedRoute.fromAmount != updatedSelectedRoute.fromAmount) {
               setUpdatedRouteWithNewPrice(updatedSelectedRoute);
@@ -9779,7 +8922,6 @@ var PaymentRoutingProvider = (function (props) {
             setSelectedRoute(roundedRoutes[0]);
           }
         }
-
         roundedRoutes.assets = updatedRoutes.assets;
         setAllRoutes(roundedRoutes);
         setAllRoutesLoaded(true);
@@ -9805,17 +8947,14 @@ var PaymentRoutingProvider = (function (props) {
 
 var PaymentAmountRoutingProvider = (function (props) {
   var _useContext = useContext(ChangableAmountContext),
-      amountsMissing = _useContext.amountsMissing,
-      acceptWithAmount = _useContext.acceptWithAmount;
-
+    amountsMissing = _useContext.amountsMissing,
+    acceptWithAmount = _useContext.acceptWithAmount;
   var _useContext2 = useContext(ConfigurationContext),
-      configuredAccept = _useContext2.accept;
-
+    configuredAccept = _useContext2.accept;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      accept = _useState2[0],
-      setAccept = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    accept = _useState2[0],
+    setAccept = _useState2[1];
   useEffect(function () {
     if (amountsMissing) {
       setAccept(acceptWithAmount);
@@ -9834,11 +8973,9 @@ var PaymentAmountRoutingProvider = (function (props) {
 
 function addressEllipsis (address) {
   var length = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 4;
-
   if (address === undefined) {
     return address;
   }
-
   var _address = "";
   _address += address.slice(0, length + 2);
   _address += '...';
@@ -9848,19 +8985,15 @@ function addressEllipsis (address) {
 
 var NoPaymentOptionFoundDialog = (function () {
   var _useContext = useContext(ConfigurationContext),
-      accept = _useContext.accept;
-
+    accept = _useContext.accept;
   var _useContext2 = useContext(ClosableContext),
-      close = _useContext2.close;
-
+    close = _useContext2.close;
   var _useContext3 = useContext(WalletContext),
-      wallet = _useContext3.wallet;
-
+    wallet = _useContext3.wallet;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      walletAddress = _useState2[0],
-      setWalletAddress = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    walletAddress = _useState2[0],
+    setWalletAddress = _useState2[1];
   useEffect(function () {
     wallet.account().then(setWalletAddress);
   }, [wallet]);
@@ -9925,132 +9058,106 @@ var PaymentTrackingContext = /*#__PURE__*/React.createContext();
 
 var PaymentProvider = (function (props) {
   var _useContext = useContext(ErrorContext),
-      setError = _useContext.setError;
-
+    setError = _useContext.setError;
   var _useContext2 = useContext(CallbackContext),
-      callSentCallback = _useContext2.callSentCallback,
-      callSucceededCallback = _useContext2.callSucceededCallback,
-      callFailedCallback = _useContext2.callFailedCallback;
-
+    callSentCallback = _useContext2.callSentCallback,
+    callSucceededCallback = _useContext2.callSucceededCallback,
+    callFailedCallback = _useContext2.callFailedCallback;
   var _useContext3 = useContext(PaymentTrackingContext);
-      _useContext3.transaction;
-      var setTransaction = _useContext3.setTransaction;
-
+    _useContext3.transaction;
+    var setTransaction = _useContext3.setTransaction;
   var _useContext4 = useContext(ConfigurationContext);
-      _useContext4.accept;
-      var before = _useContext4.before;
-
+    _useContext4.accept;
+    var before = _useContext4.before;
   var _useContext5 = useContext(PaymentRoutingContext),
-      allRoutes = _useContext5.allRoutes;
-      _useContext5.allAssets;
-      var selectedRoute = _useContext5.selectedRoute,
-      refreshPaymentRoutes = _useContext5.refreshPaymentRoutes;
-
+    allRoutes = _useContext5.allRoutes;
+    _useContext5.allAssets;
+    var selectedRoute = _useContext5.selectedRoute,
+    refreshPaymentRoutes = _useContext5.refreshPaymentRoutes;
   var _useContext6 = useContext(ClosableContext),
-      open = _useContext6.open,
-      close = _useContext6.close,
-      setClosable = _useContext6.setClosable;
-
+    open = _useContext6.open,
+    close = _useContext6.close,
+    setClosable = _useContext6.setClosable;
   var _useContext7 = useContext(ErrorContext),
-      setErrorsDisabled = _useContext7.setErrorsDisabled;
-
+    setErrorsDisabled = _useContext7.setErrorsDisabled;
   var _useContext8 = useContext(UpdatableContext),
-      setUpdatable = _useContext8.setUpdatable;
-
+    setUpdatable = _useContext8.setUpdatable;
   var _useContext9 = useContext(NavigateContext),
-      navigate = _useContext9.navigate,
-      set = _useContext9.set;
-
+    navigate = _useContext9.navigate,
+    set = _useContext9.set;
   var _useContext10 = useContext(WalletContext),
-      wallet = _useContext10.wallet,
-      account = _useContext10.account;
-
+    wallet = _useContext10.wallet,
+    account = _useContext10.account;
   var _useContext11 = useContext(PaymentTrackingContext),
-      release = _useContext11.release,
-      synchronousTracking = _useContext11.synchronousTracking,
-      asynchronousTracking = _useContext11.asynchronousTracking,
-      trackingInitialized = _useContext11.trackingInitialized,
-      track = _useContext11.track,
-      trace = _useContext11.trace;
-
+    release = _useContext11.release,
+    synchronousTracking = _useContext11.synchronousTracking,
+    asynchronousTracking = _useContext11.asynchronousTracking,
+    trackingInitialized = _useContext11.trackingInitialized,
+    track = _useContext11.track,
+    trace = _useContext11.trace;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      payment = _useState2[0],
-      setPayment = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    payment = _useState2[0],
+    setPayment = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      approvalTransaction = _useState4[0],
-      setApprovalTransaction = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    approvalTransaction = _useState4[0],
+    setApprovalTransaction = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      approvalSignature = _useState6[0],
-      setApprovalSignature = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    approvalSignature = _useState6[0],
+    setApprovalSignature = _useState6[1];
   var _useState7 = useState(),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      approvalSignatureData = _useState8[0],
-      setApprovalSignatureData = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    approvalSignatureData = _useState8[0],
+    setApprovalSignatureData = _useState8[1];
   var _useState9 = useState(),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      resetApprovalTransaction = _useState10[0],
-      setResetApprovalTransaction = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    resetApprovalTransaction = _useState10[0],
+    setResetApprovalTransaction = _useState10[1];
   var _useState11 = useState('initialized'),
-      _useState12 = _slicedToArray$1(_useState11, 2),
-      paymentState = _useState12[0],
-      setPaymentState = _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2),
+    paymentState = _useState12[0],
+    setPaymentState = _useState12[1];
   var _useState13 = useState('transaction'),
-      _useState14 = _slicedToArray$1(_useState13, 2),
-      approvalType = _useState14[0],
-      setApprovalType = _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2),
+    approvalType = _useState14[0],
+    setApprovalType = _useState14[1];
   var _useState15 = useState('max'),
-      _useState16 = _slicedToArray$1(_useState15, 2),
-      approvalAmount = _useState16[0],
-      setApprovalAmount = _useState16[1];
-
+    _useState16 = _slicedToArray$1(_useState15, 2),
+    approvalAmount = _useState16[0],
+    setApprovalAmount = _useState16[1];
   var allowancePolling = useRef();
   var approvalConfirmed = useRef();
   var confirmApproval = useEvent(function () {
     if (allowancePolling.current) {
       clearInterval(allowancePolling.current);
     }
-
     if (approvalConfirmed.current) {
       return;
     }
-
     approvalConfirmed.current = true;
     setUpdatable(true);
     setClosable(true);
     setErrorsDisabled(false);
-
     if (approvalType == 'signature') {
       selectedRoute.currentPermit2Allowance = ethers.BigNumber.from(Blockchains[selectedRoute.blockchain].maxInt);
       setPaymentState('approve'); // signature still requires signature approval
-
       if (!isMobile()) {
         approve(true);
       }
     } else {
       selectedRoute.currentRouterAllowance = ethers.BigNumber.from(Blockchains[selectedRoute.blockchain].maxInt);
       setPaymentState('approved'); // transaction made it fully approved
-
       if (!isMobile()) {
         pay();
       }
     }
   });
-
   var startAllowancePolling = function startAllowancePolling(transaction, requiredAmount) {
     if (allowancePolling.current) {
       clearInterval(allowancePolling.current);
     }
-
     allowancePolling.current = setInterval( /*#__PURE__*/_asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee() {
       var token, allowance;
       return regenerator.wrap(function _callee$(_context) {
@@ -10063,14 +9170,11 @@ var PaymentProvider = (function (props) {
               });
               _context.next = 3;
               return token.allowance(account, transaction.params[0]);
-
             case 3:
               allowance = _context.sent;
-
               if (requiredAmount && allowance.gte(requiredAmount)) {
                 confirmApproval();
               }
-
             case 5:
             case "end":
               return _context.stop();
@@ -10079,7 +9183,6 @@ var PaymentProvider = (function (props) {
       }, _callee);
     })), 2000);
   };
-
   var paymentSucceeded = useEvent(function (transaction, payment) {
     if (synchronousTracking == false) {
       setClosable(true);
@@ -10088,7 +9191,6 @@ var PaymentProvider = (function (props) {
     } else if (release != true && paymentState != 'success') {
       setPaymentState('validating');
     }
-
     callSucceededCallback(transaction, selectedRoute);
   });
   var paymentFailed = useEvent(function (transaction, error) {
@@ -10096,7 +9198,6 @@ var PaymentProvider = (function (props) {
       setClosable(true);
       setErrorsDisabled(false);
     }
-
     set(['PaymentFailed']);
     setPaymentState('failed');
     callFailedCallback(transaction, selectedRoute);
@@ -10104,7 +9205,6 @@ var PaymentProvider = (function (props) {
   var pay = useEvent( /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee3(passedSignatureData, passedSignature) {
       var _transaction$params, _transaction$params$p;
-
       var transaction, stop, currentBlock, deadline;
       return regenerator.wrap(function _callee3$(_context3) {
         while (1) {
@@ -10114,7 +9214,6 @@ var PaymentProvider = (function (props) {
               setUpdatable(false);
               _context3.next = 4;
               return wallet.account();
-
             case 4:
               _context3.next = 7;
               return payment.route.getTransaction(Object.assign({
@@ -10124,36 +9223,28 @@ var PaymentProvider = (function (props) {
                 signatureNonce: (approvalSignatureData || passedSignatureData).message.nonce,
                 signatureDeadline: (approvalSignatureData || passedSignatureData).message.deadline
               } : {}));
-
             case 7:
               transaction = _context3.sent;
-
               if (!before) {
                 _context3.next = 15;
                 break;
               }
-
               _context3.next = 11;
               return before(transaction, selectedRoute);
-
             case 11:
               stop = _context3.sent;
-
               if (!(stop === false)) {
                 _context3.next = 15;
                 break;
               }
-
               setPaymentState('initialized');
               return _context3.abrupt("return");
-
             case 15:
               _context3.next = 17;
               return request$2({
                 blockchain: transaction.blockchain,
                 method: 'latestBlockNumber'
               });
-
             case 17:
               currentBlock = _context3.sent;
               deadline = transaction.deadline || (transaction === null || transaction === void 0 ? void 0 : (_transaction$params = transaction.params) === null || _transaction$params === void 0 ? void 0 : (_transaction$params$p = _transaction$params.payment) === null || _transaction$params$p === void 0 ? void 0 : _transaction$params$p.deadline);
@@ -10165,14 +9256,11 @@ var PaymentProvider = (function (props) {
                       case 0:
                         setClosable(false);
                         setErrorsDisabled(true);
-
                         if (!window._depayWidgetError) {
                           _context2.next = 4;
                           break;
                         }
-
                         return _context2.abrupt("return");
-
                       case 4:
                         _context2.next = 6;
                         return wallet.sendTransaction(Object.assign({}, transaction, {
@@ -10180,6 +9268,7 @@ var PaymentProvider = (function (props) {
                             setPaymentState('sending');
                             setTransaction(transaction); // to hide sign CTA and verify link
                           },
+
                           sent: function sent(sentTransaction) {
                             setPaymentState('sending');
                             setTransaction(sentTransaction);
@@ -10199,18 +9288,15 @@ var PaymentProvider = (function (props) {
                           setClosable(true);
                           setErrorsDisabled(false);
                           setUpdatable(true);
-
                           if (approvalTransaction || approvalSignature || passedSignature) {
                             setPaymentState('approved');
                           } else {
                             setPaymentState('initialized');
                           }
-
                           if ((error === null || error === void 0 ? void 0 : error.code) == 'WRONG_NETWORK' || (error === null || error === void 0 ? void 0 : error.code) == 'NOT_SUPPORTED') {
                             navigate('WrongNetwork');
                           }
                         });
-
                       case 6:
                       case "end":
                         return _context2.stop();
@@ -10225,7 +9311,6 @@ var PaymentProvider = (function (props) {
                 setUpdatable(true);
                 navigate('TracingFailed');
               });
-
             case 21:
             case "end":
               return _context3.stop();
@@ -10233,7 +9318,6 @@ var PaymentProvider = (function (props) {
         }
       }, _callee3);
     }));
-
     return function (_x, _x2) {
       return _ref2.apply(this, arguments);
     };
@@ -10252,20 +9336,16 @@ var PaymentProvider = (function (props) {
             _context4.t1 = JSON;
             _context4.next = 8;
             return payment.route.getRouterApprovalTransaction();
-
           case 8:
             _context4.t2 = _context4.sent;
             _context4.t3 = _context4.t1.stringify.call(_context4.t1, _context4.t2);
             resetApprovalTransaction = _context4.t0.parse.call(_context4.t0, _context4.t3);
             resetApprovalTransaction.params[1] = '0'; // reset first
-
             if (!window._depayWidgetError) {
               _context4.next = 14;
               break;
             }
-
             return _context4.abrupt("return");
-
           case 14:
             // do not perform any transaction if there was an error in the widget!
             wallet.sendTransaction(Object.assign({}, resetApprovalTransaction, {
@@ -10289,16 +9369,13 @@ var PaymentProvider = (function (props) {
               }
             }))["catch"](function (error) {
               console.log('error', error);
-
               if ((error === null || error === void 0 ? void 0 : error.code) == 'WRONG_NETWORK' || (error === null || error === void 0 ? void 0 : error.code) == 'NOT_SUPPORTED') {
                 navigate('WrongNetwork');
               }
-
               setPaymentState('initialized');
               setClosable(true);
               setErrorsDisabled(false);
             });
-
           case 15:
           case "end":
             return _context4.stop();
@@ -10309,7 +9386,6 @@ var PaymentProvider = (function (props) {
   var approve = useEvent( /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee5(performSignature) {
       var _approvalTransaction, _approvalSignatureData;
-
       return regenerator.wrap(function _callee5$(_context5) {
         while (1) {
           switch (_context5.prev = _context5.next) {
@@ -10318,89 +9394,71 @@ var PaymentProvider = (function (props) {
               setClosable(false);
               setErrorsDisabled(true);
               setUpdatable(false);
-
               if (!(approvalType == 'signature')) {
                 _context5.next = 17;
                 break;
               }
-
               if (!(performSignature || payment.route.currentPermit2Allowance && payment.route.currentPermit2Allowance.gte(payment.route.fromAmount))) {
                 _context5.next = 12;
                 break;
               }
-
               _context5.next = 8;
               return payment.route.getPermit2ApprovalSignature();
-
             case 8:
               _approvalSignatureData = _context5.sent;
               setApprovalSignatureData(_approvalSignatureData);
               _context5.next = 15;
               break;
-
             case 12:
               _context5.next = 14;
               return payment.route.getPermit2ApprovalTransaction();
-
             case 14:
               _approvalTransaction = _context5.sent;
-
             case 15:
               _context5.next = 20;
               break;
-
             case 17:
               _context5.next = 19;
               return payment.route.getRouterApprovalTransaction(approvalAmount == 'min' ? {
                 amount: payment.route.fromAmount
               } : undefined);
-
             case 19:
               _approvalTransaction = _context5.sent;
-
             case 20:
               if (!_approvalSignatureData) {
                 _context5.next = 24;
                 break;
               }
-
               wallet.sign(_approvalSignatureData).then(function (signature) {
                 setApprovalSignature(signature);
                 setPaymentState('approved');
                 setClosable(true);
                 setErrorsDisabled(false);
-
                 if (!isMobile()) {
                   pay(_approvalSignatureData, signature);
                 }
               })["catch"](function (e) {
                 console.log('ERROR', e);
-
                 if (approvalTransaction !== null && approvalTransaction !== void 0 && approvalTransaction.url) {
                   setPaymentState('approve');
                 } else {
                   setPaymentState('initialized');
                 }
-
                 setClosable(true);
                 setErrorsDisabled(false);
               });
               _context5.next = 30;
               break;
-
             case 24:
               if (!_approvalTransaction) {
                 _context5.next = 30;
                 break;
               }
-
               if (!window._depayWidgetError) {
                 _context5.next = 27;
                 break;
               }
-
               return _context5.abrupt("return");
-
             case 27:
               // do not perform any transaction if there was an error in the widget!
               approvalConfirmed.current = false;
@@ -10420,7 +9478,6 @@ var PaymentProvider = (function (props) {
                   if (allowancePolling.current) {
                     clearInterval(allowancePolling.current);
                   }
-
                   setPaymentState('initialized');
                   setClosable(true);
                   setErrorsDisabled(false);
@@ -10429,16 +9486,13 @@ var PaymentProvider = (function (props) {
                 if (allowancePolling.current) {
                   clearInterval(allowancePolling.current);
                 }
-
                 if ((error === null || error === void 0 ? void 0 : error.code) == 'WRONG_NETWORK' || (error === null || error === void 0 ? void 0 : error.code) == 'NOT_SUPPORTED') {
                   navigate('WrongNetwork');
                 }
-
                 setPaymentState('initialized');
                 setClosable(true);
                 setErrorsDisabled(false);
               });
-
             case 30:
             case "end":
               return _context5.stop();
@@ -10446,7 +9500,6 @@ var PaymentProvider = (function (props) {
         }
       }, _callee5);
     }));
-
     return function (_x3) {
       return _ref5.apply(this, arguments);
     };
@@ -10486,10 +9539,9 @@ var PaymentProvider = (function (props) {
       });
       Promise.all([fromToken.name(), fromToken.symbol(), fromToken.readable(selectedRoute.fromAmount)]).then(function (_ref6) {
         var _ref7 = _slicedToArray$1(_ref6, 3),
-            name = _ref7[0],
-            symbol = _ref7[1],
-            amount = _ref7[2];
-
+          name = _ref7[0],
+          symbol = _ref7[1],
+          amount = _ref7[2];
         setPayment({
           blockchain: Blockchains[selectedRoute.blockchain],
           route: selectedRoute,
@@ -10511,7 +9563,6 @@ var PaymentProvider = (function (props) {
       setUpdatable(true);
     }
   }, [allRoutes]);
-
   if (paymentState == 'initialized' && allRoutes instanceof Array && allRoutes.length == 0) {
     return /*#__PURE__*/React.createElement(ReactDialogStack, {
       open: open,
@@ -10545,51 +9596,44 @@ var PaymentProvider = (function (props) {
 
 function toNonExponential(num) {
   var str = num.toString();
-
   if (str.includes('e')) {
     var _str$split = str.split('e'),
-        _str$split2 = _slicedToArray$1(_str$split, 2),
-        base = _str$split2[0],
-        expStr = _str$split2[1];
-
+      _str$split2 = _slicedToArray$1(_str$split, 2),
+      base = _str$split2[0],
+      expStr = _str$split2[1];
     var exponent = Number(expStr);
-
     var _base$split = base.split('.'),
-        _base$split2 = _slicedToArray$1(_base$split, 2);
-        _base$split2[0];
-        var _base$split2$ = _base$split2[1],
-        fracPart = _base$split2$ === void 0 ? '' : _base$split2$;
-
+      _base$split2 = _slicedToArray$1(_base$split, 2);
+      _base$split2[0];
+      var _base$split2$ = _base$split2[1],
+      fracPart = _base$split2$ === void 0 ? '' : _base$split2$;
     var decimals = exponent < 0 ? fracPart.length + Math.abs(exponent) : Math.max(0, fracPart.length - exponent);
     str = num.toFixed(decimals);
   }
-
   return str;
 }
-
 function format(input) {
   var num = Number(input);
-
   if (isNaN(num)) {
     // non-numeric input: return as-is
     return String(input);
   }
-
-  var s = toNonExponential(num); // split integer and fractional parts
-
+  var s = toNonExponential(num);
+  // split integer and fractional parts
   var _s$split = s.split('.'),
-      _s$split2 = _slicedToArray$1(_s$split, 2);
-      _s$split2[0];
-      var fracPart = _s$split2[1]; // don't add separators for numbers below 1 (including negatives between -1 and 1)
+    _s$split2 = _slicedToArray$1(_s$split, 2);
+    _s$split2[0];
+    var fracPart = _s$split2[1];
 
-
+  // don't add separators for numbers below 1 (including negatives between -1 and 1)
   if (Math.abs(num) < 1) {
     return s;
-  } // format integer part with grouping
+  }
 
+  // format integer part with grouping
+  var formattedInt = new Intl.NumberFormat().format(Math.trunc(num));
 
-  var formattedInt = new Intl.NumberFormat().format(Math.trunc(num)); // reattach fractional part if present
-
+  // reattach fractional part if present
   return fracPart !== undefined && fracPart.length > 0 ? "".concat(formattedInt, ".").concat(fracPart) : formattedInt;
 }
 
@@ -10597,93 +9641,73 @@ var PaymentValueContext = /*#__PURE__*/React.createContext();
 
 var ChangeAmountDialog = (function (props) {
   var _useContext = useContext(NavigateStackContext),
-      navigate = _useContext.navigate;
-
+    navigate = _useContext.navigate;
   var _useContext2 = useContext(ErrorContext);
-      _useContext2.setError;
-
+    _useContext2.setError;
   var _useContext3 = useContext(WalletContext);
-      _useContext3.account;
-
+    _useContext3.account;
   var _useContext4 = useContext(ChangableAmountContext),
-      amount = _useContext4.amount,
-      setAmount = _useContext4.setAmount;
-
+    amount = _useContext4.amount,
+    setAmount = _useContext4.setAmount;
   var _useContext5 = useContext(PaymentValueContext);
-      _useContext5.displayedPaymentValue;
-
+    _useContext5.displayedPaymentValue;
   var _useState = useState(amount),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      inputAmount = _useState2[0],
-      setInputAmount = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    inputAmount = _useState2[0],
+    setInputAmount = _useState2[1];
   var _useContext6 = useContext(ConfigurationContext),
-      currencyCode = _useContext6.currencyCode,
-      amountConfiguration = _useContext6.amount;
-
+    currencyCode = _useContext6.currencyCode,
+    amountConfiguration = _useContext6.amount;
   var _useContext7 = useContext(PaymentRoutingContext);
-      _useContext7.allRoutes;
-      var setSelectedRoute = _useContext7.setSelectedRoute;
-
+    _useContext7.allRoutes;
+    var setSelectedRoute = _useContext7.setSelectedRoute;
   var min = _typeof$1(amountConfiguration) == "object" && amountConfiguration.min ? amountConfiguration.min : 1;
   var step = _typeof$1(amountConfiguration) == "object" && amountConfiguration.step ? amountConfiguration.step : 1;
   var displayedCurrencyCode = amountConfiguration != undefined && amountConfiguration.token ? null : currencyCode;
   var inputElement = useRef();
   var changeAmountAndGoBack = useEvent(function () {
     var newAmount = toValidValue(parseFloat(inputAmount));
-
     if (newAmount != amount) {
       setSelectedRoute(undefined);
       setAmount(newAmount);
     }
-
     navigate('back');
   });
-
   var changeAmount = function changeAmount(value) {
     if (Number.isNaN(value)) {
       return;
     }
-
     setInputAmount(value);
   };
-
   var toValidStep = function toValidStep(value) {
     if (step) {
       value = parseFloat(new Decimal$1(Math.floor(new Decimal$1(value).div(step))).mul(step).toString());
     }
-
     return value;
   };
-
   var toValidValue = function toValidValue(value) {
     value = toValidStep(value);
     value = Math.max(min, value);
     value = toValidStep(value);
     return value;
   };
-
   var setValidValue = function setValidValue(value) {
     setInputAmount(toValidValue(value));
   };
-
   useEffect(function () {
     setTimeout(function () {
       if (inputElement.current) {
         inputElement.current.focus();
       }
     }, 200);
-
     var handleKeyDown = function handleKeyDown(event) {
       if (event.key === 'Enter') {
         if (inputElement.current) {
           inputElement.current.blur();
         }
-
         setTimeout(changeAmountAndGoBack, 200);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return function () {
       window.removeEventListener('keydown', handleKeyDown);
@@ -10732,30 +9756,25 @@ var ChangeAmountDialog = (function (props) {
 
 var ChangeApprovalDialog = (function (props) {
   var _useContext = useContext(PaymentContext),
-      approvalType = _useContext.approvalType,
-      setApprovalType = _useContext.setApprovalType,
-      approvalAmount = _useContext.approvalAmount,
-      setApprovalAmount = _useContext.setApprovalAmount;
-
+    approvalType = _useContext.approvalType,
+    setApprovalType = _useContext.setApprovalType,
+    approvalAmount = _useContext.approvalAmount,
+    setApprovalAmount = _useContext.setApprovalAmount;
   var _useContext2 = useContext(NavigateStackContext),
-      navigate = _useContext2.navigate;
-
+    navigate = _useContext2.navigate;
   var _useState = useState(approvalType),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      dialogType = _useState2[0],
-      setDialogType = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    dialogType = _useState2[0],
+    setDialogType = _useState2[1];
   var _useState3 = useState(approvalAmount),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      dialogAmount = _useState4[0],
-      setDialogAmount = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    dialogAmount = _useState4[0],
+    setDialogAmount = _useState4[1];
   var saveAndGoBack = function saveAndGoBack() {
     setApprovalType(dialogType);
     setApprovalAmount(dialogAmount);
     navigate('back');
   };
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: true,
     header: /*#__PURE__*/React.createElement("div", {
@@ -10860,90 +9879,72 @@ var ChangePaymentSkeleton = (function (props) {
 
 var ChangePaymentDialog = (function (props) {
   var _useContext = useContext(ErrorContext),
-      setError = _useContext.setError;
-
+    setError = _useContext.setError;
   var _useContext2 = useContext(PaymentRoutingContext),
-      allRoutes = _useContext2.allRoutes,
-      allRoutesLoaded = _useContext2.allRoutesLoaded,
-      setSelectedRoute = _useContext2.setSelectedRoute;
-
+    allRoutes = _useContext2.allRoutes,
+    allRoutesLoaded = _useContext2.allRoutesLoaded,
+    setSelectedRoute = _useContext2.setSelectedRoute;
   var _useContext3 = useContext(NavigateStackContext),
-      navigate = _useContext3.navigate;
-
+    navigate = _useContext3.navigate;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      allBestPaymentOptions = _useState2[0],
-      setBestPaymentOptions = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    allBestPaymentOptions = _useState2[0],
+    setBestPaymentOptions = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      allMajorPaymentOptions = _useState4[0],
-      setMajorPaymentOptions = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    allMajorPaymentOptions = _useState4[0],
+    setMajorPaymentOptions = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      allNativePaymentOptions = _useState6[0],
-      setNativePaymentOptions = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    allNativePaymentOptions = _useState6[0],
+    setNativePaymentOptions = _useState6[1];
   var _useState7 = useState(),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      allStablePaymentOptions = _useState8[0],
-      setStablePaymentOptions = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    allStablePaymentOptions = _useState8[0],
+    setStablePaymentOptions = _useState8[1];
   var _useState9 = useState(),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      allPaymentOptions = _useState10[0],
-      setAllPaymentOptions = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    allPaymentOptions = _useState10[0],
+    setAllPaymentOptions = _useState10[1];
   var _useState11 = useState(),
-      _useState12 = _slicedToArray$1(_useState11, 2),
-      selectedPaymentOptions = _useState12[0],
-      setSelectedPaymentOptions = _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2),
+    selectedPaymentOptions = _useState12[0],
+    setSelectedPaymentOptions = _useState12[1];
   var _useState13 = useState(),
-      _useState14 = _slicedToArray$1(_useState13, 2),
-      selectedTab = _useState14[0],
-      setSelectedTab = _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2),
+    selectedTab = _useState14[0],
+    setSelectedTab = _useState14[1];
   var _useState15 = useState(false),
-      _useState16 = _slicedToArray$1(_useState15, 2);
-      _useState16[0];
-      _useState16[1];
-
+    _useState16 = _slicedToArray$1(_useState15, 2);
+    _useState16[0];
+    _useState16[1];
   var _useState17 = useState(''),
-      _useState18 = _slicedToArray$1(_useState17, 2),
-      searchTerm = _useState18[0],
-      setSearchTerm = _useState18[1];
-
+    _useState18 = _slicedToArray$1(_useState17, 2),
+    searchTerm = _useState18[0],
+    setSearchTerm = _useState18[1];
   var _useState19 = useState(),
-      _useState20 = _slicedToArray$1(_useState19, 2),
-      fuse = _useState20[0],
-      setFuse = _useState20[1];
-
+    _useState20 = _slicedToArray$1(_useState19, 2),
+    fuse = _useState20[0],
+    setFuse = _useState20[1];
   var _useState21 = useState(false),
-      _useState22 = _slicedToArray$1(_useState21, 2),
-      listScrolled = _useState22[0],
-      setListScrolled = _useState22[1];
-
+    _useState22 = _slicedToArray$1(_useState21, 2),
+    listScrolled = _useState22[0],
+    setListScrolled = _useState22[1];
   var _useState23 = useState(true),
-      _useState24 = _slicedToArray$1(_useState23, 2);
-      _useState24[0];
-      _useState24[1];
-
+    _useState24 = _slicedToArray$1(_useState23, 2);
+    _useState24[0];
+    _useState24[1];
   var throttledSetListScrolled = useCallback(throttle(function (value) {
     return setListScrolled(value);
   }, 1000), []);
-
   var handleOnScroll = function handleOnScroll(event) {
     if (!listScrolled) {
       throttledSetListScrolled(true);
     }
-
     if (event.target.scrollTop <= 0 && selectedPaymentOptions.length > 9) {
       throttledSetListScrolled(false);
     }
   };
-
   var searchPaymentOption = useCallback(debounce(function (term, fuse, allPaymentOptions) {
     if (term.length == 0) {
       setSelectedPaymentOptions(allPaymentOptions);
@@ -10953,26 +9954,21 @@ var ChangePaymentDialog = (function (props) {
         return result.item;
       }));
     }
-
     listElement.current.scrollTop = 0;
   }, 300), []);
-
   var onChangeSearch = function onChangeSearch(event, fuse, allPaymentOptions) {
     setSearchTerm(event.target.value);
     searchPaymentOption(event.target.value, fuse, allPaymentOptions);
   };
-
   var listElement = useRef();
   var searchElement = useRef();
   useEffect(function () {
     if (allRoutes == undefined) {
       return;
     }
-
     if (allRoutesLoaded !== true) {
       return;
     }
-
     Promise.all(allRoutes.map(function (route) {
       route.exchangeRoutes[0];
       route.fromToken;
@@ -11065,11 +10061,9 @@ var ChangePaymentDialog = (function (props) {
       className: "CardText small"
     }, /*#__PURE__*/React.createElement("small", null, format(round$1(parseFloat(payment.route.fromBalance.toString()) / Math.pow(10, payment.decimals))))))));
   });
-
   if (!allRoutesLoaded || displayedPaymentOptions === undefined) {
     return /*#__PURE__*/React.createElement(ChangePaymentSkeleton, null);
   }
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: true,
     header: /*#__PURE__*/React.createElement("div", {
@@ -11187,14 +10181,11 @@ var ChangePaymentDialog = (function (props) {
 
 var PaymentFailedDialog = (function () {
   var _useContext = useContext(ClosableContext),
-      close = _useContext.close;
-
+    close = _useContext.close;
   var _useContext2 = useContext(PaymentTrackingContext),
-      transaction = _useContext2.transaction;
-
+    transaction = _useContext2.transaction;
   var _useContext3 = useContext(WalletContext),
-      wallet = _useContext3.wallet;
-
+    wallet = _useContext3.wallet;
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: false,
     header: /*#__PURE__*/React.createElement("div", {
@@ -11286,69 +10277,58 @@ var etaForConfirmations = (function (blockchain, confirmationsRequired, confirma
 
 var REQUIRES_APPROVAL_RESET = {
   'ethereum': ['0xdAC17F958D2ee523a2206206994597C13D831ec7'] // USDT on Ethereum
-
 };
+
 var Footer = (function () {
   var _useContext = useContext(ChangableAmountContext);
-      _useContext.amount;
-      _useContext.amountsMissing;
-
+    _useContext.amount;
+    _useContext.amountsMissing;
   var _useContext2 = useContext(PaymentTrackingContext),
-      transaction = _useContext2.transaction,
-      synchronousTracking = _useContext2.synchronousTracking,
-      asynchronousTracking = _useContext2.asynchronousTracking,
-      trackingInitialized = _useContext2.trackingInitialized,
-      release = _useContext2.release,
-      forwardTo = _useContext2.forwardTo,
-      confirmationsRequired = _useContext2.confirmationsRequired,
-      confirmationsPassed = _useContext2.confirmationsPassed;
-
+    transaction = _useContext2.transaction,
+    synchronousTracking = _useContext2.synchronousTracking,
+    asynchronousTracking = _useContext2.asynchronousTracking,
+    trackingInitialized = _useContext2.trackingInitialized,
+    release = _useContext2.release,
+    forwardTo = _useContext2.forwardTo,
+    confirmationsRequired = _useContext2.confirmationsRequired,
+    confirmationsPassed = _useContext2.confirmationsPassed;
   var _useContext3 = useContext(PaymentContext),
-      payment = _useContext3.payment,
-      paymentState = _useContext3.paymentState,
-      pay = _useContext3.pay,
-      approve = _useContext3.approve,
-      approvalTransaction = _useContext3.approvalTransaction,
-      approvalSignature = _useContext3.approvalSignature;
-      _useContext3.approvalDone;
-      var approvalType = _useContext3.approvalType,
-      resetApproval = _useContext3.resetApproval,
-      resetApprovalTransaction = _useContext3.resetApprovalTransaction;
-
+    payment = _useContext3.payment,
+    paymentState = _useContext3.paymentState,
+    pay = _useContext3.pay,
+    approve = _useContext3.approve,
+    approvalTransaction = _useContext3.approvalTransaction,
+    approvalSignature = _useContext3.approvalSignature;
+    _useContext3.approvalDone;
+    var approvalType = _useContext3.approvalType,
+    resetApproval = _useContext3.resetApproval,
+    resetApprovalTransaction = _useContext3.resetApprovalTransaction;
   var _useContext4 = useContext(PaymentRoutingContext),
-      updatedRouteWithNewPrice = _useContext4.updatedRouteWithNewPrice,
-      updateRouteWithNewPrice = _useContext4.updateRouteWithNewPrice;
-
+    updatedRouteWithNewPrice = _useContext4.updatedRouteWithNewPrice,
+    updateRouteWithNewPrice = _useContext4.updateRouteWithNewPrice;
   var _useContext5 = useContext(NavigateStackContext),
-      navigate = _useContext5.navigate;
-
+    navigate = _useContext5.navigate;
   var _useContext6 = useContext(ClosableContext),
-      close = _useContext6.close;
-
+    close = _useContext6.close;
   var _useContext7 = useContext(WalletContext),
-      account = _useContext7.account,
-      wallet = _useContext7.wallet;
-
+    account = _useContext7.account,
+    wallet = _useContext7.wallet;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      secondsLeft = _useState2[0],
-      setSecondsLeft = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    secondsLeft = _useState2[0],
+    setSecondsLeft = _useState2[1];
   var _useState3 = useState(0),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      secondsLeftCountdown = _useState4[0],
-      setSecondsLeftCountdown = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    secondsLeftCountdown = _useState4[0],
+    setSecondsLeftCountdown = _useState4[1];
   var _useState5 = useState(false),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      requiresApprovalReset = _useState6[0],
-      setRequiresApprovalReset = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    requiresApprovalReset = _useState6[0],
+    setRequiresApprovalReset = _useState6[1];
   var _useState7 = useState(false),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      showContactSupport = _useState8[0],
-      setShowContactSupport = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    showContactSupport = _useState8[0],
+    setShowContactSupport = _useState8[1];
   var throttledUpdateRouteWithNewPrice = throttle(updateRouteWithNewPrice, 2000);
   var throttledPay = throttle(function () {
     return pay();
@@ -11376,13 +10356,11 @@ var Footer = (function () {
   }, [confirmationsRequired, secondsLeftCountdown]);
   useEffect(function () {
     var showContactSupportTimeout;
-
     if (paymentState && paymentState == 'validating') {
       showContactSupportTimeout = setTimeout(showContactSupportNow, 30000);
     } else {
       clearTimeout(showContactSupportTimeout);
     }
-
     return function () {
       setShowContactSupport(false);
       clearTimeout(showContactSupportTimeout);
@@ -11400,19 +10378,16 @@ var Footer = (function () {
   }, [confirmationsPassed]);
   useEffect(function () {
     var _payment$route, _payment$route2, _payment$route3, _payment$route4;
-
     if (payment !== null && payment !== void 0 && (_payment$route = payment.route) !== null && _payment$route !== void 0 && _payment$route.approvalRequired && REQUIRES_APPROVAL_RESET[payment.route.blockchain] && REQUIRES_APPROVAL_RESET[payment.route.blockchain].includes(payment.token) && payment !== null && payment !== void 0 && (_payment$route2 = payment.route) !== null && _payment$route2 !== void 0 && _payment$route2.currentRouterAllowance && (payment === null || payment === void 0 ? void 0 : (_payment$route3 = payment.route) === null || _payment$route3 === void 0 ? void 0 : _payment$route3.currentRouterAllowance.toString()) != '0' && payment !== null && payment !== void 0 && (_payment$route4 = payment.route) !== null && _payment$route4 !== void 0 && _payment$route4.currentRouterAllowance.lt(ethers.BigNumber.from(payment.route.fromAmount))) {
       setRequiresApprovalReset(true);
     } else {
       setRequiresApprovalReset(false);
     }
   }, [payment]);
-
   var actionIndicator = function actionIndicator() {
     if (!wallet) {
       return null;
     }
-
     if (paymentState == 'approve' && !(approvalTransaction !== null && approvalTransaction !== void 0 && approvalTransaction.url) || paymentState == 'paying') {
       return /*#__PURE__*/React.createElement("div", {
         className: "PaddingBottomS PaddingTopXS"
@@ -11430,30 +10405,30 @@ var Footer = (function () {
         className: "FontSizeL"
       }, "Confirm in your wallet"))));
     }
-
     return null;
   };
-
   var steps = function steps() {
     if (paymentState == 'initialized' && approvalTransaction !== null && approvalTransaction !== void 0 && approvalTransaction.url || paymentState == 'approve' || paymentState == 'approving' || paymentState == 'approved' || paymentState == 'paying' && (approvalTransaction !== null && approvalTransaction !== void 0 && approvalTransaction.url || approvalSignature) || paymentState == 'sending' || paymentState == 'validating' || paymentState == 'success') {
       var _window;
-
       // --- Permit2 signature approval block ---
       var needsPermit2Transaction = approvalType === 'signature' && payment.route.currentPermit2Allowance && payment.route.currentPermit2Allowance.lt(payment.route.fromAmount);
       var permit2Done = approvalType === 'signature' && Boolean(approvalTransaction === null || approvalTransaction === void 0 ? void 0 : approvalTransaction.url);
-      var permit2Processing = approvalType === 'signature' && paymentState === 'approving' && !approvalSignature; // --- Spending approval block ---
+      var permit2Processing = approvalType === 'signature' && paymentState === 'approving' && !approvalSignature;
 
+      // --- Spending approval block ---
       var approvalRequired = Boolean(payment.route.approvalRequired && !((_window = window) !== null && _window !== void 0 && _window.WorldApp));
       var needsToApproveSpending = approvalRequired;
       var justNeedsPermit2Signature = approvalType === 'signature' && payment.route.currentPermit2Allowance && payment.route.currentPermit2Allowance.gte(payment.route.fromAmount);
       var spendingActive = paymentState === 'approve' && (approvalType == 'transaction' || approvalType === 'signature' && Boolean((approvalTransaction === null || approvalTransaction === void 0 ? void 0 : approvalTransaction.url) || justNeedsPermit2Signature));
       var spendingProcessing = paymentState === 'approving' && (approvalType == 'transaction' || justNeedsPermit2Signature);
-      var spendingDone = approvalType === 'signature' && Boolean(approvalSignature) || approvalType !== 'signature' && (approvalTransaction === null || approvalTransaction === void 0 ? void 0 : approvalTransaction.url) && !['approve', 'approving'].includes(paymentState); // --- Perform payment block ---
+      var spendingDone = approvalType === 'signature' && Boolean(approvalSignature) || approvalType !== 'signature' && (approvalTransaction === null || approvalTransaction === void 0 ? void 0 : approvalTransaction.url) && !['approve', 'approving'].includes(paymentState);
 
+      // --- Perform payment block ---
       var paymentReady = paymentState === 'approved' || !approvalRequired || paymentState === 'paying';
       var paymentProcessing = paymentState === 'sending';
-      var paymentDone = paymentState === 'validating' || paymentState === 'success'; // --- Validation block ---
+      var paymentDone = paymentState === 'validating' || paymentState === 'success';
 
+      // --- Validation block ---
       var showAsyncInit = paymentDone && asynchronousTracking && trackingInitialized === false;
       var showSyncWaiting = synchronousTracking && !release;
       var showSyncDone = synchronousTracking && release;
@@ -11609,7 +10584,6 @@ var Footer = (function () {
       }, "Contact support"))));
     }
   };
-
   var mainAction = function mainAction() {
     if (updatedRouteWithNewPrice) {
       return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
@@ -11650,9 +10624,7 @@ var Footer = (function () {
       }
     } else if ((paymentState == 'initialized' || paymentState == 'approve' || paymentState == 'approving' || paymentState == 'approved' || paymentState == 'resetting') && payment.route) {
       var _payment$route5;
-
       var approvalRequired = paymentState != 'approved' && (payment === null || payment === void 0 ? void 0 : (_payment$route5 = payment.route) === null || _payment$route5 === void 0 ? void 0 : _payment$route5.approvalRequired) && (wallet === null || wallet === void 0 ? void 0 : wallet.name) != 'World App';
-
       if (approvalRequired) {
         if (paymentState == 'initialized' || paymentState == 'approve' && approvalTransaction !== null && approvalTransaction !== void 0 && approvalTransaction.url) {
           return /*#__PURE__*/React.createElement("div", {
@@ -11669,7 +10641,6 @@ var Footer = (function () {
               if (paymentState != 'initialized') {
                 return;
               }
-
               navigate('ChangeApproval');
             }
           }, /*#__PURE__*/React.createElement("div", {
@@ -11726,22 +10697,18 @@ var Footer = (function () {
       }
     }
   };
-
   return /*#__PURE__*/React.createElement("div", null, steps(), actionIndicator(), mainAction());
 });
 
 var PaymentOverviewSkeleton = (function (props) {
   var _useContext = useContext(ChangableAmountContext),
-      amountsMissing = _useContext.amountsMissing,
-      fixedAmount = _useContext.fixedAmount;
-
+    amountsMissing = _useContext.amountsMissing,
+    fixedAmount = _useContext.fixedAmount;
   var _useContext2 = useContext(PaymentRoutingContext),
-      slowRouting = _useContext2.slowRouting,
-      selectedRoute = _useContext2.selectedRoute;
-
+    slowRouting = _useContext2.slowRouting,
+    selectedRoute = _useContext2.selectedRoute;
   var _useContext3 = useContext(ConfigurationContext),
-      title = _useContext3.title;
-
+    title = _useContext3.title;
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingLeftM PaddingRightM TextLeft"
@@ -11776,38 +10743,31 @@ var PaymentOverviewSkeleton = (function (props) {
 
 var PaymentOverviewDialog = (function (props) {
   var _useContext = useContext(ConfigurationContext),
-      currencyCode = _useContext.currencyCode,
-      amountConfiguration = _useContext.amount,
-      currency = _useContext.currency,
-      title = _useContext.title;
-
+    currencyCode = _useContext.currencyCode,
+    amountConfiguration = _useContext.amount,
+    currency = _useContext.currency,
+    title = _useContext.title;
   var _useContext2 = useContext(PaymentContext),
-      payment = _useContext2.payment,
-      paymentState = _useContext2.paymentState;
-
+    payment = _useContext2.payment,
+    paymentState = _useContext2.paymentState;
   var _useContext3 = useContext(ChangableAmountContext),
-      amount = _useContext3.amount,
-      amountsMissing = _useContext3.amountsMissing,
-      fixedAmount = _useContext3.fixedAmount,
-      fixedCurrency = _useContext3.fixedCurrency;
-
+    amount = _useContext3.amount,
+    amountsMissing = _useContext3.amountsMissing,
+    fixedAmount = _useContext3.fixedAmount,
+    fixedCurrency = _useContext3.fixedCurrency;
   var _useContext4 = useContext(WalletContext),
-      disconnect = _useContext4.disconnect,
-      wallet = _useContext4.wallet,
-      account = _useContext4.account;
-
+    disconnect = _useContext4.disconnect,
+    wallet = _useContext4.wallet,
+    account = _useContext4.account;
   var _useContext5 = useContext(PaymentValueContext),
-      paymentValue = _useContext5.paymentValue,
-      displayedPaymentValue = _useContext5.displayedPaymentValue;
-
+    paymentValue = _useContext5.paymentValue,
+    displayedPaymentValue = _useContext5.displayedPaymentValue;
   var _useContext6 = useContext(NavigateStackContext),
-      navigate = _useContext6.navigate;
-
+    navigate = _useContext6.navigate;
   var _useState = useState(false),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      showDropDown = _useState2[0],
-      setShowDropDown = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    showDropDown = _useState2[0],
+    setShowDropDown = _useState2[1];
   var displayedCurrencyCode = amountConfiguration != undefined && amountConfiguration.token ? null : currencyCode;
   var alternativeHeaderActionElement = /*#__PURE__*/React.createElement("span", {
     className: "DropDownWrapper"
@@ -11832,20 +10792,17 @@ var PaymentOverviewDialog = (function (props) {
     } : undefined].filter(Boolean)
   }));
   var initMobileAppDebugCounter = useRef();
-
   if (payment == undefined) {
     return /*#__PURE__*/React.createElement(PaymentOverviewSkeleton, {
       alternativeHeaderAction: alternativeHeaderActionElement
     });
   }
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingLeftM PaddingRightM TextLeft"
     }, /*#__PURE__*/React.createElement("h1", {
       onClick: function onClick() {
         initMobileAppDebugCounter.current = (initMobileAppDebugCounter.current || 0) + 1;
-
         if (initMobileAppDebugCounter.current >= 5) {
           initMobileAppDebug();
         }
@@ -11863,7 +10820,6 @@ var PaymentOverviewDialog = (function (props) {
         if (paymentState != 'initialized') {
           return;
         }
-
         navigate('ChangeAmount');
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -11891,7 +10847,6 @@ var PaymentOverviewDialog = (function (props) {
         if (paymentState != 'initialized') {
           return;
         }
-
         navigate('ChangePayment');
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -11953,17 +10908,14 @@ var PaymentOverviewDialog = (function (props) {
 function getFavicon () {
   var favicon;
   var nodeList = document.getElementsByTagName("link");
-
   for (var i = 0; i < nodeList.length; i++) {
     if (nodeList[i].getAttribute("rel") == "icon" || nodeList[i].getAttribute("rel") == "shortcut icon") {
       favicon = nodeList[i].getAttribute("href");
     }
   }
-
   if (!favicon) {
     return;
   }
-
   if (favicon.match(':')) {
     return favicon;
   } else {
@@ -75445,28 +74397,23 @@ if (typeof process == 'undefined' || process.env && "production" === 'test') {
 
 var getPaymentRouterInstruction = (function (confirmedTransaction) {
   var _confirmedTransaction, _confirmedTransaction2, _confirmedTransaction3;
-
   if (!confirmedTransaction || !(confirmedTransaction !== null && confirmedTransaction !== void 0 && (_confirmedTransaction = confirmedTransaction.meta) !== null && _confirmedTransaction !== void 0 && _confirmedTransaction.logMessages) || !(confirmedTransaction !== null && confirmedTransaction !== void 0 && (_confirmedTransaction2 = confirmedTransaction.transaction) !== null && _confirmedTransaction2 !== void 0 && (_confirmedTransaction3 = _confirmedTransaction2.message) !== null && _confirmedTransaction3 !== void 0 && _confirmedTransaction3.compiledInstructions)) {
     return;
   }
-
   if (!confirmedTransaction.meta.logMessages.some(function (log) {
     return log.match("Program ".concat(routers$3.solana.address, " invoke"));
   })) {
     return;
   }
-
   var foundInstruction;
   confirmedTransaction.transaction.message.compiledInstructions.forEach(function (instruction) {
     Object.keys(routers$3.solana.api).forEach(function (key) {
       if (foundInstruction) {
         return;
       }
-
       try {
         if (key.match(/^route/)) {
           var data = routers$3.solana.api[key].layout.decode(instruction.data);
-
           if (data.anchorDiscriminator.toString() === routers$3.solana.api[key].anchorDiscriminator.toString()) {
             foundInstruction = data;
           }
@@ -75482,45 +74429,36 @@ var socketsPingIntervals = {};
 var keepAliveIntervals = {};
 var retryCounts = {};
 var endpointIndices = {};
-
 var openManagedSocket = function openManagedSocket(_ref) {
   var identifier = _ref.identifier,
-      onopen = _ref.onopen,
-      onmessage = _ref.onmessage,
-      keepAlive = _ref.keepAlive,
-      endpoint = _ref.endpoint,
-      endpoints = _ref.endpoints;
+    onopen = _ref.onopen,
+    onmessage = _ref.onmessage,
+    keepAlive = _ref.keepAlive,
+    endpoint = _ref.endpoint,
+    endpoints = _ref.endpoints;
   var endpointsList = Array.isArray(endpoints) ? endpoints : [endpoint || 'wss://integrate.depay.com/cable'];
-
   if (retryCounts[identifier] === undefined) {
     retryCounts[identifier] = 0;
   }
-
   if (endpointIndices[identifier] === undefined) {
     endpointIndices[identifier] = 0;
   }
-
   if (socketsPingIntervals[identifier]) {
     clearInterval(socketsPingIntervals[identifier]);
   }
-
   if (keepAliveIntervals[identifier]) {
     clearInterval(keepAliveIntervals[identifier]);
   }
-
   if (sockets[identifier]) {
     sockets[identifier].close();
   }
-
   if (endpoints) {
     endpoint = endpoints[0];
   }
-
   var currentEndpoint = endpointsList[endpointIndices[identifier]];
   var socket = new WebSocket(currentEndpoint);
   sockets[identifier] = socket;
   var keepAliveInterval;
-
   if (keepAlive) {
     keepAliveInterval = setInterval(function () {
       if ([WebSocket.CLOSING, WebSocket.CLOSED].includes(socket.readyState)) {
@@ -75531,16 +74469,13 @@ var openManagedSocket = function openManagedSocket(_ref) {
     }, keepAlive.interval);
     keepAliveIntervals[identifier] = keepAliveInterval;
   }
-
   var lastPing;
   var pingInterval = setInterval(function () {
     if (lastPing && lastPing < Date.now() - 10 * 1000) {
       clearInterval(pingInterval);
-
       if (keepAliveInterval) {
         clearInterval(keepAliveInterval);
       }
-
       if ([WebSocket.CLOSING, WebSocket.CLOSED].includes(socket.readyState)) {
         clearInterval(pingInterval);
       } else {
@@ -75559,21 +74494,16 @@ var openManagedSocket = function openManagedSocket(_ref) {
               _context.next = 7;
               break;
             }
-
             _context.next = 3;
             return onopen();
-
           case 3:
             message = _context.sent;
-
             if (!message) {
               _context.next = 7;
               break;
             }
-
             _context.next = 7;
             return socket.send(JSON.stringify(message), socket);
-
           case 7:
           case "end":
             return _context.stop();
@@ -75581,21 +74511,17 @@ var openManagedSocket = function openManagedSocket(_ref) {
       }
     }, _callee);
   }));
-
   socket.onclose = function (event) {
     if (!event || event.code != 1000) {
       retryCounts[identifier]++;
       var delay = Math.min(10000, 1000 * Math.pow(2, retryCounts[identifier] - 1));
       endpointIndices[identifier] = (endpointIndices[identifier] + 1) % endpointsList.length;
-
       if (pingInterval) {
         clearInterval(pingInterval);
       }
-
       if (keepAliveInterval) {
         clearInterval(keepAliveInterval);
       }
-
       console.log("Reconnecting socket \"".concat(identifier, "\" in ").concat(delay, "ms (attempt #").concat(retryCounts[identifier], ")"));
       setTimeout(function () {
         openManagedSocket({
@@ -75609,30 +74535,24 @@ var openManagedSocket = function openManagedSocket(_ref) {
       }, delay);
     }
   };
-
   socket.onmessage = function (event) {
     lastPing = Date.now();
     var eventData = JSON.parse(event.data);
-
     if (eventData.error) {
       if (pingInterval) {
         clearInterval(pingInterval);
       }
-
       if (keepAliveInterval) {
         clearInterval(keepAliveInterval);
       }
-
       socket.close(3000); // force reopen
     } else if (typeof onmessage == 'function') {
       onmessage(eventData, socket);
     }
   };
-
   socket.onerror = function (error) {
     console.log('WebSocket Error: ', identifier, error);
   };
-
   return socket;
 };
 
@@ -75656,11 +74576,9 @@ var SolanaPayLogo = (function (props) {
 
 var TracingFailedDialog = (function (props) {
   var _useContext = useContext(NavigateStackContext),
-      navigate = _useContext.navigate;
-
+    navigate = _useContext.navigate;
   var _useContext2 = useContext(WalletContext),
-      account = _useContext2.account;
-
+    account = _useContext2.account;
   var tryAgain = function tryAgain() {
     if (props.tryAgain) {
       props.tryAgain();
@@ -75668,7 +74586,6 @@ var TracingFailedDialog = (function (props) {
       navigate('back');
     }
   };
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: false,
     header: /*#__PURE__*/React.createElement("div", {
@@ -75707,7 +74624,6 @@ var UUIDv4 = (function () {
   var d2 = performance && performance.now && performance.now() * 1000 || 0;
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
     var r = Math.random() * 16;
-
     if (d > 0) {
       r = (d + r) % 16 | 0;
       d = Math.floor(d / 16);
@@ -75715,79 +74631,63 @@ var UUIDv4 = (function () {
       r = (d2 + r) % 16 | 0;
       d2 = Math.floor(d2 / 16);
     }
-
     return (c === 'x' ? r : r & 0x3 | 0x8).toString(16);
   });
 });
 
 var SolanaPayDialog = (function (props) {
   var _useContext = useContext(ConfigurationContext),
-      accept = _useContext.accept,
-      allow = _useContext.allow,
-      deny = _useContext.deny;
-
+    accept = _useContext.accept,
+    allow = _useContext.allow,
+    deny = _useContext.deny;
   var _useContext2 = useContext(CallbackContext),
-      callSentCallback = _useContext2.callSentCallback,
-      callSucceededCallback = _useContext2.callSucceededCallback,
-      callFailedCallback = _useContext2.callFailedCallback;
-
+    callSentCallback = _useContext2.callSentCallback,
+    callSucceededCallback = _useContext2.callSucceededCallback,
+    callFailedCallback = _useContext2.callFailedCallback;
   var _useContext3 = useContext(NavigateStackContext),
-      navigate = _useContext3.navigate;
-
+    navigate = _useContext3.navigate;
   var _useContext4 = useContext(ClosableContext),
-      close = _useContext4.close,
-      setClosable = _useContext4.setClosable;
-
+    close = _useContext4.close,
+    setClosable = _useContext4.setClosable;
   var _useContext5 = useContext(ErrorContext),
-      setErrorsDisabled = _useContext5.setErrorsDisabled;
-
+    setErrorsDisabled = _useContext5.setErrorsDisabled;
   var _useContext6 = useContext(WalletContext),
-      solanaPayWallet = _useContext6.solanaPayWallet,
-      setAccount = _useContext6.setAccount;
-
+    solanaPayWallet = _useContext6.solanaPayWallet,
+    setAccount = _useContext6.setAccount;
   var _useContext7 = useContext(PaymentTrackingContext),
-      synchronousTracking = _useContext7.synchronousTracking,
-      track = _useContext7.track,
-      trace = _useContext7.trace,
-      release = _useContext7.release,
-      validationState = _useContext7.validationState,
-      forwardTo = _useContext7.forwardTo;
-
+    synchronousTracking = _useContext7.synchronousTracking,
+    track = _useContext7.track,
+    trace = _useContext7.trace,
+    release = _useContext7.release,
+    validationState = _useContext7.validationState,
+    forwardTo = _useContext7.forwardTo;
   var _useContext8 = useContext(PaymentRoutingContext),
-      setSelectedRoute = _useContext8.setSelectedRoute;
-
+    setSelectedRoute = _useContext8.setSelectedRoute;
   var _useContext9 = useContext(PaymentValueContext),
-      paymentValue = _useContext9.paymentValue,
-      displayedPaymentValue = _useContext9.displayedPaymentValue;
-
+    paymentValue = _useContext9.paymentValue,
+    displayedPaymentValue = _useContext9.displayedPaymentValue;
   var _useContext10 = useContext(PaymentTrackingContext),
-      setTransaction = _useContext10.setTransaction;
-
+    setTransaction = _useContext10.setTransaction;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      selectedPaymentOption = _useState2[0],
-      setSelectedPaymentOption = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    selectedPaymentOption = _useState2[0],
+    setSelectedPaymentOption = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      QRCodeURI = _useState4[0],
-      setQRCodeURI = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    QRCodeURI = _useState4[0],
+    setQRCodeURI = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      QRCode = _useState6[0],
-      setQRCode = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    QRCode = _useState6[0],
+    setQRCode = _useState6[1];
   var _useState7 = useState('initializing'),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      state = _useState8[0],
-      setState = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    state = _useState8[0],
+    setState = _useState8[1];
   var _useState9 = useState(false),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      showDropDown = _useState10[0],
-      setShowDropDown = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    showDropDown = _useState10[0],
+    setShowDropDown = _useState10[1];
   var QRCodeElement = useRef();
   var solanaPayTransactionPollingInterval = useRef();
   var solanaPayTransactionSocket = useRef();
@@ -75798,7 +74698,6 @@ var SolanaPayDialog = (function (props) {
   var transactionPollingInterval = useRef();
   var solanPayPayment = useRef();
   var transaction = useRef();
-
   var getNewQRCode = function getNewQRCode() {
     return new QRCodeStyling({
       width: 340,
@@ -75816,12 +74715,10 @@ var SolanaPayDialog = (function (props) {
       }
     });
   };
-
   var startSolanaPayTransactionPolling = function startSolanaPayTransactionPolling() {
     if (solanaPayTransactionPollingInterval.current) {
       clearInterval(solanaPayTransactionPollingInterval.current);
     }
-
     solanaPayTransactionPollingInterval.current = setInterval(function () {
       fetch("https://public.depay.com/solanapay/".concat(secretId.current, "/status"), {
         method: 'GET',
@@ -75842,12 +74739,10 @@ var SolanaPayDialog = (function (props) {
       });
     }, 2000);
   };
-
   var openSolanaPayTransactionSocket = function openSolanaPayTransactionSocket() {
     if (solanaPayTransactionSocket.current) {
       solanaPayTransactionSocket.current.close(1000);
     }
-
     var identifier = JSON.stringify({
       secret_id: secretId.current,
       channel: 'SolanaPayChannel'
@@ -75862,7 +74757,6 @@ var SolanaPayDialog = (function (props) {
       },
       onmessage: function onmessage(eventData, socket) {
         var _eventData$message, _eventData$message2, _eventData$message3;
-
         if ((eventData === null || eventData === void 0 ? void 0 : eventData.type) == 'confirm_subscription') {
           socket.send(JSON.stringify({
             command: 'message',
@@ -75906,16 +74800,13 @@ var SolanaPayDialog = (function (props) {
       }
     });
   };
-
   var openTransactionTrackingSocket = function openTransactionTrackingSocket(_ref) {
     var sender = _ref.sender,
-        receiver = _ref.receiver,
-        deadline = _ref.deadline;
-
+      receiver = _ref.receiver,
+      deadline = _ref.deadline;
     if (transactionTrackingSocket.current) {
       transactionTrackingSocket.current.close(1000);
     }
-
     var id = 1;
     transactionTrackingSocket.current = openManagedSocket({
       identifier: JSON.stringify({
@@ -75938,7 +74829,6 @@ var SolanaPayDialog = (function (props) {
       onmessage: function () {
         var _onmessage = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(eventData, socket) {
           var _eventData$params, _eventData$params$res, _eventData$params$res2, _ref2, _eventData$params2, _eventData$params2$re, _eventData$params2$re2, provider, transactionId, fullTransactionData, foundRouterInstruction, _eventData$params3, _eventData$params3$re, _fullTransactionData$, result;
-
           return regenerator.wrap(function _callee$(_context) {
             while (1) {
               switch (_context.prev = _context.next) {
@@ -75947,17 +74837,14 @@ var SolanaPayDialog = (function (props) {
                     _context.next = 11;
                     break;
                   }
-
                   if (!(eventData && eventData !== null && eventData !== void 0 && (_eventData$params = eventData.params) !== null && _eventData$params !== void 0 && (_eventData$params$res = _eventData$params.result) !== null && _eventData$params$res !== void 0 && (_eventData$params$res2 = _eventData$params$res.value) !== null && _eventData$params$res2 !== void 0 && _eventData$params$res2.logs && (_ref2 = (eventData === null || eventData === void 0 ? void 0 : (_eventData$params2 = eventData.params) === null || _eventData$params2 === void 0 ? void 0 : (_eventData$params2$re = _eventData$params2.result) === null || _eventData$params2$re === void 0 ? void 0 : (_eventData$params2$re2 = _eventData$params2$re.value) === null || _eventData$params2$re2 === void 0 ? void 0 : _eventData$params2$re2.logs) || []) !== null && _ref2 !== void 0 && _ref2.find(function (log) {
                     return log.match("Program ".concat(routers.solana.address));
                   }))) {
                     _context.next = 11;
                     break;
                   }
-
                   _context.next = 4;
                   return getProvider('solana');
-
                 case 4:
                   provider = _context.sent;
                   transactionId = eventData.params.result.value.signature;
@@ -75966,11 +74853,9 @@ var SolanaPayDialog = (function (props) {
                     commitment: 'confirmed',
                     maxSupportedTransactionVersion: 0
                   });
-
                 case 8:
                   fullTransactionData = _context.sent;
                   foundRouterInstruction = getPaymentRouterInstruction(fullTransactionData);
-
                   if (foundRouterInstruction && foundRouterInstruction.deadline.toString() === deadline.toString()) {
                     result = eventData === null || eventData === void 0 ? void 0 : (_eventData$params3 = eventData.params) === null || _eventData$params3 === void 0 ? void 0 : (_eventData$params3$re = _eventData$params3.result) === null || _eventData$params3$re === void 0 ? void 0 : _eventData$params3$re.value;
                     setTransaction({
@@ -75982,7 +74867,6 @@ var SolanaPayDialog = (function (props) {
                         }
                       })
                     });
-
                     if ((fullTransactionData === null || fullTransactionData === void 0 ? void 0 : (_fullTransactionData$ = fullTransactionData.meta) === null || _fullTransactionData$ === void 0 ? void 0 : _fullTransactionData$.err) !== null) {
                       transactionFound(result.signature);
                       socket.close(1000);
@@ -75997,7 +74881,6 @@ var SolanaPayDialog = (function (props) {
                       socket.close(1000);
                     }
                   }
-
                 case 11:
                 case "end":
                   return _context.stop();
@@ -76005,11 +74888,9 @@ var SolanaPayDialog = (function (props) {
             }
           }, _callee);
         }));
-
         function onmessage(_x, _x2) {
           return _onmessage.apply(this, arguments);
         }
-
         return onmessage;
       }(),
       keepAlive: {
@@ -76025,16 +74906,13 @@ var SolanaPayDialog = (function (props) {
       }
     });
   };
-
   var startTransactionPolling = function startTransactionPolling(_ref3) {
     var sender = _ref3.sender;
-        _ref3.receiver;
-        var deadline = _ref3.deadline;
-
+      _ref3.receiver;
+      var deadline = _ref3.deadline;
     if (transactionPollingInterval.current) {
       clearInterval(transactionPollingInterval.current);
     }
-
     transactionPollingInterval.current = setInterval( /*#__PURE__*/_asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee3() {
       var provider, signatures, relevantTransactions;
       return regenerator.wrap(function _callee3$(_context3) {
@@ -76043,15 +74921,12 @@ var SolanaPayDialog = (function (props) {
             case 0:
               _context3.next = 2;
               return getProvider('solana');
-
             case 2:
               provider = _context3.sent;
               _context3.next = 5;
               return provider.getSignaturesForAddress(new PublicKey(sender));
-
             case 5:
               signatures = _context3.sent;
-
               if (signatures && signatures.length && signatures[0].slot > afterBlock.current) {
                 relevantTransactions = signatures.filter(function (signature) {
                   return signature.slot > afterBlock.current;
@@ -76059,7 +74934,6 @@ var SolanaPayDialog = (function (props) {
                 relevantTransactions.forEach( /*#__PURE__*/function () {
                   var _ref5 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee2(relevantTransaction) {
                     var transactionId, fullTransactionData, foundRouterInstruction, _fullTransactionData$2;
-
                     return regenerator.wrap(function _callee2$(_context2) {
                       while (1) {
                         switch (_context2.prev = _context2.next) {
@@ -76070,11 +74944,9 @@ var SolanaPayDialog = (function (props) {
                               commitment: 'confirmed',
                               maxSupportedTransactionVersion: 0
                             });
-
                           case 3:
                             fullTransactionData = _context2.sent;
                             foundRouterInstruction = getPaymentRouterInstruction(fullTransactionData);
-
                             if (foundRouterInstruction && foundRouterInstruction.deadline.toString() === deadline.toString()) {
                               transactionFound(fullTransactionData.transaction.signatures[0]);
                               setTransaction({
@@ -76086,11 +74958,9 @@ var SolanaPayDialog = (function (props) {
                                   }
                                 })
                               });
-
                               if (transactionPollingInterval.current) {
                                 clearInterval(transactionPollingInterval.current);
                               }
-
                               if ((fullTransactionData === null || fullTransactionData === void 0 ? void 0 : (_fullTransactionData$2 = fullTransactionData.meta) === null || _fullTransactionData$2 === void 0 ? void 0 : _fullTransactionData$2.err) !== null) {
                                 callFailedCallback(transaction.current, solanPayPayment.current);
                                 navigate('PaymentFailed');
@@ -76099,7 +74969,6 @@ var SolanaPayDialog = (function (props) {
                                 callSucceededCallback(transaction.current, solanPayPayment.current);
                               }
                             }
-
                           case 6:
                           case "end":
                             return _context2.stop();
@@ -76107,13 +74976,11 @@ var SolanaPayDialog = (function (props) {
                       }
                     }, _callee2);
                   }));
-
                   return function (_x3) {
                     return _ref5.apply(this, arguments);
                   };
                 }());
               }
-
             case 7:
             case "end":
               return _context3.stop();
@@ -76122,7 +74989,6 @@ var SolanaPayDialog = (function (props) {
       }, _callee3);
     })), 1000);
   };
-
   var transactionFound = function transactionFound(transactionId) {
     transaction.current = {
       from: solanPayPayment.current.fromAddress,
@@ -76141,13 +75007,11 @@ var SolanaPayDialog = (function (props) {
     setErrorsDisabled(!(release || !synchronousTracking));
     track(transaction.current, afterBlock.current, solanPayPayment.current, solanPayPayment.current.deadline);
   };
-
   var attemptTracing = function attemptTracing() {
     return trace(afterBlock.current, solanPayPayment.current, currentDeadline.current)["catch"](function () {
       setState('tracingFailed');
     });
   };
-
   var transactionLoaded = /*#__PURE__*/function () {
     var _ref7 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee4(_ref6) {
       var sender, from_token, from_amount, from_decimals, to_token, to_amount, to_decimals, fee_amount, fee_receiver, fee2_amount, fee2_receiver, protocol_fee_amount, receiver, deadline, token;
@@ -76157,14 +75021,11 @@ var SolanaPayDialog = (function (props) {
             case 0:
               sender = _ref6.sender, from_token = _ref6.from_token, from_amount = _ref6.from_amount, from_decimals = _ref6.from_decimals, to_token = _ref6.to_token, to_amount = _ref6.to_amount, to_decimals = _ref6.to_decimals, fee_amount = _ref6.fee_amount, fee_receiver = _ref6.fee_receiver, fee2_amount = _ref6.fee2_amount, fee2_receiver = _ref6.fee2_receiver, protocol_fee_amount = _ref6.protocol_fee_amount, receiver = _ref6.receiver, deadline = _ref6.deadline;
               setAccount(sender);
-
               if (!solanPayPayment.current) {
                 _context4.next = 4;
                 break;
               }
-
               return _context4.abrupt("return");
-
             case 4:
               solanPayPayment.current = {
                 blockchain: 'solana',
@@ -76212,12 +75073,10 @@ var SolanaPayDialog = (function (props) {
               _context4.t1 = from_token;
               _context4.next = 15;
               return token.readable(from_amount);
-
             case 15:
               _context4.t2 = _context4.sent;
               _context4.next = 18;
               return token.symbol();
-
             case 18:
               _context4.t3 = _context4.sent;
               _context4.t4 = {
@@ -76226,7 +75085,6 @@ var SolanaPayDialog = (function (props) {
                 symbol: _context4.t3
               };
               (0, _context4.t0)(_context4.t4);
-
             case 21:
             case "end":
               return _context4.stop();
@@ -76234,48 +75092,37 @@ var SolanaPayDialog = (function (props) {
         }
       }, _callee4);
     }));
-
     return function transactionLoaded(_x4) {
       return _ref7.apply(this, arguments);
     };
   }();
-
   var reset = function reset() {
     if (solanaPayTransactionPollingInterval.current) {
       clearInterval(solanaPayTransactionPollingInterval.current);
     }
-
     if (transactionPollingInterval.current) {
       clearInterval(transactionPollingInterval.current);
     }
-
     if (solanaPayTransactionSocket.current) {
       solanaPayTransactionSocket.current.close(1000);
     }
-
     if (transactionTrackingSocket.current) {
       transactionTrackingSocket.current.close(1000);
     }
-
     if (afterBlock.current) {
       afterBlock.current = undefined;
     }
-
     if (currentDeadline.current) {
       currentDeadline.current = undefined;
     }
-
     if (secretId.current) {
       secretId.current = undefined;
     }
-
     if (solanPayPayment.current) {
       solanPayPayment.current = undefined;
     }
-
     setSelectedPaymentOption();
   };
-
   var initializeSolanaPay = function initializeSolanaPay() {
     reset();
     request({
@@ -76289,7 +75136,6 @@ var SolanaPayDialog = (function (props) {
       }
     });
   };
-
   var alternativeHeaderActionElement = /*#__PURE__*/React.createElement("span", {
     className: "DropDownWrapper"
   }, /*#__PURE__*/React.createElement("button", {
@@ -76339,7 +75185,6 @@ var SolanaPayDialog = (function (props) {
       setErrorsDisabled(false);
     }
   }, [release, synchronousTracking]);
-
   if (state === 'tracingFailed') {
     return /*#__PURE__*/React.createElement(TracingFailedDialog, {
       tryAgain: function tryAgain() {
@@ -76348,7 +75193,6 @@ var SolanaPayDialog = (function (props) {
       }
     });
   }
-
   if (state === 'initializing') {
     return /*#__PURE__*/React.createElement(Dialog$1, {
       alternativeHeaderAction: alternativeHeaderActionElement,
@@ -76373,7 +75217,6 @@ var SolanaPayDialog = (function (props) {
     });
   } else {
     var _transaction$current;
-
     return /*#__PURE__*/React.createElement(Dialog$1, {
       alternativeHeaderAction: alternativeHeaderActionElement,
       header: /*#__PURE__*/React.createElement("div", {
@@ -76522,17 +75365,14 @@ var SolanaPayDialog = (function (props) {
 
 var TrackingFailedDialog = (function () {
   var _useContext = useContext(PaymentTrackingContext),
-      continueTryTracking = _useContext.continueTryTracking,
-      transaction = _useContext.transaction;
-
+    continueTryTracking = _useContext.continueTryTracking,
+    transaction = _useContext.transaction;
   var _useContext2 = useContext(NavigateStackContext),
-      navigate = _useContext2.navigate;
-
+    navigate = _useContext2.navigate;
   var tryAgain = function tryAgain() {
     continueTryTracking();
     navigate('back');
   };
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: false,
     header: /*#__PURE__*/React.createElement("div", {
@@ -76566,15 +75406,12 @@ var TrackingFailedDialog = (function () {
 
 var ValidationFailedDialog = (function () {
   var _useContext = useContext(ClosableContext);
-      _useContext.close;
-
+    _useContext.close;
   var _useContext2 = useContext(PaymentTrackingContext),
-      transaction = _useContext2.transaction;
-
+    transaction = _useContext2.transaction;
   var _useContext3 = useContext(WalletContext),
-      account = _useContext3.account,
-      wallet = _useContext3.wallet;
-
+    account = _useContext3.account,
+    wallet = _useContext3.wallet;
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: false,
     header: /*#__PURE__*/React.createElement("div", {
@@ -76613,26 +75450,20 @@ var ValidationFailedDialog = (function () {
 
 var WrongNetworkDialog = (function (props) {
   var _useContext = useContext(PaymentContext),
-      payment = _useContext.payment;
-
+    payment = _useContext.payment;
   var _useContext2 = useContext(WalletContext),
-      wallet = _useContext2.wallet;
-
+    wallet = _useContext2.wallet;
   var _useContext3 = useContext(NavigateStackContext),
-      navigate = _useContext3.navigate;
-
+    navigate = _useContext3.navigate;
   var _useState = useState(false),
-      _useState2 = _slicedToArray$1(_useState, 2);
-      _useState2[0];
-      _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2);
+    _useState2[0];
+    _useState2[1];
   var blockchain = Blockchains.findByName(payment.route.blockchain);
-
   var switchNetwork = function switchNetwork() {
     wallet.switchTo(payment.blockchain);
     navigate('back');
   };
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     stacked: true,
     header: /*#__PURE__*/React.createElement("div", {
@@ -76666,21 +75497,17 @@ var WrongNetworkDialog = (function (props) {
 
 var PaymentStack = (function (props) {
   var _useContext = useContext(ClosableContext),
-      open = _useContext.open,
-      close = _useContext.close;
-
+    open = _useContext.open,
+    close = _useContext.close;
   var _useContext2 = useContext(NavigateContext),
-      _setNavigator = _useContext2.setNavigator;
-
+    _setNavigator = _useContext2.setNavigator;
   var _useContext3 = useContext(WalletContext),
-      account = _useContext3.account,
-      solanaPayWallet = _useContext3.solanaPayWallet;
-
+    account = _useContext3.account,
+    solanaPayWallet = _useContext3.solanaPayWallet;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      navigator = _useState2[0],
-      setLocalNavigator = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    navigator = _useState2[0],
+    setLocalNavigator = _useState2[1];
   useEffect(function () {
     if (navigator && !solanaPayWallet) {
       navigator.set(['PaymentOverview']);
@@ -76689,7 +75516,6 @@ var PaymentStack = (function (props) {
   return /*#__PURE__*/React.createElement(ReactDialogStack, {
     setNavigator: function setNavigator(navigator) {
       setLocalNavigator(navigator);
-
       _setNavigator(navigator);
     },
     open: open,
@@ -76715,110 +75541,87 @@ var PaymentStack = (function (props) {
 
 var PaymentTrackingProvider = (function (props) {
   var _useContext = useContext(ErrorContext);
-      _useContext.errorCallback;
-
+    _useContext.errorCallback;
   var _useContext2 = useContext(ConfigurationContext),
-      configurationId = _useContext2.id,
-      trackConfiguration = _useContext2.track;
-      _useContext2.integration;
-      _useContext2.link;
-      _useContext2.type;
-
+    configurationId = _useContext2.id,
+    trackConfiguration = _useContext2.track;
+    _useContext2.integration;
+    _useContext2.link;
+    _useContext2.type;
   var _useContext3 = useContext(CallbackContext),
-      callValidatedCallback = _useContext3.callValidatedCallback,
-      callSucceededCallback = _useContext3.callSucceededCallback,
-      callFailedCallback = _useContext3.callFailedCallback;
-
+    callValidatedCallback = _useContext3.callValidatedCallback,
+    callSucceededCallback = _useContext3.callSucceededCallback,
+    callFailedCallback = _useContext3.callFailedCallback;
   var _useContext4 = useContext(WalletContext);
-      _useContext4.account;
-      var wallet = _useContext4.wallet,
-      solanaPayWallet = _useContext4.solanaPayWallet;
-
+    _useContext4.account;
+    var wallet = _useContext4.wallet,
+    solanaPayWallet = _useContext4.solanaPayWallet;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      deadline = _useState2[0],
-      setDeadline = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    deadline = _useState2[0],
+    setDeadline = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      transaction = _useState4[0],
-      setTransaction = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    transaction = _useState4[0],
+    setTransaction = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      confirmationsRequired = _useState6[0],
-      setConfirmationsRequired = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    confirmationsRequired = _useState6[0],
+    setConfirmationsRequired = _useState6[1];
   var _useState7 = useState(),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      confirmationsPassed = _useState8[0],
-      setConfirmationsPassed = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    confirmationsPassed = _useState8[0],
+    setConfirmationsPassed = _useState8[1];
   var _useState9 = useState(),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      afterBlock = _useState10[0],
-      setAfterBlock = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    afterBlock = _useState10[0],
+    setAfterBlock = _useState10[1];
   var _useState11 = useState(),
-      _useState12 = _slicedToArray$1(_useState11, 2);
-      _useState12[0];
-      _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2);
+    _useState12[0];
+    _useState12[1];
   var _useState13 = useState(),
-      _useState14 = _slicedToArray$1(_useState13, 2),
-      paymentRoute = _useState14[0],
-      setPaymentRoute = _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2),
+    paymentRoute = _useState14[0],
+    setPaymentRoute = _useState14[1];
   var _useState15 = useState(),
-      _useState16 = _slicedToArray$1(_useState15, 2),
-      attemptId = _useState16[0],
-      setAttemptId = _useState16[1];
-
+    _useState16 = _slicedToArray$1(_useState15, 2),
+    attemptId = _useState16[0],
+    setAttemptId = _useState16[1];
   var attemptIdRef = useRef(attemptId);
   attemptIdRef.current = attemptId;
-
   var _useState17 = useState(false),
-      _useState18 = _slicedToArray$1(_useState17, 2),
-      trackingInitialized = _useState18[0],
-      setTrackingInitialized = _useState18[1];
-
+    _useState18 = _slicedToArray$1(_useState17, 2),
+    trackingInitialized = _useState18[0],
+    setTrackingInitialized = _useState18[1];
   var _useState19 = useState(!!configurationId || !!(trackConfiguration && (trackConfiguration.endpoint || typeof trackConfiguration.method == 'function') && trackConfiguration.async != true)),
-      _useState20 = _slicedToArray$1(_useState19, 1),
-      synchronousTracking = _useState20[0];
-
+    _useState20 = _slicedToArray$1(_useState19, 1),
+    synchronousTracking = _useState20[0];
   var _useState21 = useState(!configurationId && !!(trackConfiguration && trackConfiguration.async == true)),
-      _useState22 = _slicedToArray$1(_useState21, 1),
-      asynchronousTracking = _useState22[0];
-
+    _useState22 = _slicedToArray$1(_useState21, 1),
+    asynchronousTracking = _useState22[0];
   var _useState23 = useState(!!configurationId || !!(trackConfiguration && trackConfiguration.poll && (trackConfiguration.poll.endpoint || typeof trackConfiguration.poll.method == 'function') && trackConfiguration.async != true)),
-      _useState24 = _slicedToArray$1(_useState23, 1),
-      polling = _useState24[0];
-
+    _useState24 = _slicedToArray$1(_useState23, 1),
+    polling = _useState24[0];
   var _useState25 = useState(false),
-      _useState26 = _slicedToArray$1(_useState25, 2),
-      release = _useState26[0],
-      setRelease = _useState26[1];
-
+    _useState26 = _slicedToArray$1(_useState25, 2),
+    release = _useState26[0],
+    setRelease = _useState26[1];
   var _useState27 = useState(),
-      _useState28 = _slicedToArray$1(_useState27, 2),
-      validationState = _useState28[0];
-      _useState28[1];
-
+    _useState28 = _slicedToArray$1(_useState27, 2),
+    validationState = _useState28[0];
+    _useState28[1];
   var _useState29 = useState(),
-      _useState30 = _slicedToArray$1(_useState29, 2),
-      forwardTo = _useState30[0],
-      setForwardTo = _useState30[1];
-
+    _useState30 = _slicedToArray$1(_useState29, 2),
+    forwardTo = _useState30[0],
+    setForwardTo = _useState30[1];
   var _useContext5 = useContext(ClosableContext),
-      setClosable = _useContext5.setClosable;
-
+    setClosable = _useContext5.setClosable;
   var _useContext6 = useContext(ErrorContext),
-      setErrorsDisabled = _useContext6.setErrorsDisabled;
-
+    setErrorsDisabled = _useContext6.setErrorsDisabled;
   var _useContext7 = useContext(NavigateContext),
-      navigate = _useContext7.navigate,
-      set = _useContext7.set;
-
+    navigate = _useContext7.navigate,
+    set = _useContext7.set;
   var validationSocket = useRef();
   var processValidationSocketMessage = useEvent(function (eventData, socket) {
     if (eventData !== null && eventData !== void 0 && eventData.message) {
@@ -76826,13 +75629,10 @@ var PaymentTrackingProvider = (function (props) {
         setConfirmationsRequired(eventData.message.confirmations.required);
         setConfirmationsPassed(eventData.message.confirmations.passed);
       }
-
       if (eventData.message.status) {
         var success = eventData.message.status == 'success';
-
         if (eventData.message.release) {
           socket.close(1000);
-
           if (success) {
             callSucceededCallback(transaction, paymentRoute);
             callValidatedCallback(transaction, paymentRoute);
@@ -76856,12 +75656,10 @@ var PaymentTrackingProvider = (function (props) {
       }
     }
   });
-
   var openValidationSocket = function openValidationSocket(paymentRoute, deadline) {
     if (validationSocket.current) {
       return;
     }
-
     var identifier = JSON.stringify({
       blockchain: paymentRoute.blockchain,
       sender: paymentRoute.fromAddress,
@@ -76889,10 +75687,8 @@ var PaymentTrackingProvider = (function (props) {
       }
     });
   };
-
   var retryStartTracking = function retryStartTracking(transaction, afterBlock, paymentRoute, deadline, attempt) {
     attempt = parseInt(attempt || 1, 10);
-
     if (attempt < 10) {
       setTimeout(function () {
         startTracking(transaction, afterBlock, paymentRoute, deadline, attempt + 1);
@@ -76901,11 +75697,9 @@ var PaymentTrackingProvider = (function (props) {
       navigate('TrackingFailed');
     }
   };
-
   var continueTryTracking = function continueTryTracking() {
     retryStartTracking(transaction, afterBlock, paymentRoute, deadline, 1);
   };
-
   var callTracking = function callTracking(payment) {
     if (configurationId) {
       return fetch("https://public.depay.com/configurations/".concat(configurationId, "/attempts"), {
@@ -76944,11 +75738,9 @@ var PaymentTrackingProvider = (function (props) {
       throw 'No tracking defined!';
     }
   };
-
   var startTracking = /*#__PURE__*/function () {
     var _ref = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(transaction, afterBlock, paymentRoute, deadline, attempt) {
       var _paymentRoute$protoco, _paymentRoute$feeAmou, _paymentRoute$fee, _paymentRoute$feeAmou2, _paymentRoute$fee2;
-
       return regenerator.wrap(function _callee$(_context) {
         while (1) {
           switch (_context.prev = _context.next) {
@@ -76977,7 +75769,6 @@ var PaymentTrackingProvider = (function (props) {
               })["catch"](function (error) {
                 retryStartTracking(transaction, afterBlock, paymentRoute, deadline, attempt);
               });
-
             case 1:
             case "end":
               return _context.stop();
@@ -76985,12 +75776,10 @@ var PaymentTrackingProvider = (function (props) {
         }
       }, _callee);
     }));
-
     return function startTracking(_x, _x2, _x3, _x4, _x5) {
       return _ref.apply(this, arguments);
     };
   }();
-
   var handlePollingResponse = useEvent(function (data, pollingInterval) {
     if (data && data.forward_to) {
       setClosable(true);
@@ -77000,9 +75789,7 @@ var PaymentTrackingProvider = (function (props) {
       setClosable(true);
       setErrorsDisabled(false);
     }
-
     clearInterval(pollingInterval);
-
     if (data && data.failed_reason && data.failed_reason != 'FAILED') {
       setClosable(false);
       setErrorsDisabled(true);
@@ -77022,7 +75809,6 @@ var PaymentTrackingProvider = (function (props) {
       }
     }
   });
-
   var pollStatus = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee2(polling, transaction, afterBlock, paymentRoute, pollingInterval, attemptId, deadline) {
       var performedPayment;
@@ -77034,9 +75820,7 @@ var PaymentTrackingProvider = (function (props) {
                 _context2.next = 2;
                 break;
               }
-
               return _context2.abrupt("return");
-
             case 2:
               performedPayment = {
                 blockchain: transaction.blockchain,
@@ -77047,7 +75831,6 @@ var PaymentTrackingProvider = (function (props) {
                 after_block: afterBlock.toString(),
                 to_token: paymentRoute.toToken.address
               };
-
               if (configurationId) {
                 if (attemptId) {
                   fetch("https://public.depay.com/attempts/".concat(attemptId), {
@@ -77091,7 +75874,6 @@ var PaymentTrackingProvider = (function (props) {
                   }
                 });
               }
-
             case 4:
             case "end":
               return _context2.stop();
@@ -77099,12 +75881,10 @@ var PaymentTrackingProvider = (function (props) {
         }
       }, _callee2);
     }));
-
     return function pollStatus(_x6, _x7, _x8, _x9, _x10, _x11, _x12) {
       return _ref2.apply(this, arguments);
     };
   }();
-
   useEffect(function () {
     if (forwardTo) {
       props.document.location.href = forwardTo;
@@ -77114,11 +75894,9 @@ var PaymentTrackingProvider = (function (props) {
     if (!polling) {
       return;
     }
-
     if (!synchronousTracking) {
       return;
     }
-
     var pollingInterval = setInterval(function () {
       return pollStatus(polling, transaction, afterBlock, paymentRoute, pollingInterval, attemptId, deadline);
     }, 5000);
@@ -77126,7 +75904,6 @@ var PaymentTrackingProvider = (function (props) {
       clearInterval(pollingInterval);
     };
   }, [polling, transaction, afterBlock, attemptId, paymentRoute]);
-
   var track = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee3(transaction, afterBlock, paymentRoute, deadline) {
       return regenerator.wrap(function _callee3$(_context3) {
@@ -77136,21 +75913,17 @@ var PaymentTrackingProvider = (function (props) {
               if (synchronousTracking || trackConfiguration && trackConfiguration.async == true) {
                 startTracking(transaction, afterBlock, paymentRoute, deadline);
               }
-
               if (!(synchronousTracking == false)) {
                 _context3.next = 3;
                 break;
               }
-
               return _context3.abrupt("return");
-
             case 3:
               setDeadline(deadline);
               setTransaction(transaction);
               setAfterBlock(afterBlock);
               setPaymentRoute(paymentRoute);
               openValidationSocket(paymentRoute, deadline);
-
             case 8:
             case "end":
               return _context3.stop();
@@ -77158,19 +75931,15 @@ var PaymentTrackingProvider = (function (props) {
         }
       }, _callee3);
     }));
-
     return function track(_x13, _x14, _x15, _x16) {
       return _ref3.apply(this, arguments);
     };
   }();
-
   var trace = function trace(afterBlock, paymentRoute, deadline) {
     setAttemptId(); // reset attemptId in case payment is retried
-
     if (!synchronousTracking && !asynchronousTracking) {
       return Promise.resolve();
     }
-
     setDeadline(deadline);
     setAfterBlock(afterBlock);
     setPaymentRoute(paymentRoute);
@@ -77178,7 +75947,6 @@ var PaymentTrackingProvider = (function (props) {
     return new Promise( /*#__PURE__*/function () {
       var _ref4 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee4(resolve, reject) {
         var _paymentRoute$protoco2, _paymentRoute$feeAmou3, _paymentRoute$fee3, _paymentRoute$feeAmou4, _paymentRoute$fee4;
-
         var performedPayment;
         return regenerator.wrap(function _callee4$(_context4) {
           while (1) {
@@ -77202,12 +75970,10 @@ var PaymentTrackingProvider = (function (props) {
                   deadline: deadline,
                   selected_wallet: (wallet === null || wallet === void 0 ? void 0 : wallet.name) || (solanaPayWallet === null || solanaPayWallet === void 0 ? void 0 : solanaPayWallet.name)
                 };
-
                 if (!configurationId) {
                   _context4.next = 5;
                   break;
                 }
-
                 return _context4.abrupt("return", fetch("https://public.depay.com/configurations/".concat(configurationId, "/attempts"), {
                   method: 'POST',
                   headers: {
@@ -77224,13 +75990,11 @@ var PaymentTrackingProvider = (function (props) {
                     return reject('TRACING REQUEST FAILED');
                   }
                 }));
-
               case 5:
                 if (!trackConfiguration.endpoint) {
                   _context4.next = 9;
                   break;
                 }
-
                 return _context4.abrupt("return", fetch(trackConfiguration.endpoint, {
                   method: 'POST',
                   headers: {
@@ -77244,14 +76008,12 @@ var PaymentTrackingProvider = (function (props) {
                     return reject('TRACING REQUEST FAILED');
                   }
                 }));
-
               case 9:
                 if (trackConfiguration.method) {
                   trackConfiguration.method(performedPayment).then(resolve)["catch"](reject);
                 } else {
                   reject('No tracking defined!');
                 }
-
               case 10:
               case "end":
                 return _context4.stop();
@@ -77259,13 +76021,11 @@ var PaymentTrackingProvider = (function (props) {
           }
         }, _callee4);
       }));
-
       return function (_x17, _x18) {
         return _ref4.apply(this, arguments);
       };
     }());
   };
-
   return /*#__PURE__*/React.createElement(PaymentTrackingContext.Provider, {
     value: {
       synchronousTracking: synchronousTracking,
@@ -77288,45 +76048,36 @@ var PaymentTrackingProvider = (function (props) {
 var usdAmountForToken = /*#__PURE__*/(function () {
   var _ref2 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(_ref) {
     var blockchain, token, amount, decimals, _decimals, amountDecimal, response;
-
     return regenerator.wrap(function _callee$(_context) {
       while (1) {
         switch (_context.prev = _context.next) {
           case 0:
             blockchain = _ref.blockchain, token = _ref.token, amount = _ref.amount, decimals = _ref.decimals;
-
             if (!Blockchains[blockchain].stables.usd.includes(token)) {
               _context.next = 4;
               break;
             }
-
             // is stable
             _decimals = Blockchains[blockchain].tokens.find(function (tokenData) {
               return tokenData.address === token;
             }).decimals;
             return _context.abrupt("return", ethers.utils.formatUnits(amount.toString(), _decimals));
-
           case 4:
             amountDecimal = ethers.utils.formatUnits(amount, decimals);
             _context.next = 7;
             return fetch("https://public.depay.com/conversions/USD/".concat(blockchain, "/").concat(token, "?amount=").concat(amountDecimal));
-
           case 7:
             response = _context.sent;
-
             if (!(response.status == 200)) {
               _context.next = 14;
               break;
             }
-
             _context.t0 = parseFloat;
             _context.next = 12;
             return response.text();
-
           case 12:
             _context.t1 = _context.sent;
             return _context.abrupt("return", (0, _context.t0)(_context.t1));
-
           case 14:
           case "end":
             return _context.stop();
@@ -77334,7 +76085,6 @@ var usdAmountForToken = /*#__PURE__*/(function () {
       }
     }, _callee);
   }));
-
   return function (_x) {
     return _ref2.apply(this, arguments);
   };
@@ -77342,39 +76092,30 @@ var usdAmountForToken = /*#__PURE__*/(function () {
 
 var PaymentValueProvider = (function (props) {
   var _useContext = useContext(UpdatableContext),
-      updatable = _useContext.updatable;
-
+    updatable = _useContext.updatable;
   var _useContext2 = useContext(ConfigurationContext),
-      configuredAmount = _useContext2.amount,
-      currencyCode = _useContext2.currencyCode;
-
+    configuredAmount = _useContext2.amount,
+    currencyCode = _useContext2.currencyCode;
   var _useContext3 = useContext(ChangableAmountContext),
-      amount = _useContext3.amount;
-
+    amount = _useContext3.amount;
   var _useContext4 = useContext(PaymentContext),
-      payment = _useContext4.payment;
-
+    payment = _useContext4.payment;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      paymentValue = _useState2[0],
-      setPaymentValue = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    paymentValue = _useState2[0],
+    setPaymentValue = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      displayedPaymentValue = _useState4[0],
-      setDisplayedPaymentValue = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    displayedPaymentValue = _useState4[0],
+    setDisplayedPaymentValue = _useState4[1];
   var _useContext5 = useContext(ConfigurationContext),
-      currency = _useContext5.currency;
-
+    currency = _useContext5.currency;
   var updatePaymentValue = function updatePaymentValue(_ref) {
     var updatable = _ref.updatable,
-        payment = _ref.payment;
-
+      payment = _ref.payment;
     if (updatable == false || (payment === null || payment === void 0 ? void 0 : payment.route) == undefined) {
       return;
     }
-
     setPaymentValue(null);
     usdAmountForToken({
       blockchain: payment.route.blockchain,
@@ -77390,7 +76131,6 @@ var PaymentValueProvider = (function (props) {
       }
     });
   };
-
   useEffect(function () {
     if (paymentValue && amount && configuredAmount && configuredAmount.fix) {
       setDisplayedPaymentValue(paymentValue.toString());
@@ -77431,45 +76171,35 @@ var preflight$1 = /*#__PURE__*/function () {
         switch (_context.prev = _context.next) {
           case 0:
             accept = _ref.accept, integration = _ref.integration;
-
             if (!(typeof integration !== 'undefined' && typeof accept !== 'undefined')) {
               _context.next = 3;
               break;
             }
-
             throw 'You can either use `integration` or `accept`, but not both!';
-
           case 3:
             if (!integration) {
               _context.next = 5;
               break;
             }
-
             return _context.abrupt("return");
-
           case 5:
             accept.forEach(function (configuration) {
               if (typeof configuration.blockchain === 'undefined') {
                 throw 'You need to set the blockchain you want to receive the payment on!';
               }
-
               if (!supported$3.includes(configuration.blockchain)) {
                 throw 'You need to set a supported blockchain!';
               }
-
               if (typeof configuration.token === 'undefined' && typeof configuration.fromToken === 'undefined' && typeof configuration.fromAmount === 'undefined' && typeof configuration.toToken === 'undefined') {
                 throw 'You need to set the token you want to receive as payment!';
               }
-
               if (typeof configuration.token === 'undefined' && typeof configuration.fromToken !== 'undefined' && typeof configuration.fromAmount === 'undefined' && typeof configuration.toToken === 'undefined') {
                 throw 'You need to set the fromToken, fromAmount and toToken!';
               }
-
               if (typeof configuration.receiver === 'undefined') {
                 throw 'You need to set the receiver address that you want to receive the payment!';
               }
             });
-
           case 6:
           case "end":
             return _context.stop();
@@ -77477,12 +76207,10 @@ var preflight$1 = /*#__PURE__*/function () {
       }
     }, _callee);
   }));
-
   return function preflight(_x) {
     return _ref2.apply(this, arguments);
   };
 }();
-
 var Payment = /*#__PURE__*/function () {
   var _ref4 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee2(_ref3) {
     var accept, amount, sent, succeeded, validated, failed, error, critical, style, allow, deny, whitelist, blacklist, providers, currency, connected, closed, track, closable, integration, payload, link, container, before, wallet, title, action, document, wallets, protocolFee, unmount;
@@ -77492,23 +76220,19 @@ var Payment = /*#__PURE__*/function () {
           case 0:
             accept = _ref3.accept, amount = _ref3.amount, sent = _ref3.sent, succeeded = _ref3.succeeded, validated = _ref3.validated, failed = _ref3.failed, error = _ref3.error, critical = _ref3.critical, style = _ref3.style, allow = _ref3.allow, deny = _ref3.deny, whitelist = _ref3.whitelist, blacklist = _ref3.blacklist, providers = _ref3.providers, currency = _ref3.currency, connected = _ref3.connected, closed = _ref3.closed, track = _ref3.track, closable = _ref3.closable, integration = _ref3.integration, payload = _ref3.payload, link = _ref3.link, container = _ref3.container, before = _ref3.before, wallet = _ref3.wallet, title = _ref3.title, action = _ref3.action, document = _ref3.document, wallets = _ref3.wallets, protocolFee = _ref3.protocolFee;
             requireReactVersion();
-
             if (currency && !SUPPORTED_CURRENCIES.includes(currency.toLowerCase())) {
               currency = false;
             }
-
             _context2.prev = 3;
             _context2.next = 6;
             return preflight$1({
               accept: accept,
               integration: integration
             });
-
           case 6:
             if (typeof window._depayUnmountLoading == 'function') {
               window._depayUnmountLoading();
             }
-
             unmount = mount({
               style: style,
               container: container,
@@ -77575,16 +76299,13 @@ var Payment = /*#__PURE__*/function () {
             return _context2.abrupt("return", {
               unmount: unmount
             });
-
           case 11:
             _context2.prev = 11;
             _context2.t0 = _context2["catch"](3);
             console.log('critical error', _context2.t0);
-
             if (critical != undefined) {
               critical(_context2.t0);
             }
-
           case 15:
           case "end":
             return _context2.stop();
@@ -77592,7 +76313,6 @@ var Payment = /*#__PURE__*/function () {
       }
     }, _callee2, null, [[3, 11]]);
   }));
-
   return function Payment(_x2) {
     return _ref4.apply(this, arguments);
   };
@@ -77604,25 +76324,21 @@ var ToTokenContext = /*#__PURE__*/React.createContext();
 
 var ToTokenProvider = (function (props) {
   var _useContext = useContext(PaymentContext),
-      payment = _useContext.payment;
-
+    payment = _useContext.payment;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      toToken = _useState2[0],
-      setToToken = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    toToken = _useState2[0],
+    setToToken = _useState2[1];
   var _useState3 = useState(),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      toTokenReadableAmount = _useState4[0],
-      setToTokenReadableAmount = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    toTokenReadableAmount = _useState4[0],
+    setToTokenReadableAmount = _useState4[1];
   useEffect(function () {
     if (payment) {
       Promise.all([payment.route.toToken.symbol(), payment.route.toToken.readable(payment.route.toAmount)]).then(function (_ref) {
         var _ref2 = _slicedToArray$1(_ref, 2),
-            symbol = _ref2[0],
-            readableAmount = _ref2[1];
-
+          symbol = _ref2[0],
+          readableAmount = _ref2[1];
         setToToken({
           address: payment.route.toToken.address,
           symbol: symbol
@@ -77640,27 +76356,22 @@ var ToTokenProvider = (function (props) {
 });
 
 function ownKeys$1(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
-
 function _objectSpread$1(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys$1(Object(source), true).forEach(function (key) { _defineProperty$1(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys$1(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 var SaleRoutingProvider = (function (props) {
   var _useContext = useContext(ChangableAmountContext),
-      acceptWithAmount = _useContext.acceptWithAmount;
-
+    acceptWithAmount = _useContext.acceptWithAmount;
   var _useContext2 = useContext(ConfigurationContext);
-      _useContext2.sell;
-
+    _useContext2.sell;
   var _useContext3 = useContext(WalletContext),
-      account = _useContext3.account;
-
+    account = _useContext3.account;
   var _useState = useState(acceptWithAmount ? acceptWithAmount.map(function (accept) {
-    return _objectSpread$1(_objectSpread$1({}, accept), {}, {
-      receiver: account
-    });
-  }) : undefined),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      acceptWithAmountAndReceiver = _useState2[0],
-      setAcceptWithAmountAndReceiver = _useState2[1];
-
+      return _objectSpread$1(_objectSpread$1({}, accept), {}, {
+        receiver: account
+      });
+    }) : undefined),
+    _useState2 = _slicedToArray$1(_useState, 2),
+    acceptWithAmountAndReceiver = _useState2[0],
+    setAcceptWithAmountAndReceiver = _useState2[1];
   useEffect(function () {
     if (acceptWithAmount) {
       setAcceptWithAmountAndReceiver(acceptWithAmount.map(function (accept) {
@@ -77717,32 +76428,25 @@ var SaleOverviewSkeleton = (function (props) {
 
 var SaleOverviewDialog = (function (props) {
   var _useContext = useContext(ChangableAmountContext);
-      _useContext.amount;
-
+    _useContext.amount;
   var _useContext2 = useContext(ConfigurationContext),
-      tokenImage = _useContext2.tokenImage,
-      amountConfiguration = _useContext2.amount;
-
+    tokenImage = _useContext2.tokenImage,
+    amountConfiguration = _useContext2.amount;
   var _useContext3 = useContext(PaymentValueContext),
-      paymentValue = _useContext3.paymentValue,
-      displayedPaymentValue = _useContext3.displayedPaymentValue;
-
+    paymentValue = _useContext3.paymentValue,
+    displayedPaymentValue = _useContext3.displayedPaymentValue;
   var _useContext4 = useContext(PaymentContext),
-      payment = _useContext4.payment,
-      paymentState = _useContext4.paymentState;
-
+    payment = _useContext4.payment,
+    paymentState = _useContext4.paymentState;
   var _useContext5 = useContext(NavigateStackContext),
-      navigate = _useContext5.navigate;
-
+    navigate = _useContext5.navigate;
   var _useContext6 = useContext(ToTokenContext),
-      toToken = _useContext6.toToken,
-      toTokenReadableAmount = _useContext6.toTokenReadableAmount;
-
+    toToken = _useContext6.toToken,
+    toTokenReadableAmount = _useContext6.toTokenReadableAmount;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      salePerTokenValue = _useState2[0],
-      setSalePerTokenValue = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    salePerTokenValue = _useState2[0],
+    setSalePerTokenValue = _useState2[1];
   useEffect(function () {
     if (paymentValue && (amountConfiguration == undefined || amountConfiguration.token != true) && toTokenReadableAmount) {
       var UsdAmountPerToken = paymentValue.amount / parseFloat(toTokenReadableAmount);
@@ -77754,19 +76458,15 @@ var SaleOverviewDialog = (function (props) {
         amount: 0,
         code: paymentValue.code
       }).toString();
-
       if (readableLocalizedAmountPerToken != zero) {
         setSalePerTokenValue(readableLocalizedAmountPerToken);
       }
     }
   }, [paymentValue, toTokenReadableAmount]);
-
   if (toToken == undefined || toTokenReadableAmount == undefined || payment == undefined || paymentValue == undefined) {
     return /*#__PURE__*/React.createElement(SaleOverviewSkeleton, null);
   }
-
   var tokenImageElement;
-
   if (tokenImage) {
     tokenImageElement = /*#__PURE__*/React.createElement("img", {
       src: tokenImage
@@ -77777,7 +76477,6 @@ var SaleOverviewDialog = (function (props) {
       address: toToken.address
     });
   }
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingLeftM PaddingRightM TextLeft"
@@ -77793,11 +76492,9 @@ var SaleOverviewDialog = (function (props) {
         if (paymentState != 'initialized') {
           return;
         }
-
         if (amountConfiguration && amountConfiguration.fix) {
           return;
         }
-
         navigate('ChangeAmount');
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -77838,7 +76535,6 @@ var SaleOverviewDialog = (function (props) {
         if (paymentState != 'initialized') {
           return;
         }
-
         navigate('ChangePayment');
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -77876,12 +76572,10 @@ var SaleOverviewDialog = (function (props) {
 
 var SaleStack = (function (props) {
   var _useContext = useContext(ClosableContext),
-      open = _useContext.open,
-      close = _useContext.close;
-
+    open = _useContext.open,
+    close = _useContext.close;
   var _useContext2 = useContext(NavigateContext),
-      setNavigator = _useContext2.setNavigator;
-
+    setNavigator = _useContext2.setNavigator;
   return /*#__PURE__*/React.createElement(ReactDialogStack, {
     setNavigator: setNavigator,
     open: open,
@@ -77910,30 +76604,23 @@ var preflight = /*#__PURE__*/function () {
         switch (_context.prev = _context.next) {
           case 0:
             sell = _ref.sell;
-
             if (!(_typeof$1(sell) != 'object')) {
               _context.next = 3;
               break;
             }
-
             throw 'You need to configure at least 1 "blockchain": "token"';
-
           case 3:
             if (!(Object.keys(sell).length == 0)) {
               _context.next = 5;
               break;
             }
-
             throw 'You need to configure at least 1 "blockchain": "token"';
-
           case 5:
             if (!(Object.values(sell).length == 0)) {
               _context.next = 7;
               break;
             }
-
             throw 'You need to configure at least 1 "blockchain": "token"';
-
           case 7:
           case "end":
             return _context.stop();
@@ -77941,12 +76628,10 @@ var preflight = /*#__PURE__*/function () {
       }
     }, _callee);
   }));
-
   return function preflight(_x) {
     return _ref2.apply(this, arguments);
   };
 }();
-
 var Sale = /*#__PURE__*/function () {
   var _ref4 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee2(_ref3) {
     var amount, sell, sent, succeeded, failed, error, critical, style, deny, blacklist, before, providers, currency, connected, closed, tokenImage, closable, integration, wallet, document, accept, unmount;
@@ -77961,7 +76646,6 @@ var Sale = /*#__PURE__*/function () {
             return preflight({
               sell: sell
             });
-
           case 5:
             accept = Object.keys(sell).map(function (key) {
               return {
@@ -77974,7 +76658,6 @@ var Sale = /*#__PURE__*/function () {
               if (!deny[key]) {
                 deny[key] = [];
               }
-
               deny[key].push(sell[key]);
               deny[key] = _toConsumableArray$1(new Set(deny[key]));
             });
@@ -78027,16 +76710,13 @@ var Sale = /*#__PURE__*/function () {
             return _context2.abrupt("return", {
               unmount: unmount
             });
-
           case 12:
             _context2.prev = 12;
             _context2.t0 = _context2["catch"](2);
             console.log('critical error', _context2.t0);
-
             if (critical != undefined) {
               critical(_context2.t0);
             }
-
           case 16:
           case "end":
             return _context2.stop();
@@ -78044,7 +76724,6 @@ var Sale = /*#__PURE__*/function () {
       }
     }, _callee2, null, [[2, 12]]);
   }));
-
   return function Sale(_x2) {
     return _ref4.apply(this, arguments);
   };
@@ -78074,37 +76753,28 @@ var msToTime = (function (ms) {
 });
 
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
-
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty$1(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 var ConfirmNFTSelectionDialog = (function (props) {
   var _selection$nft, _selection$blockchain;
-
   var _useContext = useContext(SelectionContext),
-      selection = _useContext.selection;
-      _useContext.setSelection;
-
+    selection = _useContext.selection;
+    _useContext.setSelection;
   var _useContext2 = useContext(ClosableContext),
-      setOpen = _useContext2.setOpen;
-
+    setOpen = _useContext2.setOpen;
   var _useContext3 = useContext(NavigateStackContext),
-      navigate = _useContext3.navigate;
-
+    navigate = _useContext3.navigate;
   var age;
-
   if (selection.nft.createdAt) {
     age = msToTime(new Date() - new Date(selection.nft.createdAt));
     age = [age.year && age.year >= 1 ? age.year >= 2 ? "".concat(age.year, " years") : "1 year" : undefined, age.month && age.month >= 1 ? age.month >= 2 ? "".concat(age.month, " months") : "1 month" : undefined, age.day && age.day >= 1 && age.month <= 1 && age.year < 1 ? age.day >= 2 ? "".concat(age.day, " days !!!") : "1 day !!!" : undefined].filter(function (n) {
       return n;
     }).join(' ');
   }
-
   var blockchain = ((_selection$nft = selection.nft) === null || _selection$nft === void 0 ? void 0 : _selection$nft.blockchain) || ((_selection$blockchain = selection.blockchain) === null || _selection$blockchain === void 0 ? void 0 : _selection$blockchain.name);
-
   if (blockchain == undefined) {
     navigate('SelectBlockchain');
     return null;
   }
-
   var onClickConfirm = function onClickConfirm() {
     setOpen(false);
     props.resolve(_objectSpread(_objectSpread({}, selection.nft), {}, {
@@ -78112,7 +76782,6 @@ var ConfirmNFTSelectionDialog = (function (props) {
     }));
     setTimeout(props.unmount, 300);
   };
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingLeftM PaddingRightM"
@@ -78169,57 +76838,45 @@ var ConfirmNFTSelectionDialog = (function (props) {
 
 var EnterNFTDataManuallyDialog = (function (props) {
   var _Blockchains, _selection$blockchain3, _selection$collection3, _Blockchains2, _selection$blockchain4, _selection$collection4, _Blockchains$findByNa, _selection$blockchain5, _selection$collection5, _selection$blockchain6, _selection$blockchain7, _selection$blockchain8, _selection$blockchain9, _selection$blockchain10;
-
   var _useContext = useContext(NavigateStackContext),
-      navigate = _useContext.navigate;
-
+    navigate = _useContext.navigate;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2);
-      _useState2[0];
-      var setBlockchain = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2);
+    _useState2[0];
+    var setBlockchain = _useState2[1];
   var _useContext2 = useContext(SelectionContext),
-      selection = _useContext2.selection,
-      setSelection = _useContext2.setSelection;
-
+    selection = _useContext2.selection,
+    setSelection = _useContext2.setSelection;
   var _useState3 = useState(''),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      addresses = _useState4[0],
-      setAddresses = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    addresses = _useState4[0],
+    setAddresses = _useState4[1];
   var _useState5 = useState(''),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      address = _useState6[0],
-      setAddress = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    address = _useState6[0],
+    setAddress = _useState6[1];
   var _useState7 = useState(''),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      id = _useState8[0],
-      setId = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    id = _useState8[0],
+    setId = _useState8[1];
   var _useState9 = useState(''),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      image = _useState10[0],
-      setImage = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    image = _useState10[0],
+    setImage = _useState10[1];
   var _useState11 = useState(''),
-      _useState12 = _slicedToArray$1(_useState11, 2),
-      link = _useState12[0],
-      setLink = _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2),
+    link = _useState12[0],
+    setLink = _useState12[1];
   var _useState13 = useState(''),
-      _useState14 = _slicedToArray$1(_useState13, 2),
-      name = _useState14[0],
-      setName = _useState14[1];
-
+    _useState14 = _slicedToArray$1(_useState13, 2),
+    name = _useState14[0],
+    setName = _useState14[1];
   var _useState15 = useState(false),
-      _useState16 = _slicedToArray$1(_useState15, 2),
-      idRequired = _useState16[0],
-      setIdRequired = _useState16[1];
-
+    _useState16 = _slicedToArray$1(_useState15, 2),
+    idRequired = _useState16[0],
+    setIdRequired = _useState16[1];
   var confirm = function confirm() {
     var _selection$blockchain, _selection$collection;
-
     var blockchain = (selection === null || selection === void 0 ? void 0 : (_selection$blockchain = selection.blockchain) === null || _selection$blockchain === void 0 ? void 0 : _selection$blockchain.name) || (selection === null || selection === void 0 ? void 0 : selection.blockchain) || (selection === null || selection === void 0 ? void 0 : (_selection$collection = selection.collection) === null || _selection$collection === void 0 ? void 0 : _selection$collection.blockchain);
     setSelection(Object.assign(props.selection, {
       nft: {
@@ -78237,7 +76894,6 @@ var EnterNFTDataManuallyDialog = (function (props) {
     }));
     navigate('ConfirmNFTSelection');
   };
-
   var startWithBlockchain = function startWithBlockchain(name) {
     var blockchain = Blockchains.findByName(name);
     setBlockchain(blockchain);
@@ -78246,7 +76902,6 @@ var EnterNFTDataManuallyDialog = (function (props) {
       token: undefined
     }));
   };
-
   useEffect(function () {
     _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee() {
       var blockchain;
@@ -78258,7 +76913,6 @@ var EnterNFTDataManuallyDialog = (function (props) {
                 if (blockchain) {
                   return;
                 }
-
                 if (window._depay_token_selection_selected_blockchain) {
                   startWithBlockchain(window._depay_token_selection_selected_blockchain);
                 } else {
@@ -78270,7 +76924,6 @@ var EnterNFTDataManuallyDialog = (function (props) {
                   if (wallet && !blockchain) {
                     new wallet().connectedTo().then(function (name) {
                       blockchain = Blockchains.findByName(name);
-
                       if (window._depay_token_selection_selected_blockchain) {
                         startWithBlockchain(window._depay_token_selection_selected_blockchain);
                       } else if (name && name.length && blockchain && blockchain.tokens && blockchain.tokens.length) {
@@ -78286,7 +76939,6 @@ var EnterNFTDataManuallyDialog = (function (props) {
                   }
                 }
               });
-
             case 2:
             case "end":
               return _context.stop();
@@ -78307,9 +76959,7 @@ var EnterNFTDataManuallyDialog = (function (props) {
   }, [selection.blockchain]);
   useEffect(function () {
     var _selection$blockchain2, _selection$collection2;
-
     var blockchain = (selection === null || selection === void 0 ? void 0 : (_selection$blockchain2 = selection.blockchain) === null || _selection$blockchain2 === void 0 ? void 0 : _selection$blockchain2.name) || (selection === null || selection === void 0 ? void 0 : selection.blockchain) || (selection === null || selection === void 0 ? void 0 : (_selection$collection2 = selection.collection) === null || _selection$collection2 === void 0 ? void 0 : _selection$collection2.blockchain);
-
     var checkForIdRequired = /*#__PURE__*/function () {
       var _ref2 = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee2() {
         var balanceWithId;
@@ -78321,7 +76971,6 @@ var EnterNFTDataManuallyDialog = (function (props) {
                   _context2.next = 10;
                   break;
                 }
-
                 _context2.prev = 1;
                 _context2.next = 4;
                 return request$2({
@@ -78331,19 +76980,15 @@ var EnterNFTDataManuallyDialog = (function (props) {
                   api: Token$1[blockchain][1155],
                   params: [address, '1']
                 });
-
               case 4:
                 balanceWithId = _context2.sent;
                 _context2.next = 9;
                 break;
-
               case 7:
                 _context2.prev = 7;
                 _context2.t0 = _context2["catch"](1);
-
               case 9:
                 setIdRequired(!!balanceWithId);
-
               case 10:
               case "end":
                 return _context2.stop();
@@ -78351,12 +76996,10 @@ var EnterNFTDataManuallyDialog = (function (props) {
           }
         }, _callee2, null, [[1, 7]]);
       }));
-
       return function checkForIdRequired() {
         return _ref2.apply(this, arguments);
       };
     }();
-
     checkForIdRequired();
   }, [address]);
   return /*#__PURE__*/React.createElement(Dialog$1, {
@@ -78509,7 +77152,6 @@ var EnterNFTDataManuallyDialog = (function (props) {
         if (!image.length || !address.length && !addresses.length || !link.length || !name.length || idRequired && !id.length) {
           return;
         }
-
         confirm();
       }
     }, "Continue"))
@@ -78518,26 +77160,21 @@ var EnterNFTDataManuallyDialog = (function (props) {
 
 var SelectBlockchainDialog = (function (props) {
   var _useContext = useContext(SelectionContext),
-      setSelection = _useContext.setSelection;
-
+    setSelection = _useContext.setSelection;
   var _useState = useState(''),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      searchTerm = _useState2[0],
-      setSearchTerm = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    searchTerm = _useState2[0],
+    setSearchTerm = _useState2[1];
   var _useContext2 = useContext(NavigateStackContext),
-      navigate = _useContext2.navigate;
-
+    navigate = _useContext2.navigate;
   var stacked = props.stacked || Object.keys(props.selection).length > 1;
   var allBlockchains = supported$3.map(function (blockchainName) {
     return Blockchains[blockchainName];
   });
-
   var _useState3 = useState(allBlockchains),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      blockchains = _useState4[0],
-      setBlockchains = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    blockchains = _useState4[0],
+    setBlockchains = _useState4[1];
   var searchElement = useRef();
   var listElement = useRef();
   var fuse = new Fuse(allBlockchains, {
@@ -78545,23 +77182,19 @@ var SelectBlockchainDialog = (function (props) {
     threshold: 0.3,
     ignoreFieldNorm: true
   });
-
   var selectBlockchain = function selectBlockchain(blockchain) {
     window._depay_token_selection_selected_blockchain = blockchain.name;
     setSelection(Object.assign(props.selection, {
       blockchain: blockchain
     }));
-
     if (stacked && props.navigateBack !== false) {
       navigate('back');
     } else {
       props.resolve(blockchain);
     }
   };
-
   var onChangeSearch = function onChangeSearch(event) {
     setSearchTerm(event.target.value);
-
     if (event.target.value.length > 1) {
       setBlockchains(fuse.search(event.target.value).map(function (result) {
         return result.item;
@@ -78570,7 +77203,6 @@ var SelectBlockchainDialog = (function (props) {
       setBlockchains(allBlockchains);
     }
   };
-
   useEffect(function () {
     var handleKeyDown = function handleKeyDown(event) {
       if (event.key === 'Enter' && blockchains.length == 1) {
@@ -78580,7 +77212,6 @@ var SelectBlockchainDialog = (function (props) {
         return false;
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return function () {
       window.removeEventListener('keydown', handleKeyDown);
@@ -78590,7 +77221,6 @@ var SelectBlockchainDialog = (function (props) {
     var focusNextElement = function focusNextElement(event) {
       var focusable = Array.from(listElement.current.querySelectorAll('button.Card'));
       var index = focusable.indexOf(listElement.current.querySelector(':focus'));
-
       if (index > -1 && index < focusable.length - 1) {
         focusable[index + 1].focus();
       } else if (index < focusable.length - 1) {
@@ -78599,18 +77229,15 @@ var SelectBlockchainDialog = (function (props) {
         return false;
       }
     };
-
     var focusPrevElement = function focusPrevElement(event) {
       var focusable = Array.from(listElement.current.querySelectorAll('button.Card'));
       var index = focusable.indexOf(listElement.current.querySelector(':focus'));
-
       if (index == 0) {
         searchElement.current.focus();
       } else if (index > 0 && index <= focusable.length - 1) {
         focusable[index - 1].focus();
       }
     };
-
     var handleKeyDown = function handleKeyDown(event) {
       if (event.key === 'ArrowUp') {
         focusPrevElement();
@@ -78618,7 +77245,6 @@ var SelectBlockchainDialog = (function (props) {
         focusNextElement(event);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return function () {
       window.removeEventListener('keydown', handleKeyDown);
@@ -78674,21 +77300,17 @@ var SelectBlockchainDialog = (function (props) {
 
 var SelectNFTStack = (function (props) {
   var _useContext = useContext(ConfigurationContext);
-      _useContext.what;
-
+    _useContext.what;
   var _useContext2 = useContext(ClosableContext),
-      open = _useContext2.open,
-      close = _useContext2.close;
-
+    open = _useContext2.open,
+    close = _useContext2.close;
   var _useContext3 = useContext(SelectionContext),
-      selection = _useContext3.selection;
-      _useContext3.setSelection;
-
+    selection = _useContext3.selection;
+    _useContext3.setSelection;
   var _useState = useState(),
-      _useState2 = _slicedToArray$1(_useState, 2);
-      _useState2[0];
-      var _setNavigator = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2);
+    _useState2[0];
+    var _setNavigator = _useState2[1];
   return /*#__PURE__*/React.createElement(ReactDialogStack, {
     open: open,
     close: close,
@@ -78722,25 +77344,20 @@ var SelectNFTStack = (function (props) {
 
 var ConfirmTokenSelectionDialog = (function (props) {
   var _useContext = useContext(SelectionContext),
-      selection = _useContext.selection;
-
+    selection = _useContext.selection;
   var _useContext2 = useContext(ClosableContext),
-      setOpen = _useContext2.setOpen;
-
+    setOpen = _useContext2.setOpen;
   var token = selection.token;
   var address = token.address || token.external_id;
   var logo = token.logo || token.image;
   var blockchain = Blockchains.findByName(token.blockchain);
   var age = token.first_transfer ? msToTime(new Date() - new Date(token.first_transfer)) : undefined;
-
   if (age) {
     age = [age.year && age.year >= 1 ? age.year >= 2 ? "".concat(age.year, " years") : "1 year" : undefined, age.month && age.month >= 1 ? age.month >= 2 ? "".concat(age.month, " months") : "1 month" : undefined, age.day && age.day >= 1 && age.month <= 1 && age.year < 1 ? age.day >= 2 ? "".concat(age.day, " days !!!") : "1 day !!!" : undefined].filter(function (n) {
       return n;
     }).join(' ');
   }
-
   var holders = token.unique_senders ? token.unique_senders : undefined;
-
   if (holders) {
     if (holders > 1000000) {
       holders = "Millions";
@@ -78754,7 +77371,6 @@ var ConfirmTokenSelectionDialog = (function (props) {
       holders = "Only a Few!!!";
     }
   }
-
   var onClickConfirm = function onClickConfirm() {
     setOpen(false);
     props.resolve({
@@ -78768,7 +77384,6 @@ var ConfirmTokenSelectionDialog = (function (props) {
     });
     setTimeout(props.unmount, 300);
   };
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingLeftM PaddingRightM"
@@ -78825,47 +77440,37 @@ var ConfirmTokenSelectionDialog = (function (props) {
 
 var SelectTokenDialog = (function (props) {
   var _useContext = useContext(NavigateStackContext),
-      navigate = _useContext.navigate;
-
+    navigate = _useContext.navigate;
   var _useContext2 = useContext(ClosableContext),
-      setOpen = _useContext2.setOpen;
-
+    setOpen = _useContext2.setOpen;
   var _useContext3 = useContext(SelectionContext),
-      setSelection = _useContext3.setSelection;
-
+    setSelection = _useContext3.setSelection;
   var _useState = useState(false),
-      _useState2 = _slicedToArray$1(_useState, 2),
-      loading = _useState2[0],
-      setLoading = _useState2[1];
-
+    _useState2 = _slicedToArray$1(_useState, 2),
+    loading = _useState2[0],
+    setLoading = _useState2[1];
   var _useState3 = useState(''),
-      _useState4 = _slicedToArray$1(_useState3, 2),
-      searchTerm = _useState4[0],
-      setSearchTerm = _useState4[1];
-
+    _useState4 = _slicedToArray$1(_useState3, 2),
+    searchTerm = _useState4[0],
+    setSearchTerm = _useState4[1];
   var _useState5 = useState(),
-      _useState6 = _slicedToArray$1(_useState5, 2),
-      blockchain = _useState6[0],
-      setBlockchain = _useState6[1];
-
+    _useState6 = _slicedToArray$1(_useState5, 2),
+    blockchain = _useState6[0],
+    setBlockchain = _useState6[1];
   var _useState7 = useState(false),
-      _useState8 = _slicedToArray$1(_useState7, 2),
-      showAddToken = _useState8[0],
-      setShowAddToken = _useState8[1];
-
+    _useState8 = _slicedToArray$1(_useState7, 2),
+    showAddToken = _useState8[0],
+    setShowAddToken = _useState8[1];
   var _useState9 = useState([]),
-      _useState10 = _slicedToArray$1(_useState9, 2),
-      tokens = _useState10[0],
-      setTokens = _useState10[1];
-
+    _useState10 = _slicedToArray$1(_useState9, 2),
+    tokens = _useState10[0],
+    setTokens = _useState10[1];
   var _useState11 = useState(),
-      _useState12 = _slicedToArray$1(_useState11, 2);
-      _useState12[0];
-      _useState12[1];
-
+    _useState12 = _slicedToArray$1(_useState11, 2);
+    _useState12[0];
+    _useState12[1];
   var searchElement = useRef();
   var listElement = useRef();
-
   var startWithBlockchain = function startWithBlockchain(name) {
     var blockchain = Blockchains.findByName(name);
     setBlockchain(blockchain);
@@ -78875,12 +77480,10 @@ var SelectTokenDialog = (function (props) {
     }));
     setTokens(blockchain.tokens);
   };
-
   useEffect(function () {
     var focusNextElement = function focusNextElement(event) {
       var focusable = Array.from(listElement.current.querySelectorAll('button.Card'));
       var index = focusable.indexOf(listElement.current.querySelector(':focus'));
-
       if (index > -1 && index < focusable.length - 1) {
         focusable[index + 1].focus();
       } else if (index < focusable.length - 1) {
@@ -78889,18 +77492,15 @@ var SelectTokenDialog = (function (props) {
         return false;
       }
     };
-
     var focusPrevElement = function focusPrevElement(event) {
       var focusable = Array.from(listElement.current.querySelectorAll('button.Card'));
       var index = focusable.indexOf(listElement.current.querySelector(':focus'));
-
       if (index == 0) {
         searchElement.current.focus();
       } else if (index > 0 && index <= focusable.length - 1) {
         focusable[index - 1].focus();
       }
     };
-
     var handleKeyDown = function handleKeyDown(event) {
       if (event.key === 'ArrowUp') {
         focusPrevElement();
@@ -78908,7 +77508,6 @@ var SelectTokenDialog = (function (props) {
         focusNextElement(event);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return function () {
       window.removeEventListener('keydown', handleKeyDown);
@@ -78920,7 +77519,6 @@ var SelectTokenDialog = (function (props) {
         select(tokens[0]);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return function () {
       window.removeEventListener('keydown', handleKeyDown);
@@ -78937,7 +77535,6 @@ var SelectTokenDialog = (function (props) {
                 if (blockchain) {
                   return;
                 }
-
                 if (window._depay_token_selection_selected_blockchain) {
                   startWithBlockchain(window._depay_token_selection_selected_blockchain);
                 } else {
@@ -78949,7 +77546,6 @@ var SelectTokenDialog = (function (props) {
                   if (wallet && !blockchain) {
                     new wallet().connectedTo().then(function (name) {
                       blockchain = Blockchains.findByName(name);
-
                       if (window._depay_token_selection_selected_blockchain) {
                         startWithBlockchain(window._depay_token_selection_selected_blockchain);
                       } else if (name && name.length && blockchain && blockchain.tokens && blockchain.tokens.length) {
@@ -78965,7 +77561,6 @@ var SelectTokenDialog = (function (props) {
                   }
                 }
               });
-
             case 2:
             case "end":
               return _context.stop();
@@ -78978,29 +77573,23 @@ var SelectTokenDialog = (function (props) {
     if (props.selection.blockchain) {
       setBlockchain(props.selection.blockchain);
       setTokens(props.selection.blockchain.tokens);
-
       if (searchElement.current) {
         searchElement.current.value = '';
-
         if (!isMobile()) {
           searchElement.current.focus();
         }
       }
     }
   }, [props.selection, props.selection.blockchain]);
-
   var onClickChangeBlockchain = function onClickChangeBlockchain() {
     navigate('SelectBlockchain');
   };
-
   var onClickAddToken = function onClickAddToken() {
     setShowAddToken(true);
-
     if (searchElement.current) {
       searchElement.current.value = '';
     }
   };
-
   var searchTokens = useCallback(debounce(function (term, blockchainName) {
     fetch("https://public.depay.com/tokens/search?blockchain=".concat(blockchainName, "&term=").concat(term)).then(function (response) {
       if (response.status == 200) {
@@ -79017,40 +77606,34 @@ var SelectTokenDialog = (function (props) {
       return reject;
     });
   }, 500), []);
-
   var onChangeSearch = function onChangeSearch(event) {
     setShowAddToken(false);
     setLoading(true);
     var term = event.target.value;
     setSearchTerm(term);
-
     if (term.match(/^0x/)) {
       setTokens([]);
       var token;
-
       try {
         token = new Token$1({
           blockchain: blockchain.name,
           address: term
         });
       } catch (_unused) {}
-
       if (token == undefined) {
         setLoading(false);
         return;
       }
-
       Promise.all([token.name(), token.symbol(), token.decimals(), fetch("https://public.depay.com/tokens/routable/".concat(blockchain.name, "/").concat(term)).then(function (response) {
         if (response.status == 200) {
           return response.json();
         }
       })]).then(function (_ref2) {
         var _ref3 = _slicedToArray$1(_ref2, 4),
-            name = _ref3[0],
-            symbol = _ref3[1],
-            decimals = _ref3[2],
-            routable = _ref3[3];
-
+          name = _ref3[0],
+          symbol = _ref3[1],
+          decimals = _ref3[2],
+          routable = _ref3[3];
         setTokens([{
           name: name,
           symbol: symbol,
@@ -79063,32 +77646,27 @@ var SelectTokenDialog = (function (props) {
       });
     } else if (term.length > 32 && term.length <= 44 && !/[^123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]/.test(term)) {
       setTokens([]);
-
       var _token;
-
       try {
         _token = new Token$1({
           blockchain: blockchain.name,
           address: term
         });
       } catch (_unused2) {}
-
       if (_token == undefined) {
         setLoading(false);
         return;
       }
-
       Promise.all([_token.name(), _token.symbol(), _token.decimals(), fetch("https://public.depay.com/tokens/routable/".concat(blockchain.name, "/").concat(term)).then(function (response) {
         if (response.status == 200) {
           return response.json();
         }
       })]).then(function (_ref4) {
         var _ref5 = _slicedToArray$1(_ref4, 4),
-            name = _ref5[0],
-            symbol = _ref5[1],
-            decimals = _ref5[2],
-            routable = _ref5[3];
-
+          name = _ref5[0],
+          symbol = _ref5[1],
+          decimals = _ref5[2],
+          routable = _ref5[3];
         setTokens([{
           name: name,
           symbol: symbol,
@@ -79107,20 +77685,17 @@ var SelectTokenDialog = (function (props) {
       setLoading(false);
     }
   };
-
   var select = function select(token) {
     if (token.address) {
       if (token.address.match('0x')) {
         token.address = ethers.utils.getAddress(token.address);
       }
     }
-
     if (token.external_id) {
       if (token.external_id.match('0x')) {
         token.external_id = ethers.utils.getAddress(token.external_id);
       }
     }
-
     if (blockchain.tokens.find(function (majorToken) {
       return majorToken.address == (token.address || token.external_id);
     })) {
@@ -79142,9 +77717,7 @@ var SelectTokenDialog = (function (props) {
       navigate('ConfirmTokenSelection');
     }
   };
-
   var elements;
-
   if (loading) {
     elements = [/*#__PURE__*/React.createElement("div", {
       className: "SkeletonWrapper",
@@ -79193,7 +77766,6 @@ var SelectTokenDialog = (function (props) {
       }, token.name)))));
     });
   }
-
   if (!blockchain) {
     return /*#__PURE__*/React.createElement(Dialog$1, {
       header: /*#__PURE__*/React.createElement("div", {
@@ -79259,7 +77831,6 @@ var SelectTokenDialog = (function (props) {
       }))
     });
   }
-
   return /*#__PURE__*/React.createElement(Dialog$1, {
     header: /*#__PURE__*/React.createElement("div", {
       className: "PaddingTopS PaddingLeftM PaddingRightM TextLeft"
@@ -79321,22 +77892,17 @@ var SelectTokenDialog = (function (props) {
 
 var SelectTokenStack = (function (props) {
   var _useContext = useContext(ConfigurationContext),
-      what = _useContext.what;
-
+    what = _useContext.what;
   var _useContext2 = useContext(ClosableContext),
-      open = _useContext2.open,
-      close = _useContext2.close;
-
+    open = _useContext2.open,
+    close = _useContext2.close;
   var _useContext3 = useContext(SelectionContext),
-      selection = _useContext3.selection;
-
+    selection = _useContext3.selection;
   var start;
-
   switch (what) {
     default:
       start = 'SelectToken';
   }
-
   return /*#__PURE__*/React.createElement(ReactDialogStack, {
     open: open,
     close: close,
@@ -79366,22 +77932,18 @@ var SelectTokenStack = (function (props) {
 var Select = function Select(options) {
   requireReactVersion();
   var style, error, document, what;
-
   if (_typeof$1(options) == 'object') {
     style = options.style;
     error = options.error;
     document = options.document;
     what = options.what;
   }
-
   var startupError;
-
   if (what == undefined) {
     startupError = '"what" needs to be configured!';
   } else if (['token', 'nft'].indexOf(what) < 0) {
     startupError = "Unknown \"what\" configured: ".concat(what, "!");
   }
-
   return new Promise( /*#__PURE__*/function () {
     var _ref = _asyncToGenerator$1( /*#__PURE__*/regenerator.mark(function _callee(resolve, reject) {
       return regenerator.wrap(function _callee$(_context) {
@@ -79396,7 +77958,6 @@ var Select = function Select(options) {
                   reject('USER_CLOSED_DIALOG');
                   unmount();
                 };
-
                 return function (container) {
                   return /*#__PURE__*/React.createElement(ErrorProvider, {
                     error: startupError,
@@ -79422,7 +77983,6 @@ var Select = function Select(options) {
                   })), /*#__PURE__*/React.createElement(PoweredBy, null)))));
                 };
               });
-
             case 1:
             case "end":
               return _context.stop();
@@ -79430,7 +77990,6 @@ var Select = function Select(options) {
         }
       }, _callee);
     }));
-
     return function (_x, _x2) {
       return _ref.apply(this, arguments);
     };
